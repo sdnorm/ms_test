@@ -1,0 +1,6 @@
+<div id="<%= dom_id(category, :index) %>">
+  <%= turbo_stream_from category %>
+  <%= render category %>
+  <%= link_to "View", category, class: "btn btn-white" %>
+</div>
+
