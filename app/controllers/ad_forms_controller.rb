@@ -83,7 +83,10 @@ class AdFormsController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def ad_form_params
-    params.require(:ad_form).permit(:budget, :fitted_budget, :fitted_budget_start_date, :fitted_budget_end_date, media: [])
+    params
+      .require(:ad_form)
+      .permit(:budget, :fitted_budget, :fitted_budget_start_date, :fitted_budget_end_date, media: [])
+      .merge(account: current_account)
 
     # Uncomment to use Pundit permitted attributes
     # params.require(:ad_form).permit(policy(@ad_form).permitted_attributes)

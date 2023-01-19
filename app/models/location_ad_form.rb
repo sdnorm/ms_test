@@ -23,7 +23,7 @@ class LocationAdForm < ApplicationRecord
   belongs_to :ad_form
 
   # Broadcast changes in realtime with Hotwire
-  after_create_commit  -> { broadcast_prepend_later_to :location_ad_forms, partial: "location_ad_forms/index", locals: { location_ad_form: self } }
-  after_update_commit  -> { broadcast_replace_later_to self }
+  after_create_commit -> { broadcast_prepend_later_to :location_ad_forms, partial: "location_ad_forms/index", locals: {location_ad_form: self} }
+  after_update_commit -> { broadcast_replace_later_to self }
   after_destroy_commit -> { broadcast_remove_to :location_ad_forms, target: dom_id(self, :index) }
 end

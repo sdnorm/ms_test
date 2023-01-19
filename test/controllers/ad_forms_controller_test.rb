@@ -17,7 +17,7 @@ class AdFormsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create ad_form" do
     assert_difference("AdForm.count") do
-      post ad_forms_url, params: { ad_form: { budget: @ad_form.budget, fitted_budget: @ad_form.fitted_budget, fitted_budget_end_date: @ad_form.fitted_budget_end_date, fitted_budget_start_date: @ad_form.fitted_budget_start_date } }
+      post ad_forms_url, params: {ad_form: {budget: @ad_form.budget, fitted_budget: @ad_form.fitted_budget, fitted_budget_end_date: @ad_form.fitted_budget_end_date, fitted_budget_start_date: @ad_form.fitted_budget_start_date}}
     end
 
     assert_redirected_to ad_form_url(AdForm.last)
@@ -34,7 +34,7 @@ class AdFormsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update ad_form" do
-    patch ad_form_url(@ad_form), params: { ad_form: { budget: @ad_form.budget, fitted_budget: @ad_form.fitted_budget, fitted_budget_end_date: @ad_form.fitted_budget_end_date, fitted_budget_start_date: @ad_form.fitted_budget_start_date } }
+    patch ad_form_url(@ad_form), params: {ad_form: {budget: @ad_form.budget, fitted_budget: @ad_form.fitted_budget, fitted_budget_end_date: @ad_form.fitted_budget_end_date, fitted_budget_start_date: @ad_form.fitted_budget_start_date}}
     assert_redirected_to ad_form_url(@ad_form)
   end
 

@@ -17,7 +17,7 @@ class LocationsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create location" do
     assert_difference("Location.count") do
-      post locations_url, params: { location: { address_id: @location.address_id, contact_name: @location.contact_name, name: @location.name } }
+      post locations_url, params: {location: {address_id: @location.address_id, contact_name: @location.contact_name, name: @location.name}}
     end
 
     assert_redirected_to location_url(Location.last)
@@ -34,7 +34,7 @@ class LocationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update location" do
-    patch location_url(@location), params: { location: { address_id: @location.address_id, contact_name: @location.contact_name, name: @location.name } }
+    patch location_url(@location), params: {location: {address_id: @location.address_id, contact_name: @location.contact_name, name: @location.name}}
     assert_redirected_to location_url(@location)
   end
 

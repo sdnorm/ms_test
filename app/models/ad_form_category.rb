@@ -20,7 +20,7 @@ class AdFormCategory < ApplicationRecord
   belongs_to :ad_form
 
   # Broadcast changes in realtime with Hotwire
-  after_create_commit  -> { broadcast_prepend_later_to :ad_form_categories, partial: "ad_form_categories/index", locals: { ad_form_category: self } }
-  after_update_commit  -> { broadcast_replace_later_to self }
+  after_create_commit -> { broadcast_prepend_later_to :ad_form_categories, partial: "ad_form_categories/index", locals: {ad_form_category: self} }
+  after_update_commit -> { broadcast_replace_later_to self }
   after_destroy_commit -> { broadcast_remove_to :ad_form_categories, target: dom_id(self, :index) }
 end
