@@ -1,0 +1,12 @@
+<div id="<%= dom_id(ad_form, :index) %>">
+  <%= turbo_stream_from ad_form %>
+  <div class="overflow-hidden bg-white shadow sm:rounded-md">
+    <ul role="list" class="divide-y divide-gray-200 list-none">
+      <li>
+        <%= render partial: "ad_form_list", locals: { ad_form: ad_form } %>
+      </li>
+    </ul>
+  </div>
+</div>
+
+~

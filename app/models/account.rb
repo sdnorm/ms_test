@@ -3,6 +3,7 @@
 # Table name: accounts
 #
 #  id                 :bigint           not null, primary key
+#  billing_email      :string
 #  domain             :string
 #  extra_billing_info :text
 #  name               :string           not null
@@ -37,6 +38,9 @@ class Account < ApplicationRecord
   scope :personal, -> { where(personal: true) }
   scope :impersonal, -> { where(personal: false) }
   scope :sorted, -> { order(personal: :desc, name: :asc) }
+
+  has_many :locations, dependent: :destroy
+  has_many :ad_forms, dependent: :destroy
 
   has_noticed_notifications
   has_one_attached :avatar

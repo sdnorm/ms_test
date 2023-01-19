@@ -1,0 +1,16 @@
+<div id="<%= dom_id ad_form %>">
+  <div class="mb-4">
+    <p class="text-sm font-medium text-gray-500">Media</p>
+    <% ad_form.media.each do |medium| %>
+      <div><%= link_to medium.filename, medium %></div>
+    <% end %>
+  </div>
+  <div class="mb-4">
+    <p class="text-sm font-medium text-gray-500">Budget</p>
+    <%= ad_form.budget %>
+  </div>
+  <div class="mb-4">
+    <p class="text-sm font-medium text-gray-500">Fitted budget</p>
+    <%= ad_form.fitted_budget %>
+  </div>
+</div>
