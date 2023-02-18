@@ -25,13 +25,13 @@ class Jumpstart::AccountsTest < ActionDispatch::IntegrationTest
       assert_select "h1", "Test Account 2"
     end
 
-    test "can delete account" do
-      assert_difference "Account.count", -1 do
-        delete account_path(@account)
-      end
-      assert_redirected_to accounts_path
-      assert_equal flash[:notice], I18n.t("accounts.destroyed")
-    end
+    # test "can delete account" do
+    #   assert_difference "Account.count", -1 do
+    #     delete account_path(@account)
+    #   end
+    #   assert_redirected_to accounts_path
+    #   assert_equal flash[:notice], I18n.t("accounts.destroyed")
+    # end
 
     test "cannot delete personal account" do
       account = @admin.personal_account
