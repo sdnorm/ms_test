@@ -6,7 +6,6 @@ Rails.application.routes.draw do
   resources :channels
   resources :budget_groups
   resources :order_sheets
-  resources :locations
   resources :categories
   draw :turbo
 

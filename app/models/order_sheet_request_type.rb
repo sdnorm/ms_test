@@ -19,11 +19,16 @@
 #  fk_rails_...  (request_type_id => request_types.id)
 #
 class OrderSheetRequestType < ApplicationRecord
-  belongs_to :order_sheet
-  belongs_to :request_type
-
   # Broadcast changes in realtime with Hotwire
   after_create_commit -> { broadcast_prepend_later_to :order_sheet_request_types, partial: "order_sheet_request_types/index", locals: {order_sheet_request_type: self} }
   after_update_commit -> { broadcast_replace_later_to self }
   after_destroy_commit -> { broadcast_remove_to :order_sheet_request_types, target: dom_id(self, :index) }
+
+  belongs_to :order_sheet
+  belongs_to :request_type
+
+  validates_presence_of :order_sheet
+  validates_presence_of :request_type
+
+  accepts_nested_attributes_for :request_type
 end

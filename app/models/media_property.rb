@@ -12,4 +12,9 @@ class MediaProperty < ApplicationRecord
   after_create_commit -> { broadcast_prepend_later_to :media_properties, partial: "media_properties/index", locals: {media_property: self} }
   after_update_commit -> { broadcast_replace_later_to self }
   after_destroy_commit -> { broadcast_remove_to :media_properties, target: dom_id(self, :index) }
+
+  has_many :order_sheet_media_properties
+  has_many :order_sheets, through: :order_sheet_media_properties
+
+  accepts_nested_attributes_for :media_property_budget
 end

@@ -14,10 +14,10 @@
   </div>
 
   <div class="flex-grow hidden w-full pb-6 lg:flex lg:w-auto lg:pb-0" data-toggle-target="toggleable">
-    <div class="lg:flex-grow">
-      <%= render "shared/left_nav" %>
-    </div>
 
+    <div class="lg:flex-grow">
+      
+    </div>
     <div>
       <%= render "shared/right_nav" %>
       <% if user_signed_in? %>
@@ -105,3 +105,12 @@
     </div>
   </div>
 </nav>
+<header class="bg-white shadow-sm">
+  <div class="mx-auto max-w-8xl sm:px-6 lg:px-8">
+    <% if current_account_user.admin? %>
+      <%= render "shared/left_nav" %>
+    <% else %>
+      <%= render "shared/member_left_nav" %>
+    <% end %>
+  </div>
+</header>

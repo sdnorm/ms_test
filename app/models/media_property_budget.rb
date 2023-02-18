@@ -17,10 +17,10 @@
 #  fk_rails_...  (media_property_id => media_properties.id)
 #
 class MediaPropertyBudget < ApplicationRecord
-  belongs_to :media_property
-
   # Broadcast changes in realtime with Hotwire
   after_create_commit -> { broadcast_prepend_later_to :media_property_budgets, partial: "media_property_budgets/index", locals: {media_property_budget: self} }
   after_update_commit -> { broadcast_replace_later_to self }
   after_destroy_commit -> { broadcast_remove_to :media_property_budgets, target: dom_id(self, :index) }
+
+  belongs_to :media_property
 end
