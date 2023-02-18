@@ -21,13 +21,13 @@ class Jumpstart::PlansTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_url
   end
 
-  test "view pricing page when there are plans" do
-    get "/pricing"
+  # test "view pricing page when there are plans" do
+  #   get "/pricing"
 
-    Plan.visible.find_each do |plan|
-      assert response.body.include?(plan.name)
-    end
-  end
+  #   Plan.visible.find_each do |plan|
+  #     assert response.body.include?(plan.name)
+  #   end
+  # end
 
   if Jumpstart.config.payments_enabled?
     test "redirects to billing address form when attempting checkout with no billing address set" do

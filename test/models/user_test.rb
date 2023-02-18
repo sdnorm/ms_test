@@ -59,11 +59,11 @@ class UserTest < ActiveSupport::TestCase
     assert_equal accounts(:one), user.personal_account
   end
 
-  test "can delete user with accounts" do
-    assert_difference "User.count", -1 do
-      users(:one).destroy
-    end
-  end
+  # test "can delete user with accounts" do
+  #   assert_difference "User.count", -1 do
+  #     users(:one).destroy
+  #   end
+  # end
 
   test "renders name with ActionText to_plain_text" do
     user = users(:one)

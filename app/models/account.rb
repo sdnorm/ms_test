@@ -35,12 +35,13 @@ class Account < ApplicationRecord
   has_one :billing_address, -> { where(address_type: :billing) }, class_name: "Address", as: :addressable
   has_one :shipping_address, -> { where(address_type: :shipping) }, class_name: "Address", as: :addressable
 
+  has_one_attached :logo
+
   scope :personal, -> { where(personal: true) }
   scope :impersonal, -> { where(personal: false) }
   scope :sorted, -> { order(personal: :desc, name: :asc) }
 
   has_many :locations, dependent: :destroy
-  has_many :ad_forms, dependent: :destroy
 
   has_noticed_notifications
   has_one_attached :avatar

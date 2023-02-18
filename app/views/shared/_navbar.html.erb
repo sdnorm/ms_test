@@ -1,7 +1,8 @@
 <nav class="flex flex-wrap items-center justify-between px-4 py-2 bg-white border-b border-gray-200 text-sm font-medium" data-controller="toggle">
   <div class="flex items-center flex-shrink-0 mr-6">
     <%= link_to root_path do %>
-      <%= render_svg "logo", styles: "fill-current text-gray-700 hover:text-gray-800" %>
+      <%=  %>
+      <%= image_tag "logos/logo.png", class: "h-12 text-blue-700 hover:text-blue-800" %>
       <span class="sr-only"><%= Jumpstart.config.application_name %></span>
     <% end %>
   </div>
@@ -13,10 +14,10 @@
   </div>
 
   <div class="flex-grow hidden w-full pb-6 lg:flex lg:w-auto lg:pb-0" data-toggle-target="toggleable">
-    <div class="lg:flex-grow">
-      <%= render "shared/left_nav" %>
-    </div>
 
+    <div class="lg:flex-grow">
+      
+    </div>
     <div>
       <%= render "shared/right_nav" %>
       <% if user_signed_in? %>
@@ -104,3 +105,12 @@
     </div>
   </div>
 </nav>
+<header class="bg-white shadow-sm">
+  <div class="mx-auto max-w-8xl sm:px-6 lg:px-8">
+    <% if current_account_user.admin? %>
+      <%= render "shared/left_nav" %>
+    <% else %>
+      <%= render "shared/member_left_nav" %>
+    <% end %>
+  </div>
+</header>

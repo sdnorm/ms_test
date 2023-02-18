@@ -1,0 +1,6 @@
+<div id="<%= dom_id(request_type, :index) %>">
+  <%= turbo_stream_from request_type %>
+  <%= render request_type %>
+  <%= link_to "View", request_type, class: "btn btn-white" %>
+</div>
+
