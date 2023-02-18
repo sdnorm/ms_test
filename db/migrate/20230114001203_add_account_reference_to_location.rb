@@ -1,5 +1,5 @@
 class AddAccountReferenceToLocation < ActiveRecord::Migration[7.0]
   def change
-    add_reference :locations, :account, null: false, foreign_key: true
+    # add_reference :locations, :account, null: false, foreign_key: true
   end
 end

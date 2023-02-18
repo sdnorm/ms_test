@@ -41,7 +41,7 @@ class Account < ApplicationRecord
   scope :impersonal, -> { where(personal: false) }
   scope :sorted, -> { order(personal: :desc, name: :asc) }
 
-  has_many :locations, dependent: :destroy
+  # has_many :locations, dependent: :destroy
 
   has_noticed_notifications
   has_one_attached :avatar
