@@ -1,0 +1,6 @@
+<div id="<%= dom_id(order_sheet, :index) %>">
+  <%= turbo_stream_from order_sheet %>
+  <%= render order_sheet %>
+  <%= link_to "View", order_sheet, class: "btn btn-white" %>
+</div>
+

@@ -1,0 +1,24 @@
+# == Schema Information
+#
+# Table name: order_sheets
+#
+#  id                   :bigint           not null, primary key
+#  date_processed       :datetime
+#  effective_end_date   :datetime
+#  effective_start_date :datetime
+#  notes                :text
+#  created_at           :datetime         not null
+#  updated_at           :datetime         not null
+#
+
+one:
+  effective_start_date: 2023-02-17 23:10:23
+  effective_end_date: 2023-02-17 23:10:23
+  date_processed: 2023-02-17 23:10:23
+  notes: MyText
+
+two:
+  effective_start_date: 2023-02-17 23:10:23
+  effective_end_date: 2023-02-17 23:10:23
+  date_processed: 2023-02-17 23:10:23
+  notes: MyText

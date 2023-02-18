@@ -1,0 +1,6 @@
+<div id="<%= dom_id(channel, :index) %>">
+  <%= turbo_stream_from channel %>
+  <%= render channel %>
+  <%= link_to "View", channel, class: "btn btn-white" %>
+</div>
+

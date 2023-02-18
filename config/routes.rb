@@ -1,5 +1,11 @@
 # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
 Rails.application.routes.draw do
+  resources :media_properties
+  resources :media_types
+  resources :request_types
+  resources :channels
+  resources :budget_groups
+  resources :order_sheets
   resources :locations
   resources :categories
   draw :turbo
