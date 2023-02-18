@@ -1,9 +1,9 @@
 --- !ruby/object:Jumpstart::Configuration
-application_name: Media Buying
-business_name: Media Buying
-domain: example.com
-support_email: support@example.com
-default_from_email: Tracking <support@example.com>
+application_name: Media Sheets
+business_name: MediaSheets.io
+domain: mediasheets.io
+support_email: support@mediasheets.io
+default_from_email: Support <support@mediasheets.io>
 business_address: ''
 background_job_processor: sidekiq
 email_provider: mailjet
