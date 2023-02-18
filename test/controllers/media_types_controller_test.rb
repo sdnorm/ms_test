@@ -17,7 +17,7 @@ class MediaTypesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create media_type" do
     assert_difference("MediaType.count") do
-      post media_types_url, params: { media_type: { name: @media_type.name } }
+      post media_types_url, params: {media_type: {name: @media_type.name}}
     end
 
     assert_redirected_to media_type_url(MediaType.last)
@@ -34,7 +34,7 @@ class MediaTypesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update media_type" do
-    patch media_type_url(@media_type), params: { media_type: { name: @media_type.name } }
+    patch media_type_url(@media_type), params: {media_type: {name: @media_type.name}}
     assert_redirected_to media_type_url(@media_type)
   end
 

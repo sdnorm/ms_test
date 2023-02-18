@@ -17,7 +17,7 @@ class RequestTypesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create request_type" do
     assert_difference("RequestType.count") do
-      post request_types_url, params: { request_type: { name: @request_type.name } }
+      post request_types_url, params: {request_type: {name: @request_type.name}}
     end
 
     assert_redirected_to request_type_url(RequestType.last)
@@ -34,7 +34,7 @@ class RequestTypesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update request_type" do
-    patch request_type_url(@request_type), params: { request_type: { name: @request_type.name } }
+    patch request_type_url(@request_type), params: {request_type: {name: @request_type.name}}
     assert_redirected_to request_type_url(@request_type)
   end
 

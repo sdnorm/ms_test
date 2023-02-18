@@ -17,7 +17,7 @@ class BudgetGroupsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create budget_group" do
     assert_difference("BudgetGroup.count") do
-      post budget_groups_url, params: { budget_group: { name: @budget_group.name } }
+      post budget_groups_url, params: {budget_group: {name: @budget_group.name}}
     end
 
     assert_redirected_to budget_group_url(BudgetGroup.last)
@@ -34,7 +34,7 @@ class BudgetGroupsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update budget_group" do
-    patch budget_group_url(@budget_group), params: { budget_group: { name: @budget_group.name } }
+    patch budget_group_url(@budget_group), params: {budget_group: {name: @budget_group.name}}
     assert_redirected_to budget_group_url(@budget_group)
   end
 

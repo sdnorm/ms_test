@@ -17,7 +17,7 @@ class MediaPropertiesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create media_property" do
     assert_difference("MediaProperty.count") do
-      post media_properties_url, params: { media_property: { name: @media_property.name } }
+      post media_properties_url, params: {media_property: {name: @media_property.name}}
     end
 
     assert_redirected_to media_property_url(MediaProperty.last)
@@ -34,7 +34,7 @@ class MediaPropertiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update media_property" do
-    patch media_property_url(@media_property), params: { media_property: { name: @media_property.name } }
+    patch media_property_url(@media_property), params: {media_property: {name: @media_property.name}}
     assert_redirected_to media_property_url(@media_property)
   end
 
