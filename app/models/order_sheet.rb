@@ -16,11 +16,11 @@ class OrderSheet < ApplicationRecord
   after_update_commit -> { broadcast_replace_later_to self }
   after_destroy_commit -> { broadcast_remove_to :order_sheets, target: dom_id(self, :index) }
 
-  has_many :order_sheet_media_properties
+  has_many :order_sheet_media_properties, inverse_of: :order_sheet
   has_many :media_properties, through: :order_sheet_media_properties
-  has_many :order_sheet_request_types
-  has_meny :request_types, through: :order_sheet_request_types
-  has_many :order_sheet_media_types
+  has_many :order_sheet_request_types, inverse_of: :order_sheet
+  has_many :request_types, through: :order_sheet_request_types
+  has_many :order_sheet_media_types, inverse_of: :order_sheet
   has_many :media_types, through: :order_sheet_media_types
 
   accepts_nested_attributes_for :order_sheet_media_properties
