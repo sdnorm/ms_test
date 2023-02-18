@@ -2,7 +2,6 @@
 Rails.application.routes.draw do
   resources :locations
   resources :categories
-  resources :ad_forms
   draw :turbo
 
   # Jumpstart views

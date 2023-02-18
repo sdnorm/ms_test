@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_01_14_001846) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_18_044953) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -94,25 +94,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_14_001846) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
-  end
-
-  create_table "ad_form_categories", force: :cascade do |t|
-    t.bigint "ad_form_id", null: false
-    t.string "category_references"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["ad_form_id"], name: "index_ad_form_categories_on_ad_form_id"
-  end
-
-  create_table "ad_forms", force: :cascade do |t|
-    t.decimal "budget", precision: 9, scale: 2
-    t.decimal "fitted_budget", precision: 9, scale: 2
-    t.datetime "fitted_budget_start_date"
-    t.datetime "fitted_budget_end_date"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.bigint "account_id", null: false
-    t.index ["account_id"], name: "index_ad_forms_on_account_id"
   end
 
   create_table "addresses", force: :cascade do |t|
@@ -359,10 +340,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_14_001846) do
   add_foreign_key "account_users", "users"
   add_foreign_key "accounts", "users", column: "owner_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "ad_form_categories", "ad_forms"
-  add_foreign_key "ad_forms", "accounts"
   add_foreign_key "api_tokens", "users"
-  add_foreign_key "location_ad_forms", "ad_forms"
   add_foreign_key "location_ad_forms", "locations"
   add_foreign_key "locations", "accounts"
   add_foreign_key "pay_charges", "pay_customers", column: "customer_id"
