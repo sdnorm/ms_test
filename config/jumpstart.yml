@@ -15,3 +15,5 @@ fcm: false
 collect_billing_address: false
 multitenancy:
 - subdomain
+integrations:
+- honeybadger
