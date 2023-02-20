@@ -1,0 +1,3 @@
+<%= turbo_stream.append "order_sheet_request_types" do %>
+  <%= render partial: "order_sheet_request_type", locals: { order_sheet_request_type: OrderSheetRequestType.new, request_types: @request_types } %>
+<% end %>

@@ -20,13 +20,15 @@ class OrderSheetsController < ApplicationController
   # GET /order_sheets/new
   def new
     @order_sheet = OrderSheet.new
-
+    @request_types = RequestType.all
+    @order_sheet.order_sheet_request_types.build
     # Uncomment to authorize with Pundit
     # authorize @order_sheet
   end
 
   # GET /order_sheets/1/edit
   def edit
+    @request_types = RequestType.all
   end
 
   # POST /order_sheets or /order_sheets.json
@@ -69,6 +71,10 @@ class OrderSheetsController < ApplicationController
     end
   end
 
+  def order_sheet_request_type_field
+    @request_types = RequestType.all
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.
@@ -83,7 +89,16 @@ class OrderSheetsController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def order_sheet_params
-    params.require(:order_sheet).permit(:effective_start_date, :effective_end_date, :date_processed, :notes)
+    params.require(:order_sheet).permit(
+      :effective_start_date,
+      :effective_end_date,
+      :date_processed,
+      :notes,
+      order_sheet_request_types_attributes: [
+        :id,
+        :request_type_id
+      ]
+    )
 
     # Uncomment to use Pundit permitted attributes
     # params.require(:order_sheet).permit(policy(@order_sheet).permitted_attributes)

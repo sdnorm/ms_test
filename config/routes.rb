@@ -5,7 +5,11 @@ Rails.application.routes.draw do
   resources :request_types
   resources :channels
   resources :budget_groups
-  resources :order_sheets
+  resources :order_sheets do
+    collection do
+      get "order_sheet_request_type_field"
+    end
+  end
   resources :categories
   draw :turbo
 
@@ -30,6 +34,7 @@ Rails.application.routes.draw do
       namespace :user do
         resources :connected_accounts
       end
+      resources :order_sheets
       resources :accounts
       resources :account_users
       resources :plans
