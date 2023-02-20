@@ -174,8 +174,8 @@ GEM
       railties (>= 4.1.0)
       responders
       warden (~> 1.2.3)
-    devise-i18n (1.10.3)
-      devise (>= 4.8.0)
+    devise-i18n (1.11.0)
+      devise (>= 4.9.0)
     domain_name (0.5.20190701)
       unf (>= 0.0.5, < 1.0.0)
     erb_lint (0.3.1)
@@ -487,7 +487,7 @@ DEPENDENCIES
   cssbundling-rails (~> 1.1.0)
   debug (>= 1.0.0)
   devise (~> 4.8, >= 4.8.1)
-  devise-i18n (~> 1.10)
+  devise-i18n (~> 1.11)
   erb_lint
   honeybadger
   image_processing (~> 1.12)
