@@ -22,6 +22,10 @@ class OrderSheetsController < ApplicationController
     @order_sheet = OrderSheet.new
     @request_types = RequestType.all
     @order_sheet.order_sheet_request_types.build
+    @media_types = MediaType.all
+    @order_sheet.order_sheet_media_types.build
+    @media_properties = MediaProperty.all
+    @order_sheet.order_sheet_media_properties.build
     # Uncomment to authorize with Pundit
     # authorize @order_sheet
   end
@@ -29,6 +33,8 @@ class OrderSheetsController < ApplicationController
   # GET /order_sheets/1/edit
   def edit
     @request_types = RequestType.all
+    @media_types = MediaType.all
+    @media_properties = MediaProperty.all
   end
 
   # POST /order_sheets or /order_sheets.json
@@ -75,6 +81,14 @@ class OrderSheetsController < ApplicationController
     @request_types = RequestType.all
   end
 
+  def order_sheet_media_type_field
+    @media_types = MediaType.all
+  end
+
+  def order_sheet_media_property_field
+    @media_properties = MediaProperty.all
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.
@@ -97,6 +111,14 @@ class OrderSheetsController < ApplicationController
       order_sheet_request_types_attributes: [
         :id,
         :request_type_id
+      ],
+      order_sheet_media_types_attributes: [
+        :id,
+        :media_type_id
+      ],
+      order_sheet_media_properties_attributes: [
+        :id,
+        :media_property_id
       ]
     )
 

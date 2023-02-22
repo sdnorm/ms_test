@@ -1,0 +1,3 @@
+<%= turbo_stream.append "order_sheet_media_properties" do %>
+  <%= render partial: "order_sheet_media_property", locals: { order_sheet_media_property: OrderSheetMediaProperty.new, media_properties: @media_properties } %>
+<% end %>

@@ -8,6 +8,8 @@ Rails.application.routes.draw do
   resources :order_sheets do
     collection do
       get "order_sheet_request_type_field"
+      get "order_sheet_media_type_field"
+      get "order_sheet_media_property_field"
     end
   end
   resources :categories
