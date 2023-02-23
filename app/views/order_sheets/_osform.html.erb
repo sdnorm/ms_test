@@ -1,0 +1,168 @@
+<%= form_with(model: order_sheet, class: "space-y-8") do |form| %>
+  <%= render "shared/error_messages", resource: form.object %>
+<div>
+  <div class="md:grid md:grid-cols-3 md:gap-6">
+    <div class="md:col-span-1">
+      <div class="px-4 sm:px-0">
+        <h3 class="text-lg font-medium leading-6 text-gray-900">Request Type</h3>
+      </div>
+    </div>
+    <div class="mt-5 md:col-span-2 md:mt-0">
+        <div class="shadow sm:overflow-hidden sm:rounded-md">
+          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">            
+						<div id="order_sheet_request_types" class="mb-2">
+							<%= render partial: "order_sheet_request_type", collection: order_sheet.order_sheet_request_types, locals: { request_types: @request_types } %>
+						</div>
+						<div class="mb-2 pb-2">
+							<%= link_to "Add a Request Type", order_sheet_request_type_field_order_sheets_path, data: { turbo_stream: true }, class: "btn btn-tertiary" %>
+						</div>            
+          </div>       
+        </div>
+    </div>
+  </div>
+</div>
+
+<div class="hidden sm:block" aria-hidden="true">
+  <div class="py-5">
+    <div class="border-t border-gray-200"></div>
+  </div>
+</div>
+
+<div>
+  <div class="md:grid md:grid-cols-3 md:gap-6">
+    <div class="md:col-span-1">
+      <div class="px-4 sm:px-0">
+        <h3 class="text-lg font-medium leading-6 text-gray-900">Media Type</h3>
+      </div>
+    </div>
+    <div class="mt-5 md:col-span-2 md:mt-0">
+        <div class="shadow sm:overflow-hidden sm:rounded-md">
+          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">            
+						<div id="order_sheet_media_types" class="mb-2">
+							<%= render partial: "order_sheet_media_type", collection: order_sheet.order_sheet_media_types, locals: { media_types: @media_types } %>
+						</div>
+
+						<div class="mb-2 pb-2">
+							<%= link_to "Add a Media Type", order_sheet_media_type_field_order_sheets_path, data: { turbo_stream: true }, class: "btn btn-tertiary" %>
+						</div>            
+          </div>       
+        </div>
+    </div>
+  </div>
+</div>
+
+<div class="hidden sm:block" aria-hidden="true">
+  <div class="py-5">
+    <div class="border-t border-gray-200"></div>
+  </div>
+</div>
+
+<div>
+  <div class="md:grid md:grid-cols-3 md:gap-6">
+    <div class="md:col-span-1">
+      <div class="px-4 sm:px-0">
+        <h3 class="text-lg font-medium leading-6 text-gray-900">Media Property</h3>
+      </div>
+    </div>
+    <div class="mt-5 md:col-span-2 md:mt-0">
+        <div class="shadow sm:overflow-hidden sm:rounded-md">
+          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">            
+						<div id="order_sheet_media_properties" class="mb-2">
+					<%= render partial: "order_sheet_media_property", collection: order_sheet.order_sheet_media_properties, locals: { media_properties: @media_properties } %>
+				</div>
+				
+				<div class="mb-2 pb-2">
+					<%= link_to "Add a Media Property", order_sheet_media_property_field_order_sheets_path, data: { turbo_stream: true }, class: "btn btn-tertiary" %>
+				</div>            
+          </div>       
+        </div>
+    </div>
+  </div>
+</div>
+
+<div class="hidden sm:block" aria-hidden="true">
+  <div class="py-5">
+    <div class="border-t border-gray-200"></div>
+  </div>
+</div>
+
+<div>
+  <div class="md:grid md:grid-cols-3 md:gap-6">
+    <div class="md:col-span-1">
+      <div class="px-4 sm:px-0">
+        <h3 class="text-lg font-medium leading-6 text-gray-900">Start/End Dates</h3>
+      </div>
+    </div>
+    <div class="mt-5 md:col-span-2 md:mt-0">
+			<div class="shadow sm:overflow-hidden sm:rounded-md">
+				<div class="space-y-6 bg-white px-4 py-5 sm:p-6">
+					<div class="grid grid-cols-6 gap-6">
+									
+						<div class="col-span-6 sm:col-span-3 form-group">
+							<%= form.label :effective_start_date %>
+							<%= form.datetime_field :effective_start_date, class: "block form-control w-full" %>
+						</div>
+
+						<div class="col-span-6 sm:col-span-3 form-group">
+							<%= form.label :effective_end_date %>
+							<%= form.datetime_field :effective_end_date, class: "block form-control w-full" %>
+						</div>
+					</div>            
+				</div>       
+			</div>
+    </div>
+  </div>
+</div>
+
+<div class="hidden sm:block" aria-hidden="true">
+  <div class="py-5">
+    <div class="border-t border-gray-200"></div>
+  </div>
+</div>
+
+<div>
+  <div class="md:grid md:grid-cols-3 md:gap-6">
+    <div class="md:col-span-1">
+      <div class="px-4 sm:px-0">
+        <h3 class="text-lg font-medium leading-6 text-gray-900">Process Date and Notes</h3>
+      </div>
+    </div>
+    <div class="mt-5 md:col-span-2 md:mt-0">
+			<div class="shadow sm:overflow-hidden sm:rounded-md">
+				<div class="space-y-6 bg-white px-4 py-5 sm:p-6">            
+					<div class="form-group">
+						<%= form.label :date_processed %>
+						<%= form.datetime_field :date_processed, class: "form-control w-1/2" %>
+					</div>
+
+					<div class="form-group">
+						<%= form.label :notes %>
+						<%= form.text_area :notes, class: "form-control", rows: 10 %>
+					</div>            
+				</div>       
+			</div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-5 flex justify-end">
+	<%= form.button button_text(form.send(:submit_default_value)), class: "btn btn-tertiary mx-3" %>
+
+	<% if form.object.new_record? %>
+		<%= link_to t("cancel"), order_sheets_path, class: "btn btn-white" %>
+	<% else %>
+		<%= link_to t("cancel"), order_sheet_path(@order_sheet), class: "btn btn-white" %>
+	<% end %>
+</div>
+
+<div class="hidden sm:block" aria-hidden="true">
+  <div class="py-5">
+    <div class="border-t border-gray-200"></div>
+  </div>
+</div>
+
+
+
+
+
+<% end %>

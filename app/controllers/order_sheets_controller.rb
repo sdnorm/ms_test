@@ -118,7 +118,8 @@ class OrderSheetsController < ApplicationController
       ],
       order_sheet_media_properties_attributes: [
         :id,
-        :media_property_id
+        :media_property_id,
+        :budget
       ]
     )
 

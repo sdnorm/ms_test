@@ -9,6 +9,7 @@ class OrderSheetMediaPropertyDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
+    budget: Field::String.with_options(searchable: false),
     media_property: Field::BelongsTo,
     order_sheet: Field::BelongsTo,
     created_at: Field::DateTime,
@@ -22,15 +23,16 @@ class OrderSheetMediaPropertyDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     id
+    budget
     media_property
     order_sheet
-    created_at
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     id
+    budget
     media_property
     order_sheet
     created_at
@@ -41,6 +43,7 @@ class OrderSheetMediaPropertyDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    budget
     media_property
     order_sheet
   ].freeze

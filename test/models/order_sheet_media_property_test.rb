@@ -3,6 +3,7 @@
 # Table name: order_sheet_media_properties
 #
 #  id                :bigint           not null, primary key
+#  budget            :decimal(, )
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
 #  media_property_id :bigint           not null

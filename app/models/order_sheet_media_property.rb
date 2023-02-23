@@ -3,6 +3,7 @@
 # Table name: order_sheet_media_properties
 #
 #  id                :bigint           not null, primary key
+#  budget            :decimal(, )
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
 #  media_property_id :bigint           not null
@@ -20,9 +21,9 @@
 #
 class OrderSheetMediaProperty < ApplicationRecord
   # Broadcast changes in realtime with Hotwire
-  after_create_commit -> { broadcast_prepend_later_to :order_sheet_media_properties, partial: "order_sheet_media_properties/index", locals: {order_sheet_media_property: self} }
-  after_update_commit -> { broadcast_replace_later_to self }
-  after_destroy_commit -> { broadcast_remove_to :order_sheet_media_properties, target: dom_id(self, :index) }
+  # after_create_commit -> { broadcast_prepend_later_to :order_sheet_media_properties, partial: "order_sheet_media_properties/index", locals: {order_sheet_media_property: self} }
+  # after_update_commit -> { broadcast_replace_later_to self }
+  # after_destroy_commit -> { broadcast_remove_to :order_sheet_media_properties, target: dom_id(self, :index) }
 
   belongs_to :order_sheet
   belongs_to :media_property
