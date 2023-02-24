@@ -8,10 +8,10 @@
       <span class="text-gray-400 font-light mx-2">\</span>
       Order Sheet #<%= @order_sheet.id %>
     </h1>
-    <%= link_to t("edit"), edit_order_sheet_path(@order_sheet), class: "btn btn-white" %>
+    <%= link_to t("edit"), edit_order_sheet_path(@order_sheet), class: "btn btn-tertiary" %>
   </div>
 
-  <div class="p-8 bg-white rounded shadow">
+  <div>
     <%= render @order_sheet %>
   </div>
 </div>

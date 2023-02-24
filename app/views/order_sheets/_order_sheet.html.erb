@@ -1,18 +1,57 @@
-<div id="<%= dom_id order_sheet %>">
-  <div class="mb-4">
-    <p class="text-sm font-medium text-gray-500">Effective start date</p>
-    <%= order_sheet.effective_start_date %>
-  </div>
-  <div class="mb-4">
-    <p class="text-sm font-medium text-gray-500">Effective end date</p>
-    <%= order_sheet.effective_end_date %>
-  </div>
-  <div class="mb-4">
-    <p class="text-sm font-medium text-gray-500">Date processed</p>
-    <%= order_sheet.date_processed %>
-  </div>
-  <div class="mb-4">
-    <p class="text-sm font-medium text-gray-500">Notes</p>
-    <%= order_sheet.notes %>
-  </div>
+<div id="<%= dom_id order_sheet %>" class="mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-6 sm:px-6 lg:max-w-7xl lg:grid-flow-col-dense lg:grid-cols-3">
+	<div class="space-y-6 lg:col-span-2 lg:col-start-1">
+		<!-- Description list-->
+		<section aria-labelledby="applicant-information-title">
+			<div class="bg-white shadow sm:rounded-lg">				
+				<div class="border-t border-gray-200 px-4 py-5 sm:px-6">
+					<dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
+						<div class="sm:col-span-1">
+							<dt class="text-sm font-bold border-b border-gray-200">Request Type(s)</dt>
+							<% order_sheet.request_types.each do |rt| %>	
+								<dd class="mt-1 text-sm text-gray-900"><%= rt.name %></dd>
+							<% end %>
+						</div>
+						<div class="sm:col-span-1">
+							<dt class="text-sm font-bold border-b border-gray-200">Media Type(s)</dt>
+							<% order_sheet.media_types.each do |mt| %>	
+								<dd class="mt-1 text-sm text-gray-900"><%= mt.name %></dd>
+							<% end %>
+						</div>
+						<div class="sm:col-span-1">
+							<dt class="text-sm font-bold border-b border-gray-200">Media Property and Budget</dt>
+							<% order_sheet.order_sheet_media_properties.each do |osmp| %>
+								<dd class="mt-1 text-sm text-gray-900"> <%= osmp.media_property.name %> - <%= number_to_currency(osmp.budget) %></dd>
+							<% end %>
+						</div>
+						<div class="sm:col-span-1">
+						</div>
+			
+						<div class="sm:col-span-1">
+							<dt class="text-sm font-medium text-gray-500">Effective start date</dt>
+							<dd class="mt-1 text-sm text-gray-900"><%= order_sheet.effective_start_date.strftime("%B %d, %Y") %></dd>
+						</div>
+						<div class="sm:col-span-1">
+							<dt class="text-sm font-medium text-gray-500">Effective end date</dt>
+							<dd class="mt-1 text-sm text-gray-900"><%= order_sheet.effective_end_date.strftime("%B %d, %Y") %></dd>
+						</div>
+						<div class="sm:col-span-1">
+							<dt class="text-sm font-medium text-gray-500">Date Processed</dt>
+							<dd class="mt-1 text-sm text-gray-900"><%= order_sheet.date_processed.strftime("%B %d, %Y") %></dd>
+						</div>
+						<div class="sm:col-span-1">
+							<dt class="text-sm font-medium text-gray-500"></dt>
+							<dd class="mt-1 text-sm text-gray-900"></dd>
+						</div>
+						<div class="sm:col-span-2">
+							<dt class="text-sm font-medium text-gray-500">Notes</dt>
+							<dd class="mt-1 text-sm text-gray-900"><%= order_sheet.notes %></dd>
+						</div>
+					</dl>
+				</div>
+				<div class="block bg-black px-4 py-4 text-center text-sm font-medium text-white-500 hover:text-white-700 sm:rounded-b-lg">
+				</div>
+			</div>
+		</section>
+	</div>
 </div>
+
