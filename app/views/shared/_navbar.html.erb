@@ -107,7 +107,7 @@
 </nav>
 <header class="bg-white shadow-sm">
   <div class="mx-auto max-w-8xl sm:px-6 lg:px-8">
-    <% unless current_account.nil? %>
+    <% unless current_account.nil? && user_signed_in? %>
       <% if current_account_user.admin? %>
         <%= render "shared/left_nav" %>
       <% else %>

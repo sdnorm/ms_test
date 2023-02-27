@@ -2,16 +2,55 @@
 <%= turbo_stream_from @order_sheet %>
 
 <div class="container px-4 mx-auto my-8">
-  <div class="flex items-center justify-between mb-4">
-    <h1 class="h3">
-      <%= link_to "Order Sheets", order_sheets_path, class: "text-black" %>
-      <span class="text-gray-400 font-light mx-2">\</span>
-      Order Sheet #<%= @order_sheet.id %>
-    </h1>
-    <%= link_to t("edit"), edit_order_sheet_path(@order_sheet), class: "btn btn-tertiary" %>
-  </div>
-
-  <div>
-    <%= render @order_sheet %>
+  <div class="overflow-hidden bg-white shadow sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6">
+      <div class="flex items-center justify-between">
+        <h1 class="h3">
+          <%= link_to "Order Sheets", order_sheets_path, class: "text-black" %>
+          <span class="text-gray-400 font-light mx-2">\</span>
+          Order Sheet #<%= @order_sheet.id %>
+        </h1>
+        <%= link_to t("edit"), edit_order_sheet_path(@order_sheet), class: "btn btn-tertiary" %>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 px-4 py-4 sm:px-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-bold border-b border-gray-200">Request Type(s)</dt>
+          <% @order_sheet.request_types.each do |rt| %>	
+            <dd class="mt-1 text-sm text-gray-900"><%= rt.name %></dd>
+          <% end %>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-bold border-b border-gray-200">Media Type(s)</dt>
+          <% @order_sheet.media_types.each do |mt| %>	
+            <dd class="mt-1 text-sm text-gray-900"><%= mt.name %></dd>
+          <% end %>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-bold border-b border-gray-200">Media Property and Budget</dt>
+          <% @order_sheet.order_sheet_media_properties.each do |osmp| %>
+            <dd class="mt-1 text-sm text-gray-900"> <%= osmp.media_property.name %> - <%= number_to_currency(osmp.budget) %></dd>
+          <% end %>
+        </div>
+        <div class="sm:col-span-1"></div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-bold border-b border-gray-200">Effective start date</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.effective_start_date.strftime("%B %d, %Y") %></dd>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-bold border-b border-gray-200">Effective end date</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.effective_end_date.strftime("%B %d, %Y") %></dd>
+        </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-bold border-b border-gray-200">Date Processed</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.date_processed.strftime("%B %d, %Y") %></dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-bold border-b border-gray-200">Notes</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.notes %></dd>
+        </div>
+      </dl>
+    </div>
   </div>
 </div>

@@ -45,6 +45,7 @@ class AccountInvitation < ApplicationRecord
     account_user = account.account_users.new(user: user, roles: roles)
     if account_user.valid?
       ApplicationRecord.transaction do
+        puts "account user stuff --------------- "
         account_user.save!
         destroy!
       end
