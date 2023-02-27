@@ -4,33 +4,58 @@
 <div class="container px-4 mx-auto my-8">
   <div class="flex items-center justify-between mb-4">
     <div>
-      <h1 class="h3">Order Sheets</h1>
+      <h1 class="h3">Order Sheets Index</h1>
 
       <div class="text-sm font-medium">
         <span class="text-gray-500">Sort by:</span>
-        <%= sortable @order_sheets, :effective_start_date, "Effective start date", class: "text-gray-700 mr-1" %>
-        <%= sortable @order_sheets, :effective_end_date, "Effective end date", class: "text-gray-700 mr-1" %>
+        <%= sortable @order_sheets, :id, "Order ID", class: "text-gray-700 mr-1" %>
+        <%= sortable @order_sheets, :effective_end_date, "Status(need to code)", class: "text-gray-700 mr-1" %>
         <%= sortable @order_sheets, :date_processed, "Date processed", class: "text-gray-700 mr-1" %>
-        <%= sortable @order_sheets, :notes, "Notes", class: "text-gray-700 mr-1" %>
       </div>
     </div>
-
-    <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-white" %>
+		<%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-tertiary" %>
   </div>
 
-  <%= tag.div id: ("order_sheets" if first_page?), class: "bg-white rounded-md shadow p-6 space-y-8" do %>
-    <%= render partial: "order_sheets/index", collection: @order_sheets, as: :order_sheet, cached: true %>
-
-    <div class="hidden only:flex flex-col items-center justify-between lg:flex-row">
-      <%= image_tag "empty.svg", class: "mb-4 lg:w-1/2" %>
-      <div class="flex-1 text-center">
-        <p class="mb-4 h3">Create your first Order Sheet</p>
-        <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-primary" %>
+	<div class="px-4 sm:px-6 lg:px-8">
+<div class="mt-8 flow-root">
+    <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+      <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+        <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
+          <table class="min-w-full divide-y divide-gray-300">
+            <thead class="bg-gray-50">
+              <tr>
+                <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Order ID</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Process Date</th>
+                <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+                  <span class="sr-only"></span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 bg-white">
+							<% @order_sheets.each do |os| %>
+              <tr>
+                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6"><%= os.id %></td>
+                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">Submitted/Approved</td>								
+               	<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+									<% unless os.date_processed == nil %>
+										<%= os.date_processed.strftime("%B %d, %Y") %>
+									<% end %>
+								</td>
+                <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+									<%= link_to "View", os, class: "btn btn-tertiary outline mr-2" %>
+                </td>
+              </tr>
+							<% end %>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
-  <% end %>
+  </div>
+</div>
 
-  <% if @pagy.pages > 1 %>
+	<% if @pagy.pages > 1 %>
     <div class="my-6 text-center">
       <%== pagy_nav(@pagy) %>
     </div>
