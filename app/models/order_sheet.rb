@@ -7,8 +7,18 @@
 #  effective_end_date   :datetime
 #  effective_start_date :datetime
 #  notes                :text
+#  status               :integer          default("submitted")
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
+#  user_id              :bigint
+#
+# Indexes
+#
+#  index_order_sheets_on_user_id  (user_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (user_id => users.id)
 #
 class OrderSheet < ApplicationRecord
   # Broadcast changes in realtime with Hotwire
@@ -22,8 +32,26 @@ class OrderSheet < ApplicationRecord
   has_many :request_types, through: :order_sheet_request_types
   has_many :order_sheet_media_types, dependent: :destroy, inverse_of: :order_sheet
   has_many :media_types, through: :order_sheet_media_types
+  has_many :order_sheet_statuses, dependent: :destroy, inverse_of: :order_sheet
+
+  belongs_to :user, optional: true
 
   accepts_nested_attributes_for :order_sheet_media_properties
   accepts_nested_attributes_for :order_sheet_media_types
   accepts_nested_attributes_for :order_sheet_request_types
+  accepts_nested_attributes_for :order_sheet_statuses
+
+  enum status: {
+    submitted: 0,
+    approved: 1,
+    completed: 2,
+    pending: 3,
+    rejected: 4
+  }
+
+  after_create :create_order_sheet_status_record
+
+  def create_order_sheet_status_record
+    order_sheet_statuses.create(name: status)
+  end
 end

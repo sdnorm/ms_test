@@ -7,7 +7,14 @@ class OrderSheetsController < ApplicationController
 
   # GET /order_sheets
   def index
-    @pagy, @order_sheets = pagy(OrderSheet.sort_by_params(params[:sort], sort_direction))
+    if current_account_user.admin?
+      order_sheets = OrderSheet.sort_by_params(params[:sort], sort_direction)
+    elsif current_account_user.member?
+      order_sheets = OrderSheet.where(user_id: current_user.id).sort_by_params(params[:sort], sort_direction)
+    elsif current_user.admin?
+      order_sheets = OrderSheet.sort_by_params(params[:sort], sort_direction)
+    end
+    @pagy, @order_sheets = pagy(order_sheets)
 
     # Uncomment to authorize with Pundit
     # authorize @order_sheets
@@ -26,6 +33,7 @@ class OrderSheetsController < ApplicationController
     @order_sheet.order_sheet_media_types.build
     @media_properties = MediaProperty.all
     @order_sheet.order_sheet_media_properties.build
+
     # Uncomment to authorize with Pundit
     # authorize @order_sheet
   end
@@ -35,6 +43,8 @@ class OrderSheetsController < ApplicationController
     @request_types = RequestType.all
     @media_types = MediaType.all
     @media_properties = MediaProperty.all
+
+    @order_sheet.order_sheet_statuses.build
   end
 
   # POST /order_sheets or /order_sheets.json
@@ -43,6 +53,9 @@ class OrderSheetsController < ApplicationController
 
     # Uncomment to authorize with Pundit
     # authorize @order_sheet
+
+    @order_sheet.status = 0
+    @order_sheet.user = current_user
 
     respond_to do |format|
       if @order_sheet.save
@@ -108,6 +121,10 @@ class OrderSheetsController < ApplicationController
       :effective_end_date,
       :date_processed,
       :notes,
+      order_sheet_statuses_attributes: [
+        :id,
+        :name
+      ],
       order_sheet_request_types_attributes: [
         :id,
         :request_type_id

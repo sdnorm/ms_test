@@ -12,13 +12,15 @@ class OrderSheetDashboard < Administrate::BaseDashboard
     date_processed: Field::DateTime,
     effective_end_date: Field::DateTime,
     effective_start_date: Field::DateTime,
-    media_properties: Field::HasMany,
     media_types: Field::HasMany,
     notes: Field::Text,
     order_sheet_media_properties: Field::HasMany,
     order_sheet_media_types: Field::HasMany,
     order_sheet_request_types: Field::HasMany,
+    order_sheet_statuses: Field::HasMany,
     request_types: Field::HasMany,
+    status: Field::Select.with_options(searchable: false, collection: ->(field) { field.resource.class.send(field.attribute.to_s.pluralize).keys }),
+    user: Field::BelongsTo,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
   }.freeze
@@ -42,13 +44,15 @@ class OrderSheetDashboard < Administrate::BaseDashboard
     date_processed
     effective_end_date
     effective_start_date
-    media_properties
     media_types
     notes
     order_sheet_media_properties
     order_sheet_media_types
     order_sheet_request_types
+    order_sheet_statuses
     request_types
+    status
+    user
     created_at
     updated_at
   ].freeze
@@ -66,7 +70,10 @@ class OrderSheetDashboard < Administrate::BaseDashboard
     order_sheet_media_properties
     order_sheet_media_types
     order_sheet_request_types
+    order_sheet_statuses
     request_types
+    status
+    user
   ].freeze
 
   # COLLECTION_FILTERS

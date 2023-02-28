@@ -107,11 +107,13 @@
 </nav>
 <header class="bg-white shadow-sm">
   <div class="mx-auto max-w-8xl sm:px-6 lg:px-8">
-    <% unless current_account.nil? && user_signed_in? %>
-      <% if current_account_user.admin? %>
-        <%= render "shared/left_nav" %>
-      <% else %>
-        <%= render "shared/member_left_nav" %>
+    <% if user_signed_in? %>
+      <% unless current_account.nil? %>
+        <% if current_account_user.admin? %>
+          <%= render "shared/left_nav" %>
+        <% else %>
+          <%= render "shared/member_left_nav" %>
+        <% end %>
       <% end %>
     <% end %>
   </div>

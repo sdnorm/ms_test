@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_23_182849) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_28_063557) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -157,14 +157,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_23_182849) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "media_property_budgets", force: :cascade do |t|
-    t.decimal "budget"
-    t.bigint "media_property_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["media_property_id"], name: "index_media_property_budgets_on_media_property_id"
-  end
-
   create_table "media_types", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -222,6 +214,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_23_182849) do
     t.index ["request_type_id"], name: "index_order_sheet_request_types_on_request_type_id"
   end
 
+  create_table "order_sheet_statuses", force: :cascade do |t|
+    t.bigint "order_sheet_id", null: false
+    t.integer "name", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_sheet_id"], name: "index_order_sheet_statuses_on_order_sheet_id"
+  end
+
   create_table "order_sheets", force: :cascade do |t|
     t.datetime "effective_start_date"
     t.datetime "effective_end_date"
@@ -229,6 +229,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_23_182849) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "status", default: 0
+    t.bigint "user_id"
+    t.index ["user_id"], name: "index_order_sheets_on_user_id"
   end
 
   create_table "pay_charges", force: :cascade do |t|
@@ -398,13 +401,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_23_182849) do
   add_foreign_key "accounts", "users", column: "owner_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "api_tokens", "users"
-  add_foreign_key "media_property_budgets", "media_properties"
   add_foreign_key "order_sheet_media_properties", "media_properties"
   add_foreign_key "order_sheet_media_properties", "order_sheets"
   add_foreign_key "order_sheet_media_types", "media_types"
   add_foreign_key "order_sheet_media_types", "order_sheets"
   add_foreign_key "order_sheet_request_types", "order_sheets"
   add_foreign_key "order_sheet_request_types", "request_types"
+  add_foreign_key "order_sheet_statuses", "order_sheets"
+  add_foreign_key "order_sheets", "users"
   add_foreign_key "pay_charges", "pay_customers", column: "customer_id"
   add_foreign_key "pay_payment_methods", "pay_customers", column: "customer_id"
   add_foreign_key "pay_subscriptions", "pay_customers", column: "customer_id"

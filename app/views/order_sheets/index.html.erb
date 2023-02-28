@@ -8,14 +8,15 @@
       <div class="text-sm font-medium">
         <span class="text-gray-500">Sort by:</span>
         <%= sortable @order_sheets, :id, "Order ID", class: "text-gray-700 mr-1" %>
-        <%= sortable @order_sheets, :effective_end_date, "Status(need to code)", class: "text-gray-700 mr-1" %>
+        <%= sortable @order_sheets, :effective_end_date, "Status", class: "text-gray-700 mr-1" %>
         <%= sortable @order_sheets, :date_processed, "Date processed", class: "text-gray-700 mr-1" %>
       </div>
     </div>
 		<%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-tertiary" %>
   </div>
 	<div class="px-4 sm:px-6 lg:px-8">
-    <div class="mt-8 flow-root">
+    <% if @order_sheets.count > 0 %>
+      <div class="mt-8 flow-root">
         <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
           <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
             <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
@@ -40,8 +41,8 @@
                       <% end %>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                      <div class="rounded-full py-1 px-4 text-xs inline-block <%= status_helper(@ordersheet.status) %> font-bold leading-normal uppercase mr-2">
-                        Approved
+                      <div class="rounded-full py-1 px-4 text-xs inline-block <%= status_helper(os.status) %> font-bold leading-normal uppercase mr-2">
+                        <%= os.status %>
                       </div>
                     </td>
                     <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
@@ -55,8 +56,16 @@
           </div>
         </div>
       </div>
-    </div>
-
+    <% else %>
+      <div class="hidden only:flex flex-col items-center justify-between lg:flex-row">
+        <%= image_tag "empty.svg", class: "mb-4 lg:w-1/2" %>
+        <div class="flex-1 text-center">
+          <p class="mb-4 h3">Create your first Order Sheet</p>
+          <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-primary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
 	<% if @pagy.pages > 1 %>
     <div class="my-6 text-center">
       <%== pagy_nav(@pagy) %>

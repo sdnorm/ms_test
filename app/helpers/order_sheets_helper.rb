@@ -1,12 +1,13 @@
 module OrderSheetsHelper
   def status_helper(order_sheet_status)
-    if order_sheet_status == "Approved"
+    lower_care_order_sheet_status = order_sheet_status.downcase
+    if lower_care_order_sheet_status == "approved"
       "text-white bg-secondary-500"
-    elsif order_sheet_status == "Completed"
+    elsif lower_care_order_sheet_status == "completed"
       "text-white bg-tertiary-500"
-    elsif order_sheet_status == "Pending"
+    elsif lower_care_order_sheet_status == "pending"
       "text-white bg-orange-400"
-    elsif order_sheet_status == "Rejected"
+    elsif lower_care_order_sheet_status == "rejected"
       "text-white bg-red-400"
     else # submitted
       "text-white bg-primary-500"
