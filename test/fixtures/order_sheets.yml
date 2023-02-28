@@ -29,9 +29,13 @@ one:
   effective_end_date: 2023-02-17 23:10:23
   date_processed: 2023-02-17 23:10:23
   notes: MyText
+  account: one
+  user: one
 
 two:
   effective_start_date: 2023-02-17 23:10:23
   effective_end_date: 2023-02-17 23:10:23
   date_processed: 2023-02-17 23:10:23
   notes: MyText
+  account: one
+  user: one
