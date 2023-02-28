@@ -497,6 +497,7 @@ en:
     account_transferred: "%{previous_owner} made you owner of the %{account} account."
     empty: "Nothing to see here — yet."
     empty_description: "We'll let you know when you have new notifications."
+    status_changed: "The status on your order sheet (%{order_sheet_id}) has changed to %{status}."
 
   activerecord:
     attributes:

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_28_063557) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_28_145424) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -231,6 +231,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_28_063557) do
     t.datetime "updated_at", null: false
     t.integer "status", default: 0
     t.bigint "user_id"
+    t.bigint "account_id", null: false
+    t.index ["account_id"], name: "index_order_sheets_on_account_id"
     t.index ["user_id"], name: "index_order_sheets_on_user_id"
   end
 
@@ -408,6 +410,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_28_063557) do
   add_foreign_key "order_sheet_request_types", "order_sheets"
   add_foreign_key "order_sheet_request_types", "request_types"
   add_foreign_key "order_sheet_statuses", "order_sheets"
+  add_foreign_key "order_sheets", "accounts"
   add_foreign_key "order_sheets", "users"
   add_foreign_key "pay_charges", "pay_customers", column: "customer_id"
   add_foreign_key "pay_payment_methods", "pay_customers", column: "customer_id"

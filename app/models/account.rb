@@ -47,6 +47,8 @@ class Account < ApplicationRecord
   has_one_attached :avatar
   pay_customer stripe_attributes: :stripe_attributes
 
+  has_many :order_sheets, dependent: :destroy
+
   validates :name, presence: true
   validates :domain, exclusion: {in: RESERVED_DOMAINS, message: :reserved}
   validates :subdomain, exclusion: {in: RESERVED_SUBDOMAINS, message: :reserved}, format: {with: /\A[a-zA-Z0-9]+[a-zA-Z0-9\-_]*[a-zA-Z0-9]+\Z/, message: :format, allow_blank: true}

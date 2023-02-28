@@ -1,8 +1,15 @@
 <%# Place any links for the LEFT side of the nav bar here. Be sure to add class: "nav-link" to each item for proper spacing. %>
-<%= nav_link_to "Categories", categories_path, class: "nav-link" %>
-<%= nav_link_to "Order Sheets", order_sheets_path, class: "nav-link" %>
-<%= nav_link_to "Budget Groups", budget_groups_path, class: "nav-link" %>
-<%= nav_link_to "Channels", channels_path, class: "nav-link" %>
-<%= nav_link_to "Request Types", request_types_path, class: "nav-link" %>
-<%= nav_link_to "Media Types", media_types_path, class: "nav-link" %>
-<%= nav_link_to "Media Properties", media_properties_path, class: "nav-link" %>
+<div data-controller='toggle' class="m-2">
+  <div data-action='click->toggle#toggle touch->toggle#toggle' class="btn btn-primary outline mr-2">
+    Order Sheet Settings
+  </div>
+  <div data-toggle-target='toggleable' class="m-4 hidden">
+    <%= nav_link_to "Categories", categories_path, class: "nav-link" %>
+    <%= nav_link_to "Order Sheets", order_sheets_path, class: "nav-link" %>
+    <%= nav_link_to "Budget Groups", budget_groups_path, class: "nav-link" %>
+    <%= nav_link_to "Channels", channels_path, class: "nav-link" %>
+    <%= nav_link_to "Request Types", request_types_path, class: "nav-link" %>
+    <%= nav_link_to "Media Types", media_types_path, class: "nav-link" %>
+    <%= nav_link_to "Media Properties", media_properties_path, class: "nav-link" %>
+  </div>
+</div>

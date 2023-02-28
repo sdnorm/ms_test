@@ -1,0 +1,40 @@
+<div id="<%= dom_id(order_sheet, :index_list_item) %>">
+  <%= turbo_stream_from order_sheet %>
+  <li>
+    <%= link_to order_sheet, class: "block hover:bg-gray-50" do %>
+      <div class="px-4 py-4 sm:px-6">
+        <div class="flex items-center justify-between">
+          <p class="truncate text-sm font-medium text-indigo-600">Order Sheet # <%= order_sheet.id %></p>
+          <div class="ml-2 flex flex-shrink-0">
+            <p class="inline-flex rounded-full <%= status_helper(order_sheet.status) %> px-2 text-sm font-semibold leading-5"><%= order_sheet.status %></p>
+          </div>
+        </div>
+        <div class="mt-2 sm:flex sm:justify-between">
+          <div class="mt-2 flex items-center text-sm text-gray-500 sm:mt-0">
+            <svg class="mr-1.5 h-5 w-5 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.75 2a.75.75 0 01.75.75V4h7V2.75a.75.75 0 011.5 0V4h.25A2.75 2.75 0 0118 6.75v8.5A2.75 2.75 0 0115.25 18H4.75A2.75 2.75 0 012 15.25v-8.5A2.75 2.75 0 014.75 4H5V2.75A.75.75 0 015.75 2zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75z" clip-rule="evenodd" />
+            </svg>
+            <p>
+              Process Date:
+              <time datetime="2020-01-07"><%= order_sheet.date_processed.strftime("%B %d, %Y") %></time>
+            </p>
+          </div>
+          <div class="mt-2 flex items-center text-sm text-gray-500 sm:mt-0">
+            <svg class="mr-1.5 h-5 w-5 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.75 2a.75.75 0 01.75.75V4h7V2.75a.75.75 0 011.5 0V4h.25A2.75 2.75 0 0118 6.75v8.5A2.75 2.75 0 0115.25 18H4.75A2.75 2.75 0 012 15.25v-8.5A2.75 2.75 0 014.75 4H5V2.75A.75.75 0 015.75 2zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75z" clip-rule="evenodd" />
+            </svg>
+            <p>
+              Start Date:
+              <time datetime="2020-01-07"><%= order_sheet.effective_start_date.strftime("%B %d, %Y") %></time>
+            </p>
+            <p>&nbsp-&nbsp</p>
+            <p>
+              End Date:
+              <time datetime="2020-01-07"><%= order_sheet.effective_end_date.strftime("%B %d, %Y") %></time>
+            </p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </li>
+</div>

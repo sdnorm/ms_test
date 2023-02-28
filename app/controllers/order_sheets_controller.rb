@@ -56,6 +56,7 @@ class OrderSheetsController < ApplicationController
 
     @order_sheet.status = 0
     @order_sheet.user = current_user
+    @order_sheet.account = current_account
 
     respond_to do |format|
       if @order_sheet.save

@@ -16,45 +16,12 @@
   </div>
 	<div class="px-4 sm:px-6 lg:px-8">
     <% if @order_sheets.count > 0 %>
-      <div class="mt-8 flow-root">
-        <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
-          <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
-            <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
-              <table class="min-w-full divide-y divide-gray-300">
-                <thead class="bg-gray-50">
-                  <tr>
-                    <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Order ID</th>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Process Date</th>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
-                    <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                      <span class="sr-only"></span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200 bg-white">
-                  <% @order_sheets.each do |os| %>
-                  <tr>
-                    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6"><%= os.id %></td>							
-                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                      <% unless os.date_processed == nil %>
-                        <%= os.date_processed.strftime("%B %d, %Y") %>
-                      <% end %>
-                    </td>
-                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                      <div class="rounded-full py-1 px-4 text-xs inline-block <%= status_helper(os.status) %> font-bold leading-normal uppercase mr-2">
-                        <%= os.status %>
-                      </div>
-                    </td>
-                    <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                      <%= link_to "View", os, class: "btn btn-tertiary outline mr-2" %>
-                    </td>
-                  </tr>
-                  <% end %>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+      <div class="overflow-hidden bg-white shadow sm:rounded-md">
+        <ul role="list" class="list-none divide-y divide-gray-200">
+          <% @order_sheets.each do |order_sheet| %>
+            <%= render "index_list_item", order_sheet: order_sheet %>
+          <% end %>
+        </ul>
       </div>
     <% else %>
       <div class="hidden only:flex flex-col items-center justify-between lg:flex-row">

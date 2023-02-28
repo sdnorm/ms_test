@@ -24,8 +24,3 @@ MediaProperty.create([
   {name: "Youtube"},
   {name: "Facebook"}
 ])
-
-MediaPropertyBudget.create([
-  {budget: 1000},
-  {budget: 2000}
-])

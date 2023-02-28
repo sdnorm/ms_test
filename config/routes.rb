@@ -1,18 +1,5 @@
 # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
 Rails.application.routes.draw do
-  resources :media_properties
-  resources :media_types
-  resources :request_types
-  resources :channels
-  resources :budget_groups
-  resources :order_sheets do
-    collection do
-      get "order_sheet_request_type_field"
-      get "order_sheet_media_type_field"
-      get "order_sheet_media_property_field"
-    end
-  end
-  resources :categories
   draw :turbo
 
   # Jumpstart views
@@ -157,9 +144,22 @@ Rails.application.routes.draw do
   match "/500", via: :all, to: "errors#internal_server_error"
 
   authenticated :user do
-    root to: "dashboard#show", as: :user_root
+    root to: "order_sheets#index", as: :user_root
     # Alternate route to use if logged in users should still see public root
     # get "/dashboard", to: "dashboard#show", as: :user_root
+    resources :media_properties
+    resources :media_types
+    resources :request_types
+    resources :channels
+    resources :budget_groups
+    resources :order_sheets do
+      collection do
+        get "order_sheet_request_type_field"
+        get "order_sheet_media_type_field"
+        get "order_sheet_media_property_field"
+      end
+    end
+    resources :categories
   end
 
   # Public marketing homepage

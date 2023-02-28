@@ -18,9 +18,9 @@
 #
 class OrderSheetStatus < ApplicationRecord
   # Broadcast changes in realtime with Hotwire
-  after_create_commit -> { broadcast_prepend_later_to :order_sheet_statuses, partial: "order_sheet_statuses/index", locals: {order_sheet_status: self} }
-  after_update_commit -> { broadcast_replace_later_to self }
-  after_destroy_commit -> { broadcast_remove_to :order_sheet_statuses, target: dom_id(self, :index) }
+  # after_create_commit -> { broadcast_prepend_later_to :order_sheet_statuses, partial: "order_sheet_statuses/index", locals: {order_sheet_status: self} }
+  # after_update_commit -> { broadcast_replace_later_to self }
+  # after_destroy_commit -> { broadcast_remove_to :order_sheet_statuses, target: dom_id(self, :index) }
 
   belongs_to :order_sheet
 
@@ -32,7 +32,11 @@ class OrderSheetStatus < ApplicationRecord
     rejected: 4
   }
 
-  after_create :update_status_on_order_sheet
+  after_create :update_status_on_order_sheet, unless: :first_order_sheet_states?
+
+  def first_order_sheet_states?
+    order_sheet.order_sheet_statuses.count == 1
+  end
 
   def update_status_on_order_sheet
     order_sheet.update(status: name)
