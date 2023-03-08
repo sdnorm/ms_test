@@ -122,6 +122,7 @@ class OrderSheetsController < ApplicationController
       :effective_end_date,
       :date_processed,
       :notes,
+      :budget_type,
       order_sheet_statuses_attributes: [
         :id,
         :name
