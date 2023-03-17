@@ -3,6 +3,7 @@
 # Table name: order_sheets
 #
 #  id                   :bigint           not null, primary key
+#  budget_assignment    :string
 #  budget_type          :string
 #  date_processed       :datetime
 #  effective_end_date   :datetime

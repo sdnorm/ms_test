@@ -29,8 +29,8 @@ class OrderSheetsController < ApplicationController
     @order_sheet = OrderSheet.new
     @request_types = RequestType.all
     @order_sheet.order_sheet_request_types.build
-    @media_types = MediaType.all
-    @order_sheet.order_sheet_media_types.build
+    # @media_types = MediaType.all
+    # @order_sheet.order_sheet_media_types.build
     @media_properties = MediaProperty.all
     @order_sheet.order_sheet_media_properties.build
 
@@ -41,7 +41,7 @@ class OrderSheetsController < ApplicationController
   # GET /order_sheets/1/edit
   def edit
     @request_types = RequestType.all
-    @media_types = MediaType.all
+    # @media_types = MediaType.all
     @media_properties = MediaProperty.all
 
     @order_sheet.order_sheet_statuses.build
@@ -95,9 +95,9 @@ class OrderSheetsController < ApplicationController
     @request_types = RequestType.all
   end
 
-  def order_sheet_media_type_field
-    @media_types = MediaType.all
-  end
+  # def order_sheet_media_type_field
+  #   @media_types = MediaType.all
+  # end
 
   def order_sheet_media_property_field
     @media_properties = MediaProperty.all
@@ -123,6 +123,7 @@ class OrderSheetsController < ApplicationController
       :date_processed,
       :notes,
       :budget_type,
+      :budget_assignment,
       order_sheet_statuses_attributes: [
         :id,
         :name
@@ -131,16 +132,17 @@ class OrderSheetsController < ApplicationController
         :id,
         :request_type_id
       ],
-      order_sheet_media_types_attributes: [
-        :id,
-        :media_type_id
-      ],
       order_sheet_media_properties_attributes: [
         :id,
         :media_property_id,
         :budget
       ]
     )
+
+    # order_sheet_media_types_attributes: [
+    #   :id,
+    #   :media_type_id
+    # ],
 
     # Uncomment to use Pundit permitted attributes
     # params.require(:order_sheet).permit(policy(@order_sheet).permitted_attributes)

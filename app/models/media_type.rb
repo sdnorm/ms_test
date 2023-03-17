@@ -13,6 +13,6 @@ class MediaType < ApplicationRecord
   # after_update_commit -> { broadcast_replace_later_to self }
   # after_destroy_commit -> { broadcast_remove_to :media_types, target: dom_id(self, :index) }
 
-  has_many :order_sheet_media_types
-  has_many :order_sheets, through: :order_sheet_media_types
+  # has_many :order_sheet_media_types
+  # has_many :order_sheets, through: :order_sheet_media_types
 end
