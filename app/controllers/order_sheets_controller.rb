@@ -27,12 +27,10 @@ class OrderSheetsController < ApplicationController
   # GET /order_sheets/new
   def new
     @order_sheet = OrderSheet.new
-    @request_types = RequestType.all
-    @order_sheet.order_sheet_request_types.build
-    # @media_types = MediaType.all
-    # @order_sheet.order_sheet_media_types.build
     @media_properties = MediaProperty.all
     @order_sheet.order_sheet_media_properties.build
+
+    @general_budget_selected = true
 
     # Uncomment to authorize with Pundit
     # authorize @order_sheet
@@ -124,13 +122,11 @@ class OrderSheetsController < ApplicationController
       :notes,
       :budget_type,
       :budget_assignment,
+      :request_type,
+      :general_budget_type,
       order_sheet_statuses_attributes: [
         :id,
         :name
-      ],
-      order_sheet_request_types_attributes: [
-        :id,
-        :request_type_id
       ],
       order_sheet_media_properties_attributes: [
         :id,
@@ -138,11 +134,6 @@ class OrderSheetsController < ApplicationController
         :budget
       ]
     )
-
-    # order_sheet_media_types_attributes: [
-    #   :id,
-    #   :media_type_id
-    # ],
 
     # Uncomment to use Pundit permitted attributes
     # params.require(:order_sheet).permit(policy(@order_sheet).permitted_attributes)

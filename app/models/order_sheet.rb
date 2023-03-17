@@ -3,12 +3,18 @@
 # Table name: order_sheets
 #
 #  id                   :bigint           not null, primary key
-#  budget_assignment    :string
-#  budget_type          :string
+#  avod_budget          :boolean          default(FALSE)
+#  base_budget          :boolean
+#  budget_assignment    :bigint
+#  budget_type          :bigint
 #  date_processed       :datetime
 #  effective_end_date   :datetime
 #  effective_start_date :datetime
+#  general_budget       :boolean          default(FALSE)
+#  general_budget_type  :bigint
+#  name                 :string
 #  notes                :text
+#  request_type         :bigint
 #  status               :integer          default("submitted")
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
@@ -33,18 +39,12 @@ class OrderSheet < ApplicationRecord
 
   has_many :order_sheet_media_properties, dependent: :destroy, inverse_of: :order_sheet
   has_many :media_properties, through: :order_sheet_media_properties
-  has_many :order_sheet_request_types, dependent: :destroy, inverse_of: :order_sheet
-  has_many :request_types, through: :order_sheet_request_types
-  # has_many :order_sheet_media_types, dependent: :destroy, inverse_of: :order_sheet
-  # has_many :media_types, through: :order_sheet_media_types
   has_many :order_sheet_statuses, dependent: :destroy, inverse_of: :order_sheet
 
   belongs_to :user, optional: true
   belongs_to :account
 
   accepts_nested_attributes_for :order_sheet_media_properties
-  # accepts_nested_attributes_for :order_sheet_media_types
-  accepts_nested_attributes_for :order_sheet_request_types
   accepts_nested_attributes_for :order_sheet_statuses
 
   enum status: {
@@ -54,6 +54,34 @@ class OrderSheet < ApplicationRecord
     pending: 3,
     rejected: 4
   }
+
+  enum request_type: {
+    additional_media: 0,
+    hyper_local: 1
+  }
+
+  enum budget_assignment: {
+    sem: 0,
+    multicultural: 1,
+    display: 2,
+    video: 3,
+    paid_social: 4,
+    online_radio: 5
+  }
+
+  enum budget_type: {
+    general: 0,
+    avod: 1
+  }
+
+  enum general_budget_type: {
+    tda_sales: 0,
+    conquest: 1,
+    retention: 2,
+    hyper_local: 3,
+    parts_and_service: 4,
+    tcuv: 5
+  }, _prefix: :general
 
   after_create :create_order_sheet_status_record
 

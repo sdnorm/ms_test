@@ -149,7 +149,6 @@ Rails.application.routes.draw do
     # get "/dashboard", to: "dashboard#show", as: :user_root
     resources :media_properties
     resources :media_types
-    resources :request_types
     resources :channels
     resources :budget_groups
     resources :order_sheets do

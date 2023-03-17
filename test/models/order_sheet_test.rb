@@ -3,12 +3,18 @@
 # Table name: order_sheets
 #
 #  id                   :bigint           not null, primary key
-#  budget_assignment    :string
-#  budget_type          :string
+#  avod_budget          :boolean          default(FALSE)
+#  base_budget          :boolean
+#  budget_assignment    :bigint
+#  budget_type          :bigint
 #  date_processed       :datetime
 #  effective_end_date   :datetime
 #  effective_start_date :datetime
+#  general_budget       :boolean          default(FALSE)
+#  general_budget_type  :bigint
+#  name                 :string
 #  notes                :text
+#  request_type         :bigint
 #  status               :integer          default("submitted")
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null

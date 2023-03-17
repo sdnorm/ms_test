@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_17_020601) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_17_145636) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -204,24 +204,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_17_020601) do
     t.index ["order_sheet_id"], name: "index_order_sheet_media_properties_on_order_sheet_id"
   end
 
-  create_table "order_sheet_media_types", force: :cascade do |t|
-    t.bigint "order_sheet_id", null: false
-    t.bigint "media_type_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["media_type_id"], name: "index_order_sheet_media_types_on_media_type_id"
-    t.index ["order_sheet_id"], name: "index_order_sheet_media_types_on_order_sheet_id"
-  end
-
-  create_table "order_sheet_request_types", force: :cascade do |t|
-    t.bigint "order_sheet_id", null: false
-    t.bigint "request_type_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["order_sheet_id"], name: "index_order_sheet_request_types_on_order_sheet_id"
-    t.index ["request_type_id"], name: "index_order_sheet_request_types_on_request_type_id"
-  end
-
   create_table "order_sheet_statuses", force: :cascade do |t|
     t.bigint "order_sheet_id", null: false
     t.integer "name", default: 0
@@ -240,8 +222,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_17_020601) do
     t.integer "status", default: 0
     t.bigint "user_id"
     t.bigint "account_id", null: false
-    t.string "budget_type"
-    t.string "budget_assignment"
+    t.bigint "budget_type"
+    t.bigint "budget_assignment"
+    t.boolean "base_budget"
+    t.string "name"
+    t.bigint "request_type"
+    t.bigint "general_budget_type"
+    t.boolean "general_budget", default: false
+    t.boolean "avod_budget", default: false
     t.index ["account_id"], name: "index_order_sheets_on_account_id"
     t.index ["user_id"], name: "index_order_sheets_on_user_id"
   end
@@ -415,10 +403,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_17_020601) do
   add_foreign_key "api_tokens", "users"
   add_foreign_key "order_sheet_media_properties", "media_properties"
   add_foreign_key "order_sheet_media_properties", "order_sheets"
-  add_foreign_key "order_sheet_media_types", "media_types"
-  add_foreign_key "order_sheet_media_types", "order_sheets"
-  add_foreign_key "order_sheet_request_types", "order_sheets"
-  add_foreign_key "order_sheet_request_types", "request_types"
   add_foreign_key "order_sheet_statuses", "order_sheets"
   add_foreign_key "order_sheets", "accounts"
   add_foreign_key "order_sheets", "users"

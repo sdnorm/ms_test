@@ -27,9 +27,8 @@ class OrderSheetStatus < ApplicationRecord
   enum name: {
     submitted: 0,
     approved: 1,
-    completed: 2,
-    pending: 3,
-    rejected: 4
+    expired: 2, # out of date
+    archived: 3 # rejected
   }
 
   after_create :update_status_on_order_sheet, unless: :first_order_sheet_states?
