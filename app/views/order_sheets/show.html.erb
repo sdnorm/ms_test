@@ -44,15 +44,21 @@
         <div class="sm:col-span-1"></div>
         <div class="sm:col-span-1">
           <dt class="text-sm font-bold border-b border-gray-200">Effective start date</dt>
+					<% unless @order_sheet.effective_start_date == nil %>
           <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.effective_start_date.strftime("%B %d, %Y") %></dd>
+					<% end %>
         </div>
         <div class="sm:col-span-1">
           <dt class="text-sm font-bold border-b border-gray-200">Effective end date</dt>
+					<% unless @order_sheet.effective_start_date == nil %>
           <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.effective_end_date.strftime("%B %d, %Y") %></dd>
+					<% end %>
         </div>
         <div class="sm:col-span-1">
           <dt class="text-sm font-bold border-b border-gray-200">Date Processed</dt>
+					<% unless @order_sheet.effective_start_date == nil %>
           <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.date_processed.strftime("%B %d, %Y") %></dd>
+					<% end %>
         </div>
         <div class="sm:col-span-2">
           <dt class="text-sm font-bold border-b border-gray-200">Notes</dt>

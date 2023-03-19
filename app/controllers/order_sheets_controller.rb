@@ -38,7 +38,7 @@ class OrderSheetsController < ApplicationController
 
   # GET /order_sheets/1/edit
   def edit
-    @request_types = RequestType.all
+    # @request_types = RequestType.all
     # @media_types = MediaType.all
     @media_properties = MediaProperty.all
 
