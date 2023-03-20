@@ -1,9 +1,8 @@
 <div class="py-32 max-w-2xl m-auto text-center flex flex-col items-center justify-center">
-  <h1 class="mb-2">Welcome to Jumpstart</h1>
-  <p class="mb-6 text-gray-700 leading-normal text-xl">Jumpstart is the perfect starting point for your next Ruby on Rails app. Skip the boilerplate setup and build your app faster.</p>
+  <%= link_to "Log In", new_user_session_path, class: 'btn btn-large btn-primary' %>
 
   <% if Rails.env.development? %>
-    <div class="flex flex-col items-center md:flex-row">
+    <div class="flex flex-col items-center md:flex-row mt-4">
       <div class="w-full md:w-auto">
         <%= link_to "Configure Jumpstart", jumpstart_path, data: { turbo: false }, class: "btn btn-primary lg:mr-4 mr-0 lg:mb-0 mb-4" %>
       </div>
