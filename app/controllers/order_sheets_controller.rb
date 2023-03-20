@@ -120,6 +120,7 @@ class OrderSheetsController < ApplicationController
       :effective_end_date,
       :date_processed,
       :notes,
+      :base_budget,
       :budget_type,
       :budget_assignment,
       :request_type,
