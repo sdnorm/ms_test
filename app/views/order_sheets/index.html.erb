@@ -17,12 +17,33 @@
 	<div class="px-4 sm:px-6 lg:px-8">
     <% if @order_sheets.count > 0 %>
       <div class="overflow-hidden bg-white shadow sm:rounded-md">
-        <ul role="list" class="list-none divide-y divide-gray-200">
-          <% @order_sheets.each do |order_sheet| %>
-            <%= render "index_list_item", order_sheet: order_sheet %>
-          <% end %>
-        </ul>
-      </div>
+				<div data-controller="tabs" data-tabs-active-tab="-mb-px tab-active transition">
+					<ul class="list-none list-reset flex border-b">
+						<li class="mr-1" data-tabs-target="tab" data-action="click->tabs#change">
+							<a class="inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" href="#">Base Budget</a>
+						</li>
+						<li class="mr-1" data-tabs-target="tab" data-action="click->tabs#change">
+							<a class="inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" href="#">Non-Base Budget</a>
+						</li>
+					</ul>
+				<div class="hidden py-4 px-4" data-tabs-target="panel">
+					<ul role="list" class="list-none divide-y divide-gray-200">
+						<% @order_sheets.each do |order_sheet| %>
+							<% if order_sheet.base_budget == true %>
+								<%= render "index_list_item", order_sheet: order_sheet %>
+							<% end %>
+						<% end %>
+					</ul>
+				</div>
+  		<div class="hidden py-4 px-4" data-tabs-target="panel">
+				<ul role="list" class="list-none divide-y divide-gray-200">
+						<% @order_sheets.each do |os| %>
+							<% if os.base_budget == false %>
+								<%= render "index_list_item", order_sheet: os %>
+							<% end %>
+						<% end %>
+					</ul>
+			</div>
     <% else %>
       <div class="hidden only:flex flex-col items-center justify-between lg:flex-row">
         <%= image_tag "empty.svg", class: "mb-4 lg:w-1/2" %>
