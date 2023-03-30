@@ -8,19 +8,19 @@
 
 User.create name: "Super Admin", email: "super@admin.com", password: "password", password_confirmation: "password", admin: true, terms_of_service: true
 
-RequestType.create([
-  {name: "Additional Media"},
-  {name: "Hyper Local"}
-])
+# RequestType.create([
+#   {name: "Additional Media"},
+#   {name: "Hyper Local"}
+# ])
 
-MediaType.create([
-  {name: "SEM"},
-  {name: "Display Banner"},
-  {name: "Paid Social"},
-  {name: "CTV"}
-])
+# MediaType.create([
+#   {name: "SEM"},
+#   {name: "Display Banner"},
+#   {name: "Paid Social"},
+#   {name: "CTV"}
+# ])
 
-MediaProperty.create([
-  {name: "Youtube"},
-  {name: "Facebook"}
-])
+# MediaProperty.create([
+#   {name: "Youtube"},
+#   {name: "Facebook"}
+# ])
