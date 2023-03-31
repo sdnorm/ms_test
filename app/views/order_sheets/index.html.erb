@@ -38,7 +38,7 @@
   		<div class="hidden py-4 px-4" data-tabs-target="panel">
 				<ul role="list" class="list-none divide-y divide-gray-200">
 						<% @order_sheets.each do |os| %>
-							<% if os.base_budget == false %>
+							<% if os.base_budget != true %>
 								<%= render "index_list_item", order_sheet: os %>
 							<% end %>
 						<% end %>

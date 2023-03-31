@@ -9,6 +9,7 @@
             <p class="inline-flex rounded-full <%= status_helper(order_sheet.status) %> px-2 text-sm font-semibold leading-5"><%= order_sheet.status %></p>
           </div>
         </div>
+        <%= order_sheet.user.id %>
         <div class="mt-2 sm:flex sm:justify-between">
           <div class="mt-2 flex items-center text-sm text-gray-500 sm:mt-0">
             <svg class="mr-1.5 h-5 w-5 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

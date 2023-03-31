@@ -8,9 +8,9 @@ class OrderSheetsController < ApplicationController
   # GET /order_sheets
   def index
     if current_account_user.admin?
-      order_sheets = OrderSheet.sort_by_params(params[:sort], sort_direction)
+      order_sheets = current_account.order_sheets.sort_by_params(params[:sort], sort_direction)
     elsif current_account_user.member?
-      order_sheets = OrderSheet.where(user_id: current_user.id).sort_by_params(params[:sort], sort_direction)
+      order_sheets = current_user.order_sheets.sort_by_params(params[:sort], sort_direction)
     elsif current_user.admin?
       order_sheets = OrderSheet.sort_by_params(params[:sort], sort_direction)
     end
