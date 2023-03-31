@@ -9,7 +9,6 @@ class MediaPropertyDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    media_property_budgets: Field::HasMany,
     name: Field::String,
     order_sheet_media_properties: Field::HasMany,
     order_sheets: Field::HasMany,
@@ -24,16 +23,15 @@ class MediaPropertyDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     id
-    media_property_budgets
     name
     order_sheet_media_properties
+    order_sheets
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     id
-    media_property_budgets
     name
     order_sheet_media_properties
     order_sheets
@@ -45,7 +43,6 @@ class MediaPropertyDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    media_property_budgets
     name
     order_sheet_media_properties
     order_sheets

@@ -24,6 +24,7 @@ Rails.application.routes.draw do
         resources :connected_accounts
       end
       resources :order_sheets
+      resources :media_properties
       resources :order_sheet_statuses
       resources :accounts
       resources :account_users
