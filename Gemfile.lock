@@ -168,7 +168,7 @@ GEM
     debug (1.7.1)
       irb (>= 1.5.0)
       reline (>= 0.3.1)
-    devise (4.9.0)
+    devise (4.9.2)
       bcrypt (~> 3.0)
       orm_adapter (~> 0.1)
       railties (>= 4.1.0)
@@ -250,7 +250,7 @@ GEM
       ffi-compiler (~> 1.0)
       rake (~> 13.0)
     local_time (2.1.0)
-    loofah (2.19.1)
+    loofah (2.20.0)
       crass (~> 1.0.2)
       nokogiri (>= 1.5.9)
     mail (2.8.1)
@@ -486,7 +486,7 @@ DEPENDENCIES
   country_select (~> 8.0)
   cssbundling-rails (~> 1.1.0)
   debug (>= 1.0.0)
-  devise (~> 4.8, >= 4.8.1)
+  devise (~> 4.9)
   devise-i18n (~> 1.11)
   erb_lint
   honeybadger
