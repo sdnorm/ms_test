@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_17_145636) do
+ActiveRecord::Schema[7.0].define(version: 2023_04_17_201604) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -133,12 +133,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_17_145636) do
     t.index ["user_id"], name: "index_api_tokens_on_user_id"
   end
 
-  create_table "budget_groups", force: :cascade do |t|
-    t.string "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "categories", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -152,20 +146,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_17_145636) do
   end
 
   create_table "media_properties", force: :cascade do |t|
-    t.string "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "media_property_budgets", force: :cascade do |t|
-    t.decimal "budget"
-    t.bigint "media_property_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["media_property_id"], name: "index_media_property_budgets_on_media_property_id"
-  end
-
-  create_table "media_types", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -224,12 +204,13 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_17_145636) do
     t.bigint "account_id", null: false
     t.bigint "budget_type"
     t.bigint "budget_assignment"
-    t.boolean "base_budget"
+    t.boolean "base_budget", default: false
     t.string "name"
     t.bigint "request_type"
     t.bigint "general_budget_type"
     t.boolean "general_budget", default: false
     t.boolean "avod_budget", default: false
+    t.decimal "budget_amount"
     t.index ["account_id"], name: "index_order_sheets_on_account_id"
     t.index ["user_id"], name: "index_order_sheets_on_user_id"
   end

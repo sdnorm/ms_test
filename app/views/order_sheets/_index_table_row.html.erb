@@ -1,0 +1,41 @@
+<tr>
+  <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-3">
+    <%= order_sheet.id %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= number_to_currency(order_sheet.budget_amount) %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <span class="inline-flex rounded-full <%= status_helper(order_sheet.status) %> px-2 text-sm font-semibold leading-5"><%= order_sheet.status %></span>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <% unless order_sheet.date_processed == nil%>
+      <time datetime="2020-01-07"><%= order_sheet.date_processed.strftime("%B %d, %Y") %></time>
+    <% end %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <% unless order_sheet.effective_start_date == nil%>
+      <time datetime="2020-01-07"><%= order_sheet.effective_start_date.strftime("%B %d, %Y") %></time>
+    <% end %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <% unless order_sheet.effective_end_date == nil%>
+      <time datetime="2020-01-07"><%= order_sheet.effective_end_date.strftime("%B %d, %Y") %></time>
+    <% end %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= order_sheet.budget_type %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= order_sheet.request_type %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= order_sheet.budget_assignment %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= order_sheet.order_sheet_media_properties.first.media_property.name %>
+  </td>
+  <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-3">
+    <%= link_to "Edit", edit_order_sheet_path(order_sheet), class: "text-indigo-600 hover:text-indigo-900" %>
+  </td>
+</tr>

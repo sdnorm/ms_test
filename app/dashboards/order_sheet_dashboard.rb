@@ -9,16 +9,23 @@ class OrderSheetDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
+    account: Field::BelongsTo,
+    avod_budget: Field::Boolean,
+    base_budget: Field::Boolean,
+    budget_amount: Field::String.with_options(searchable: false),
+    budget_assignment: Field::Select.with_options(searchable: false, collection: ->(field) { field.resource.class.send(field.attribute.to_s.pluralize).keys }),
+    budget_type: Field::Select.with_options(searchable: false, collection: ->(field) { field.resource.class.send(field.attribute.to_s.pluralize).keys }),
     date_processed: Field::DateTime,
     effective_end_date: Field::DateTime,
     effective_start_date: Field::DateTime,
-    media_types: Field::HasMany,
+    general_budget: Field::Boolean,
+    general_budget_type: Field::Select.with_options(searchable: false, collection: ->(field) { field.resource.class.send(field.attribute.to_s.pluralize).keys }),
+    media_properties: Field::HasMany,
+    name: Field::String,
     notes: Field::Text,
     order_sheet_media_properties: Field::HasMany,
-    order_sheet_media_types: Field::HasMany,
-    order_sheet_request_types: Field::HasMany,
     order_sheet_statuses: Field::HasMany,
-    request_types: Field::HasMany,
+    request_type: Field::Select.with_options(searchable: false, collection: ->(field) { field.resource.class.send(field.attribute.to_s.pluralize).keys }),
     status: Field::Select.with_options(searchable: false, collection: ->(field) { field.resource.class.send(field.attribute.to_s.pluralize).keys }),
     user: Field::BelongsTo,
     created_at: Field::DateTime,
@@ -32,25 +39,32 @@ class OrderSheetDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     id
-    date_processed
-    effective_end_date
-    effective_start_date
+    account
+    avod_budget
+    base_budget
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     id
+    account
+    avod_budget
+    base_budget
+    budget_amount
+    budget_assignment
+    budget_type
     date_processed
     effective_end_date
     effective_start_date
-    media_types
+    general_budget
+    general_budget_type
+    media_properties
+    name
     notes
     order_sheet_media_properties
-    order_sheet_media_types
-    order_sheet_request_types
     order_sheet_statuses
-    request_types
+    request_type
     status
     user
     created_at
@@ -61,17 +75,23 @@ class OrderSheetDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    account
+    avod_budget
+    base_budget
+    budget_amount
+    budget_assignment
+    budget_type
     date_processed
     effective_end_date
     effective_start_date
+    general_budget
+    general_budget_type
     media_properties
-    media_types
+    name
     notes
     order_sheet_media_properties
-    order_sheet_media_types
-    order_sheet_request_types
     order_sheet_statuses
-    request_types
+    request_type
     status
     user
   ].freeze

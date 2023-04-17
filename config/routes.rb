@@ -149,9 +149,9 @@ Rails.application.routes.draw do
     # Alternate route to use if logged in users should still see public root
     # get "/dashboard", to: "dashboard#show", as: :user_root
     resources :media_properties
-    resources :media_types
     resources :channels
-    resources :budget_groups
+    get "base_budget_sheets", to: "order_sheets#base_budget_sheets", as: :base_budget_sheets
+    get "non_base_budget_sheets", to: "order_sheets#non_base_budget_sheets", as: :non_base_budget_sheets
     resources :order_sheets do
       collection do
         get "order_sheet_request_type_field"

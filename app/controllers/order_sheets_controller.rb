@@ -12,12 +12,37 @@ class OrderSheetsController < ApplicationController
     elsif current_account_user.member?
       order_sheets = current_user.order_sheets.sort_by_params(params[:sort], sort_direction)
     elsif current_user.admin?
-      order_sheets = OrderSheet.sort_by_params(params[:sort], sort_direction)
+      order_sheets = current_account.order_sheets.sort_by_params(params[:sort], sort_direction)
     end
+    @order_sheet_total_budget = order_sheets.sum(:budget_amount)
     @pagy, @order_sheets = pagy(order_sheets)
 
     # Uncomment to authorize with Pundit
     # authorize @order_sheets
+  end
+
+  def base_budget_sheets
+    if current_account_user.admin?
+      order_sheets = current_account.order_sheets.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
+    elsif current_account_user.member?
+      order_sheets = current_user.order_sheets.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
+    elsif current_user.admin?
+      order_sheets = OrderSheet.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
+    end
+    @order_sheet_total_budget = order_sheets.sum(:budget_amount)
+    @pagy, @order_sheets = pagy(order_sheets)
+  end
+
+  def non_base_budget_sheets
+    if current_account_user.admin?
+      order_sheets = current_account.order_sheets.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
+    elsif current_account_user.member?
+      order_sheets = current_user.order_sheets.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
+    elsif current_user.admin?
+      order_sheets = OrderSheet.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
+    end
+    @order_sheet_total_budget = order_sheets.sum(:budget_amount)
+    @pagy, @order_sheets = pagy(order_sheets)
   end
 
   # GET /order_sheets/1 or /order_sheets/1.json
@@ -125,6 +150,7 @@ class OrderSheetsController < ApplicationController
       :budget_assignment,
       :request_type,
       :general_budget_type,
+      :budget_amount,
       order_sheet_statuses_attributes: [
         :id,
         :name

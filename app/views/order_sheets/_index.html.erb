@@ -1,0 +1,40 @@
+<%= content_for :title, "Order Sheets" %>
+<%= turbo_stream_from :order_sheets %>
+
+<div class="px-4 sm:px-6 lg:px-8">
+  <div class="sm:flex sm:items-center mt-6">
+    <div class="sm:flex-auto">
+			Total Budget for shown order sheets: <%= number_to_currency(@order_sheet_total_budget) %>
+    </div>
+    <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+      <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-tertiary" %>
+    </div>
+  </div>
+  <div class="mt-8 flow-root">
+    <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+      <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+				<% if current_account_user.admin? %>
+					<div class="overflow-hidden bg-white shadow sm:rounded-md">
+						<ul class="list-none list-reset flex border-b">
+							<li class="mr-1 <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'index') %>" data-tabs-target="tab" data-action="click->tabs#change">
+								<%= link_to "All", root_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+							</li>
+							<li class="mr-1  <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'base_budget_sheets') %>" data-tabs-target="tab" data-action="click->tabs#change">
+								<%= link_to "Base Budget", base_budget_sheets_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+							</li>
+							<li class="mr-1  <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'non_base_budget_sheets') %>" data-tabs-target="tab" data-action="click->tabs#change">
+								<%= link_to "Non Base Budget", non_base_budget_sheets_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+							</li>
+						</ul>
+					<% end %>
+					<%= render partial: "index_table", locals: { order_sheets: order_sheets } %>
+				</div>
+      </div>
+    </div>
+  </div>
+	<% if @pagy.pages > 1 %>
+    <div class="my-6 text-center">
+      <%== pagy_nav(@pagy) %>
+    </div>
+  <% end %>
+</div>
