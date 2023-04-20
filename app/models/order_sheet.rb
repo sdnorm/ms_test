@@ -34,7 +34,7 @@
 #
 class OrderSheet < ApplicationRecord
   # Broadcast changes in realtime with Hotwire
-  # after_create_commit -> { broadcast_prepend_later_to :order_sheets, partial: "order_sheets/index_list_item", locals: {order_sheet: self} }
+  # after_create_commit -> { broadcast_prepend_later_to :order_sheets, partial: "order_sheets/index_table_row", locals: {order_sheet: self} }
   # after_update_commit -> { broadcast_replace_later_to self }
   # after_destroy_commit -> { broadcast_remove_to :order_sheets, target: dom_id(self, :index_list_item) }
 
@@ -48,12 +48,19 @@ class OrderSheet < ApplicationRecord
   accepts_nested_attributes_for :order_sheet_media_properties
   accepts_nested_attributes_for :order_sheet_statuses
 
+  # enum status: {
+  #   submitted: 0,
+  #   approved: 1,
+  #   completed: 2,
+  #   pending: 3,
+  #   rejected: 4
+  # }
+
   enum status: {
     submitted: 0,
     approved: 1,
-    completed: 2,
-    pending: 3,
-    rejected: 4
+    expired: 2, # out of date
+    archived: 3 # rejected
   }
 
   enum request_type: {
@@ -84,15 +91,25 @@ class OrderSheet < ApplicationRecord
     tcuv: 5
   }, _prefix: :general
 
-  after_create :create_order_sheet_status_record
+  after_create :after_create_actions
 
-  after_update :notify_user # if :status_changed?
+  after_update :notify_user, unless: proc { |model| model.previous_changes[:status] }
+
+  def after_create_actions
+    create_order_sheet_status_record
+    notify_admin
+  end
 
   def create_order_sheet_status_record
     order_sheet_statuses.create(name: status)
   end
 
   def notify_user
-    OrderSheetStatusChange.with(account: account, order_sheet: self).deliver_later(user)
+    OrderSheetChangeMailer.update(self).deliver_later
+    # OrderSheetStatusChange.with(account: account, order_sheet: self).deliver_later(user)
+  end
+
+  def notify_admin
+    OrderSheetCreationMailer.notify(self).deliver_later
   end
 end

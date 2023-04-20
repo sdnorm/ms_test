@@ -151,6 +151,7 @@ class OrderSheetsController < ApplicationController
       :request_type,
       :general_budget_type,
       :budget_amount,
+      :name,
       order_sheet_statuses_attributes: [
         :id,
         :name

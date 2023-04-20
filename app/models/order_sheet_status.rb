@@ -32,6 +32,7 @@ class OrderSheetStatus < ApplicationRecord
   }
 
   after_create :update_status_on_order_sheet, unless: :first_order_sheet_states?
+  after_save :notify_user_of_status_change, :notify_qualifyed_user
 
   def first_order_sheet_states?
     order_sheet.order_sheet_statuses.count == 1
@@ -39,5 +40,18 @@ class OrderSheetStatus < ApplicationRecord
 
   def update_status_on_order_sheet
     order_sheet.update(status: name)
+  end
+
+  def notify_user_of_status_change
+    OrderSheetChangeMailer.update(order_sheet).deliver_later
+  end
+
+  def notify_qualifyed_user
+    puts "name: #{name}"
+    puts "number 1"
+    if name == "approved"
+      puts "number 2"
+      NotifyQualifyedMailer.order_sheet_approved(order_sheet).deliver_later
+    end
   end
 end

@@ -61,6 +61,31 @@
     </div>
   <% end %>
 
+  <div>
+    <div class="md:grid md:grid-cols-3 md:gap-6">
+      <div class="md:col-span-1">
+        <div class="px-4 sm:px-0">
+          <h3 class="text-lg font-medium leading-6 text-gray-900">Name</h3>
+        </div>
+      </div>
+      <div class="mt-5 md:col-span-2 md:mt-0">
+          <div class="shadow sm:overflow-hidden sm:rounded-md">
+            <div class="space-y-6 bg-white px-4 py-5 sm:p-6">            
+              <div id="order_sheet_request_types" class="mb-2">
+                <%= form.text_field :name, class: "form-control block w-1/2 rounded-md focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+              </div>         
+            </div>       
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden sm:block" aria-hidden="true">
+    <div class="py-5">
+      <div class="border-t border-gray-200"></div>
+    </div>
+  </div>
+
 	<div>
     <div class="md:grid md:grid-cols-3 md:gap-6">
       <div class="md:col-span-1">
