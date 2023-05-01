@@ -209,7 +209,7 @@ GEM
     http-cookie (1.0.5)
       domain_name (~> 0.5)
     http-form_data (2.3.0)
-    i18n (1.12.0)
+    i18n (1.13.0)
       concurrent-ruby (~> 1.0)
     image_processing (1.12.2)
       mini_magick (>= 4.9.5, < 5)
@@ -269,7 +269,7 @@ GEM
     method_source (1.0.0)
     mini_magick (4.12.0)
     mini_mime (1.1.2)
-    mini_portile2 (2.8.1)
+    mini_portile2 (2.8.2)
     minitest (5.18.0)
     msgpack (1.6.1)
     name_of_person (1.1.1)
@@ -293,7 +293,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.14.3-x86_64-linux)
       racc (~> 1.4)
-    noticed (1.6.0)
+    noticed (1.6.2)
       http (>= 4.0.0)
       rails (>= 5.2.0)
     oj (3.14.3)
@@ -333,7 +333,7 @@ GEM
     pundit (2.3.0)
       activesupport (>= 3.0.0)
     racc (1.6.2)
-    rack (2.2.6.4)
+    rack (2.2.7)
     rack-protection (3.0.5)
       rack
     rack-test (2.1.0)
@@ -473,7 +473,7 @@ GEM
       chronic (>= 0.6.3)
     xpath (3.2.0)
       nokogiri (~> 1.8)
-    zeitwerk (2.6.7)
+    zeitwerk (2.6.8)
 
 PLATFORMS
   arm64-darwin
@@ -508,7 +508,7 @@ DEPENDENCIES
   local_time (~> 2.1)
   name_of_person (~> 1.0)
   nokogiri (>= 1.12.5)
-  noticed (~> 1.5)
+  noticed (~> 1.6)
   oj (~> 3.14)
   omniauth (~> 2.1)
   omniauth-rails_csrf_protection (~> 1.0)
