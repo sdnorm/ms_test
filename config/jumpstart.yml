@@ -2,7 +2,7 @@
 application_name: Media Sheets
 business_name: MediaSheets.io
 domain: mediasheets.io
-support_email: support@mediasheets.io
+support_email: aherndon@pivnet.net
 default_from_email: Support <support@mediasheets.io>
 business_address: ''
 background_job_processor: sidekiq
