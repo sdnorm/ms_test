@@ -146,12 +146,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_180159) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "media_properties", force: :cascade do |t|
-    t.string "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "connected_accounts", force: :cascade do |t|
     t.bigint "owner_id"
     t.string "provider"
@@ -170,6 +164,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_180159) do
   create_table "inbound_webhooks", force: :cascade do |t|
     t.integer "status", default: 0, null: false
     t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "media_properties", force: :cascade do |t|
+    t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -343,20 +343,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_180159) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "user_connected_accounts", force: :cascade do |t|
-    t.bigint "user_id"
-    t.string "provider"
-    t.string "uid"
-    t.string "refresh_token"
-    t.datetime "expires_at", precision: nil
-    t.text "auth"
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.string "access_token"
-    t.string "access_token_secret"
-    t.index ["user_id"], name: "index_user_connected_accounts_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
