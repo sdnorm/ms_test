@@ -13,6 +13,7 @@
 #  effective_start_date :datetime
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
+#  media_type           :bigint
 #  name                 :string
 #  notes                :text
 #  request_type         :bigint
@@ -68,6 +69,13 @@ class OrderSheet < ApplicationRecord
     hyper_local: 1
   }
 
+  enum media_type: {
+    sem: 0,
+    display_banner: 1,
+    paid_social: 2,
+    ctv: 3
+  }, _prefix: :media_type
+
   enum budget_assignment: {
     sem: 0,
     multicultural: 1,
@@ -75,7 +83,7 @@ class OrderSheet < ApplicationRecord
     video: 3,
     paid_social: 4,
     online_radio: 5
-  }
+  }, _prefix: :budget_assignment
 
   enum budget_type: {
     general: 0,

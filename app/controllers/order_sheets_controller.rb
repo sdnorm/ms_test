@@ -148,6 +148,7 @@ class OrderSheetsController < ApplicationController
       :base_budget,
       :budget_type,
       :budget_assignment,
+      :media_type,
       :request_type,
       :general_budget_type,
       :budget_amount,

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_03_180159) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_23_223223) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -234,6 +234,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_180159) do
     t.boolean "general_budget", default: false
     t.boolean "avod_budget", default: false
     t.decimal "budget_amount"
+    t.bigint "media_type"
     t.index ["account_id"], name: "index_order_sheets_on_account_id"
     t.index ["user_id"], name: "index_order_sheets_on_user_id"
   end

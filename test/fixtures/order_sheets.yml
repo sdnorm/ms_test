@@ -13,6 +13,7 @@
 #  effective_start_date :datetime
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
+#  media_type           :bigint
 #  name                 :string
 #  notes                :text
 #  request_type         :bigint
