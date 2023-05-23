@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby "~> 3.1"
+ruby "~> 3.2"
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem "rails", "~> 7.0.4"
@@ -43,10 +43,7 @@ gem "image_processing", "~> 1.12"
 gem "nokogiri", ">= 1.12.5"
 
 group :development, :test do
-  # Start debugger with binding.b [https://github.com/ruby/debug]
-  gem "debug", ">= 1.0.0", platforms: %i[mri mingw x64_mingw]
-
-  # Optional other debugging tools
+  # Optional debugging tools
   # gem "byebug", platforms: [:mri, :mingw, :x64_mingw]
   # gem "pry-rails"
 
@@ -79,45 +76,11 @@ group :test do
   gem "capybara", ">= 3.26"
   gem "selenium-webdriver"
   gem "webdrivers"
+  gem "webmock"
 end
 
-# Jumpstart dependencies
-gem "jumpstart", path: "lib/jumpstart", group: :omit
-
-gem "acts_as_tenant", "~> 0.6"
-gem "administrate", github: "excid3/administrate", branch: "jumpstart" # '~> 0.10.0'
-gem "administrate-field-active_storage", "~> 0.4.1"
-gem "cssbundling-rails", "~> 1.1.0"
-gem "country_select", "~> 8.0"
-gem "devise", "~> 4.9"
-gem "devise-i18n", "~> 1.11"
-gem "inline_svg", "~> 1.9"
-gem "invisible_captcha", "~> 2.1"
-gem "jsbundling-rails", "~> 1.1.0"
-gem "local_time", "~> 2.1"
-gem "name_of_person", "~> 1.0"
-gem "noticed", "~> 1.6"
-gem "oj", "~> 3.14"
-gem "omniauth", "~> 2.1"
-gem "omniauth-rails_csrf_protection", "~> 1.0"
-gem "pagy", "~> 6.0"
-gem "pay", "~> 6.4.0"
-gem "pg_search", "~> 2.3"
-gem "prawn", github: "prawnpdf/prawn"
-gem "prefixed_ids", "~> 1.5"
-gem "pretender", "~> 0.4.0"
-gem "pundit", "~> 2.1"
-gem "receipts", "~> 2.1"
-gem "responders", github: "excid3/responders", branch: "fix-redirect-status-config"
-gem "rotp", "~> 6.2"
-gem "rqrcode", "~> 2.2"
-gem "ruby-oembed", "~> 0.16.0", require: "oembed"
-gem "whenever", "~> 1.0", require: false
-
-# Jumpstart manages a few gems for us, so install them from the extra Gemfile
-if File.exist?("config/jumpstart/Gemfile")
-  eval_gemfile "config/jumpstart/Gemfile"
-end
+# Jumpstart Pro dependencies
+eval_gemfile "Gemfile.jumpstart"
 
 # We recommend using strong migrations when your app is in production
 # gem "strong_migrations", "~> 0.7.6"

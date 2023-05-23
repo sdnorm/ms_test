@@ -6,10 +6,9 @@ button[disabled]        .when-enabled { display: none; }
 
 @layer components {
   .btn {
-    @apply inline-flex text-sm font-semibold text-center px-4 py-0 rounded no-underline items-center justify-between shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply inline-flex text-sm font-semibold text-center px-4 py-0 rounded-md no-underline items-center justify-between shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2;
 
     height: 40px;
-    line-height: 40px;
     transition: ease 0.3s background, ease 0.3s transform, ease 0.2s color;
 
     &:hover,
@@ -44,8 +43,8 @@ button[disabled]        .when-enabled { display: none; }
       @apply bg-blue-500 text-white;
     }
 
-    &.outline {
-      @apply bg-transparent outline-1 text-blue-500 shadow-none;
+    &.btn-outline {
+      @apply bg-transparent border border-blue-500 text-blue-500 shadow-none;
 
       &:hover,
       &:focus {
@@ -62,8 +61,8 @@ button[disabled]        .when-enabled { display: none; }
       @apply bg-green-500 text-white;
     }
 
-    &.outline {
-      @apply bg-transparent outline-1 text-green-600 shadow-none;
+    &.btn-outline {
+      @apply bg-transparent border border-green-500 text-green-600 shadow-none;
 
       &:hover,
       &:focus {
@@ -80,8 +79,8 @@ button[disabled]        .when-enabled { display: none; }
       @apply bg-gray-600 text-white;
     }
 
-    &.outline {
-      @apply bg-transparent outline-1 text-gray-700 shadow-none;
+    &.btn-outline {
+      @apply bg-transparent border  border-gray-500 text-gray-700 shadow-none;
 
       &:hover,
       &:focus {
@@ -98,8 +97,8 @@ button[disabled]        .when-enabled { display: none; }
       @apply bg-red-500 text-white;
     }
 
-    &.outline {
-      @apply bg-transparent outline-1 text-red-500 shadow-none;
+    &.btn-outline {
+      @apply bg-transparent border border-red-500 text-red-500 shadow-none;
 
       &:hover,
       &:focus {
@@ -160,6 +159,6 @@ button[disabled]        .when-enabled { display: none; }
   }
 
   .btn-expanded, .btn-block {
-    @apply block w-full;
+    @apply flex justify-center w-full;
   }
 }

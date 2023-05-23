@@ -31,15 +31,6 @@ GIT
       activesupport (>= 5.0.0)
 
 GIT
-  remote: https://github.com/excid3/responders.git
-  revision: 1288c5391e474cad507d473b1050d0f3573e8aa6
-  branch: fix-redirect-status-config
-  specs:
-    responders (3.0.1)
-      actionpack (>= 5.2)
-      railties (>= 5.2)
-
-GIT
   remote: https://github.com/prawnpdf/prawn.git
   revision: 8ceaa105f3e6038fac2eb4b84355d71b00d895f3
   specs:
@@ -160,10 +151,12 @@ GEM
       ruby-rc4 (>= 0.1.5)
     concurrent-ruby (1.2.2)
     connection_pool (2.4.0)
-    countries (5.3.1)
+    countries (5.4.0)
       unaccent (~> 0.3)
     country_select (8.0.1)
       countries (~> 5.0)
+    crack (0.4.5)
+      rexml
     crass (1.0.6)
     cssbundling-rails (1.1.2)
       railties (>= 6.0.0)
@@ -198,6 +191,7 @@ GEM
     grover (1.1.5)
       combine_pdf (~> 1.0)
       nokogiri (~> 1.0)
+    hashdiff (1.0.1)
     hashids (1.0.6)
     hashie (5.0.0)
     honeybadger (5.2.1)
@@ -272,7 +266,7 @@ GEM
     mini_mime (1.1.2)
     mini_portile2 (2.8.2)
     minitest (5.18.0)
-    msgpack (1.6.1)
+    msgpack (1.7.1)
     name_of_person (1.1.1)
       activesupport (>= 5.2.0)
     net-imap (0.3.4)
@@ -314,7 +308,7 @@ GEM
     parallel (1.23.0)
     parser (3.2.2.1)
       ast (~> 2.4.1)
-    pay (6.4.0)
+    pay (6.5.0)
       rails (>= 6.0.0)
     pdf-core (0.9.0)
     pg (1.5.3)
@@ -335,7 +329,7 @@ GEM
       activesupport (>= 3.0.0)
     racc (1.6.2)
     rack (2.2.7)
-    rack-protection (3.0.5)
+    rack-protection (3.0.6)
       rack
     rack-test (2.1.0)
       rack (>= 1.3)
@@ -379,6 +373,9 @@ GEM
       io-console (~> 0.5)
     request_store (1.5.1)
       rack (>= 1.4)
+    responders (3.1.0)
+      actionpack (>= 5.2)
+      railties (>= 5.2)
     rexml (3.2.5)
     rotp (6.2.2)
     rqrcode (2.2.0)
@@ -473,6 +470,10 @@ GEM
       nokogiri (~> 1.6)
       rubyzip (>= 1.3.0)
       selenium-webdriver (~> 4.0)
+    webmock (3.18.1)
+      addressable (>= 2.8.0)
+      crack (>= 0.3.2)
+      hashdiff (>= 0.4.0, < 2.0.0)
     websocket (1.2.9)
     websocket-driver (0.7.5)
       websocket-extensions (>= 0.1.0)
@@ -485,10 +486,10 @@ GEM
 
 PLATFORMS
   arm64-darwin
-  ruby
   x86_64-darwin-19
   x86_64-darwin-20
   x86_64-darwin-21
+  x86_64-darwin-22
   x86_64-linux
 
 DEPENDENCIES
@@ -546,10 +547,11 @@ DEPENDENCIES
   tzinfo-data
   web-console (>= 4.1.0)
   webdrivers
+  webmock
   whenever (~> 1.0)
 
 RUBY VERSION
-   ruby 3.1.0p0
+   ruby 3.2.0p0
 
 BUNDLED WITH
-   2.3.26
+   2.4.9

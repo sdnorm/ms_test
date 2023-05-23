@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_04_17_201604) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_03_180159) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -48,6 +48,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_17_201604) do
     t.string "domain"
     t.string "subdomain"
     t.string "billing_email"
+    t.integer "account_users_count", default: 0
     t.index ["owner_id"], name: "index_accounts_on_owner_id"
   end
 
@@ -147,6 +148,28 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_17_201604) do
 
   create_table "media_properties", force: :cascade do |t|
     t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "connected_accounts", force: :cascade do |t|
+    t.bigint "owner_id"
+    t.string "provider"
+    t.string "uid"
+    t.string "refresh_token"
+    t.datetime "expires_at", precision: nil
+    t.text "auth"
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.string "access_token"
+    t.string "access_token_secret"
+    t.string "owner_type"
+    t.index ["owner_id", "owner_type"], name: "index_connected_accounts_on_owner_id_and_owner_type"
+  end
+
+  create_table "inbound_webhooks", force: :cascade do |t|
+    t.integer "status", default: 0, null: false
+    t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -312,7 +335,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_17_201604) do
     t.string "currency"
     t.integer "interval_count", default: 1
     t.string "description"
-    t.string "unit"
+    t.string "unit_label"
+    t.boolean "charge_per_unit"
   end
 
   create_table "request_types", force: :cascade do |t|
@@ -390,5 +414,4 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_17_201604) do
   add_foreign_key "pay_charges", "pay_customers", column: "customer_id"
   add_foreign_key "pay_payment_methods", "pay_customers", column: "customer_id"
   add_foreign_key "pay_subscriptions", "pay_customers", column: "customer_id"
-  add_foreign_key "user_connected_accounts", "users"
 end
