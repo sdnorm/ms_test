@@ -261,12 +261,20 @@
                     
               <div class="col-span-6 sm:col-span-3 form-group">
                 <%= form.label :effective_start_date %>
-                <%= form.date_field :effective_start_date, class: "block form-control w-full" %>
+                <% if order_sheet.new_record? %>
+                  <%= form.date_field :effective_start_date, class: "block form-control w-full", value: "#{Date.today.at_beginning_of_month.next_month}" %>
+                <% else %>
+                  <%= form.date_field :effective_start_date, class: "block form-control w-full" %>
+                <% end %>
               </div>
 
               <div class="col-span-6 sm:col-span-3 form-group">
                 <%= form.label :effective_end_date %>
-                <%= form.date_field :effective_end_date, class: "block form-control w-full" %>
+                <% if order_sheet.new_record? %>
+                  <%= form.date_field :effective_end_date, class: "block form-control w-full", value: "#{Date.today.at_end_of_month.next_month}" %>
+                <% else %>
+                  <%= form.date_field :effective_end_date, class: "block form-control w-full" %>
+                <% end %>
               </div>
             </div>            
           </div>       
@@ -293,7 +301,11 @@
           <div class="space-y-6 bg-white px-4 py-5 sm:p-6">            
             <div class="form-group">
               <%= form.label :date_processed %>
-              <%= form.date_field :date_processed, class: "form-control w-1/2" %>
+              <% if order_sheet.new_record? %>
+                <%= form.date_field :date_processed, class: "form-control w-1/2", value: "#{Date.today}" %>
+              <% else %>
+                <%= form.date_field :date_processed, class: "form-control w-1/2" %>
+              <% end %>
             </div>
 
             <div class="form-group">
