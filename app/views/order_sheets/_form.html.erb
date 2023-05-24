@@ -102,7 +102,7 @@
                 <%= field_set_tag nil, id: 'general_budget_types', class: 'mb-3', disabled: @general_budget_selected, data: {radio_button_target: "fieldset"} do %>
                   <div class="input-group input-group-static mb-2 mt-1">
                     <%= form.label :general_budget_type %>
-                    <%= form.select(:general_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [key.titleize, OrderSheet.general_budget_types.key((value))]}, order_sheet.general_budget_type), include_blank: true, class: "form-control, w-full") %>
+                    <%= form.select(:general_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}, order_sheet.general_budget_type), include_blank: true, class: "form-control, w-full") %>
                   </div>
                 <% end %> 
               </div>   

@@ -98,4 +98,12 @@ module ApplicationHelper
       end
     end
   end
+
+  def upcase_tcuv(general_budget_type)
+    if general_budget_type == "tcuv" || general_budget_type == "Tcuv"
+      "TCUV"
+    else
+      general_budget_type
+    end
+  end
 end

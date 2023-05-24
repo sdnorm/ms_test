@@ -93,10 +93,9 @@ class OrderSheet < ApplicationRecord
   enum general_budget_type: {
     tda_sales: 0,
     conquest: 1,
-    retention: 2,
     hyper_local: 3,
-    parts_and_service: 4,
-    tcuv: 5
+    "parts_&_service": 4,
+    TCUV: 5
   }, _prefix: :general
 
   after_create :after_create_actions
