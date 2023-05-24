@@ -24,6 +24,9 @@
 							<li class="mr-1  <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'non_base_budget_sheets') %>" data-tabs-target="tab" data-action="click->tabs#change">
 								<%= link_to "Non Base Budget", non_base_budget_sheets_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
 							</li>
+							<li class="mr-1  <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'avod_sheets') %>" data-tabs-target="tab" data-action="click->tabs#change">
+								<%= link_to "AVOD Budget", avod_sheets_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+							</li>
 						</ul>
 					<% end %>
 					<%= render partial: "index_table", locals: { order_sheets: order_sheets } %>
