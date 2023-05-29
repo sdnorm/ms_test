@@ -8,7 +8,11 @@ class OrderSheetsController < ApplicationController
   # GET /order_sheets
   def index
     if current_account_user.admin?
-      order_sheets = current_account.order_sheets.sort_by_params(params[:sort], sort_direction)
+      order_sheets = if params[:sort].present?
+        current_account.order_sheets.sort_by_params(params[:sort], sort_direction)
+      else
+        current_account.order_sheets.order(name: :desc)
+      end
     elsif current_account_user.member?
       order_sheets = current_user.order_sheets.sort_by_params(params[:sort], sort_direction)
     elsif current_user.admin?
@@ -23,7 +27,11 @@ class OrderSheetsController < ApplicationController
 
   def base_budget_sheets
     if current_account_user.admin?
-      order_sheets = current_account.order_sheets.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
+      order_sheets = if params[:sort].present?
+        current_account.order_sheets.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
+      else
+        current_account.order_sheets.where(base_budget: true).order(name: :desc)
+      end
     elsif current_account_user.member?
       order_sheets = current_user.order_sheets.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
     elsif current_user.admin?
@@ -35,7 +43,11 @@ class OrderSheetsController < ApplicationController
 
   def non_base_budget_sheets
     if current_account_user.admin?
-      order_sheets = current_account.order_sheets.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
+      order_sheets = if params[:sort].present?
+        current_account.order_sheets.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
+      else
+        current_account.order_sheets.where(base_budget: false).order(name: :desc)
+      end
     elsif current_account_user.member?
       order_sheets = current_user.order_sheets.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
     elsif current_user.admin?
@@ -47,7 +59,11 @@ class OrderSheetsController < ApplicationController
 
   def avod_sheets
     if current_account_user.admin?
-      order_sheets = current_account.order_sheets.where(budget_type: "avod").sort_by_params(params[:sort], sort_direction)
+      order_sheets = if params[:sort].present?
+        current_account.order_sheets.where(budget_type: "avod").sort_by_params(params[:sort], sort_direction)
+      else
+        current_account.order_sheets.where(budget_type: "avod").order(name: :desc)
+      end
     elsif current_account_user.member?
       order_sheets = current_user.order_sheets.where(budget_type: "avod").sort_by_params(params[:sort], sort_direction)
     elsif current_user.admin?
