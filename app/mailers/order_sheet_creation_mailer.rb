@@ -5,7 +5,7 @@ class OrderSheetCreationMailer < ApplicationMailer
 
     mail(
       to: @account.owner.email,
-      subject: "Order Sheet #{@order_sheet.name} has been created"
+      subject: "Order #{@order_sheet.name} Created: $#{@order_sheet.budget_amount}"
     )
   end
 end
