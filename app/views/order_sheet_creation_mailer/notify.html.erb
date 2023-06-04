@@ -2,6 +2,12 @@
   <h2>Order Sheet Created</h2>
 
   <p>
-    <%= @order_sheet.name %> has been created. You can view the order sheet <%= link_to "HERE", order_sheet_url(@order_sheet) %>
+    <%= @order_sheet.name %> has been created. 
+  </p>
+  <p>
+    Budget Amount: <%= @order_sheet.budget_amount %>
+  </p>
+  <p>
+    You can view the order sheet <%= link_to "HERE", order_sheet_url(@order_sheet) %>
   </p>
 </div>
