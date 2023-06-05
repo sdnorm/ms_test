@@ -6,9 +6,12 @@
         Total Budget for shown order sheets: <%= number_to_currency(@order_sheet_total_budget) %>
       </div>
       <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-        <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-tertiary", target: "_top" %>
         <%  pdf_params = { format: :pdf, type: params[:type], start_date: params[:start_date], end_date: params[:end_date] } %>
+        <%  csv_params = { format: :csv, type: params[:type], start_date: params[:start_date], end_date: params[:end_date] } %>
+
+        <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-tertiary", target: "_top" %>
         <%= link_to "Generate PDF", order_sheets_path(pdf_params), method: :get, class: "btn btn-secondary" if policy(:order_sheet).generate_pdf? %>
+        <%= link_to "Generate CSV", order_sheets_path(csv_params), class: "btn bg-amber-400 text-black", method: :get %>
       </div>
     </div>
     <%= form_with url: order_sheets_path, class: 'form', method: :get, data: { turbo_frame: "order_sheets", turbo_action: "advance", target: "order-sheets.form", order_sheets_target: "form", action: "input->order-sheets#search" } do |f| %>
@@ -37,7 +40,6 @@
             value: params[:end_date] %>
         </div>
         <div class="relative ml-0 md:ml-3">
-          <%#= link_to "Search", order_sheets_path(pdf_params), method: :get, class: "btn btn-primary" if policy(:order_sheet).generate_pdf? %>
           <%= f.submit "Search", class: "btn btn-primary" %>
         </div>
       </div>

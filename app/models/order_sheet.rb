@@ -40,6 +40,21 @@ class OrderSheet < ApplicationRecord
   # after_update_commit -> { broadcast_replace_later_to self }
   # after_destroy_commit -> { broadcast_remove_to :order_sheets, target: dom_id(self, :index_list_item) }
 
+  CSV_HEADERS = [
+    "Order Sheet #",
+    "Name",
+    "Budget",
+    "Status",
+    "Date Processed",
+    "Start Date",
+    "End Date",
+    "Budget Type",
+    "Media Type",
+    "Request Type",
+    "Budget Assignment",
+    "Media Property"
+  ]
+
   has_many :order_sheet_media_properties, dependent: :destroy, inverse_of: :order_sheet
   has_many :media_properties, through: :order_sheet_media_properties
   has_many :order_sheet_statuses, dependent: :destroy, inverse_of: :order_sheet

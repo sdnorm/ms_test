@@ -1,4 +1,5 @@
 class OrderSheetsController < ApplicationController
+  require "csv"
   before_action :set_order_sheet, only: [:show, :edit, :update, :destroy]
   before_action :set_media_properties, only: [:new, :create, :edit, :order_sheet_media_property_field]
 
@@ -15,8 +16,6 @@ class OrderSheetsController < ApplicationController
     @order_sheet_total_budget = @order_sheets.sum(:budget_amount)
     @pagy, @order_sheets = pagy(@order_sheets)
 
-    # Uncomment to authorize with Pundit
-    # authorize @order_sheets
     respond_to do |format|
       format.turbo_stream { render turbo_stream: turbo_stream.replace("order_sheets_table", partial: "index_table", locals: {order_sheets: @order_sheets}) }
       format.html
@@ -24,9 +23,17 @@ class OrderSheetsController < ApplicationController
         authorize OrderSheet, :generate_pdf?
 
         html = render_to_string(template: "order_sheets/index", layout: "layouts/pdf", formats: [:html], locals: {order_sheets: @order_sheets})
-        datetime = DateTime.now.strftime("%b%m%Y-%I:%M%p")
         pdf = Grover.new(html, format: "A4", landscape: true)
-        send_data pdf.to_pdf, filename: format("OrderSheets-%s.pdf", datetime), type: "application/pdf", disposition: "attachment"
+        send_data pdf.to_pdf, filename: format("OrderSheets-%s.pdf", date_time), type: "application/pdf", disposition: "attachment"
+      end
+      format.csv do
+        # Set up headers and data
+        headers = csv_headers
+        data = order_sheets_for_csv
+        csv_data = CsvGenerator.new(headers, data).generate
+
+        # Send CSV as a downloadable file
+        render csv: csv_data, :filename => "OrderSheets-#{date_time}.csv", layout: false
       end
     end
   end
@@ -124,6 +131,22 @@ class OrderSheetsController < ApplicationController
   end
 
   private
+
+  def csv_headers
+    OrderSheet::CSV_HEADERS
+  end
+
+  def order_sheets_for_csv
+    @order_sheets.map do |sheet|
+      [sheet.id, sheet.name, sheet.budget_amount, sheet.status, sheet.date_processed,
+        sheet.effective_start_date, sheet.effective_end_date, sheet.budget_type, sheet.media_type,
+        sheet.request_type, sheet.budget_assignment, sheet.order_sheet_media_properties.first&.media_property&.name]
+    end
+  end
+
+  def date_time
+    DateTime.now.strftime("%b%m%Y-%I:%M%p")
+  end
 
   def order_sheets_service
     Searchable::OrderSheets.new(current_user, current_account, params, @order_sheets).budgets
