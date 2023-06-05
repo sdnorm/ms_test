@@ -9,6 +9,7 @@ module.exports = {
     require('@tailwindcss/aspect-ratio'),
     require('@tailwindcss/forms'),
     require('@tailwindcss/typography'),
+    require('flowbite/plugin'),
   ],
 
   content: [
@@ -19,6 +20,7 @@ module.exports = {
     './app/views/**/*.slim',
     './lib/jumpstart/app/views/**/*.erb',
     './lib/jumpstart/app/helpers/**/*.rb',
+    './node_modules/flowbite/**/*.js'
   ],
 
   // All the default values will be compiled unless they are overridden below

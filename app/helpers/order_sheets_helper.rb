@@ -13,4 +13,10 @@ module OrderSheetsHelper
       "text-white bg-primary-500"
     end
   end
+
+  def is_duplicate? params
+    return true if params.present? && params != ""
+
+    false
+  end
 end

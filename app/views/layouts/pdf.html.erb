@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    table {
+      table-layout:fixed !important;
+    }
+
+    td {
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      word-wrap: break-word !important;
+      font-size: 9px !important;
+    }
+
+    th {
+      font-size: 10px !important;
+    }
+  </style>
+</head>
+<body>
+  <%= yield %>
+</body>
+</html>

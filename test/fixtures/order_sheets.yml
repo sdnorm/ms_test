@@ -11,6 +11,7 @@
 #  date_processed       :datetime
 #  effective_end_date   :datetime
 #  effective_start_date :datetime
+#  external_budget_type :bigint
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
 #  media_type           :bigint

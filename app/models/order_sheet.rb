@@ -11,6 +11,7 @@
 #  date_processed       :datetime
 #  effective_end_date   :datetime
 #  effective_start_date :datetime
+#  external_budget_type :bigint
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
 #  media_type           :bigint
@@ -46,8 +47,16 @@ class OrderSheet < ApplicationRecord
   belongs_to :user, optional: true
   belongs_to :account
 
+  validates_presence_of :name, :budget_type, :budget_amount, :order_sheet_media_properties,
+    :effective_start_date, :effective_end_date, :date_processed
+
   accepts_nested_attributes_for :order_sheet_media_properties
   accepts_nested_attributes_for :order_sheet_statuses
+
+  # Scopes
+  scope :base_budgets, ->(bool) { where(base_budget: bool) } # true = base budget sheets; false = non-base budget sheets
+  scope :avods, -> { where(budget_type: "avod") }
+  scope :created_between, ->(start_date, end_date) { where("effective_start_date >= ? AND effective_start_date <= ?", start_date, end_date) }
 
   # enum status: {
   #   submitted: 0,
@@ -87,7 +96,8 @@ class OrderSheet < ApplicationRecord
 
   enum budget_type: {
     general: 0,
-    avod: 1
+    avod: 1,
+    external: 3
   }
 
   enum general_budget_type: {
@@ -97,6 +107,14 @@ class OrderSheet < ApplicationRecord
     "parts_&_service": 4,
     TCUV: 5
   }, _prefix: :general
+
+  enum external_budget_type: {
+    tda_sales: 0,
+    conquest: 1,
+    hyper_local: 3,
+    "parts_&_service": 4,
+    TCUV: 5
+  }, _prefix: :external
 
   after_create :after_create_actions
 

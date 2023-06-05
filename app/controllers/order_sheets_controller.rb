@@ -1,5 +1,6 @@
 class OrderSheetsController < ApplicationController
   before_action :set_order_sheet, only: [:show, :edit, :update, :destroy]
+  before_action :set_media_properties, only: [:new, :create, :edit, :order_sheet_media_property_field]
 
   # Uncomment to enforce Pundit authorization
   # after_action :verify_authorized
@@ -7,70 +8,27 @@ class OrderSheetsController < ApplicationController
 
   # GET /order_sheets
   def index
-    if current_account_user.admin?
-      order_sheets = if params[:sort].present?
-        current_account.order_sheets.sort_by_params(params[:sort], sort_direction)
-      else
-        current_account.order_sheets.order(name: :desc)
-      end
-    elsif current_account_user.member?
-      order_sheets = current_user.order_sheets.sort_by_params(params[:sort], sort_direction)
-    elsif current_user.admin?
-      order_sheets = current_account.order_sheets.sort_by_params(params[:sort], sort_direction)
-    end
-    @order_sheet_total_budget = order_sheets.sum(:budget_amount)
-    @pagy, @order_sheets = pagy(order_sheets)
+    @order_sheets = OrderSheet.all
+    @order_sheets = order_sheets_service
+    @type = params[:type]
+
+    @order_sheet_total_budget = @order_sheets.sum(:budget_amount)
+    @pagy, @order_sheets = pagy(@order_sheets)
 
     # Uncomment to authorize with Pundit
     # authorize @order_sheets
-  end
+    respond_to do |format|
+      format.turbo_stream { render turbo_stream: turbo_stream.replace("order_sheets_table", partial: "index_table", locals: {order_sheets: @order_sheets}) }
+      format.html
+      format.pdf do
+        authorize OrderSheet, :generate_pdf?
 
-  def base_budget_sheets
-    if current_account_user.admin?
-      order_sheets = if params[:sort].present?
-        current_account.order_sheets.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
-      else
-        current_account.order_sheets.where(base_budget: true).order(name: :desc)
+        html = render_to_string(template: "order_sheets/index", layout: "layouts/pdf", formats: [:html], locals: {order_sheets: @order_sheets})
+        datetime = DateTime.now.strftime("%b%m%Y-%I:%M%p")
+        pdf = Grover.new(html, format: "A4", landscape: true)
+        send_data pdf.to_pdf, filename: format("OrderSheets-%s.pdf", datetime), type: "application/pdf", disposition: "attachment"
       end
-    elsif current_account_user.member?
-      order_sheets = current_user.order_sheets.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
-    elsif current_user.admin?
-      order_sheets = OrderSheet.where(base_budget: true).sort_by_params(params[:sort], sort_direction)
     end
-    @order_sheet_total_budget = order_sheets.sum(:budget_amount)
-    @pagy, @order_sheets = pagy(order_sheets)
-  end
-
-  def non_base_budget_sheets
-    if current_account_user.admin?
-      order_sheets = if params[:sort].present?
-        current_account.order_sheets.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
-      else
-        current_account.order_sheets.where(base_budget: false).order(name: :desc)
-      end
-    elsif current_account_user.member?
-      order_sheets = current_user.order_sheets.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
-    elsif current_user.admin?
-      order_sheets = OrderSheet.where(base_budget: false).sort_by_params(params[:sort], sort_direction)
-    end
-    @order_sheet_total_budget = order_sheets.sum(:budget_amount)
-    @pagy, @order_sheets = pagy(order_sheets)
-  end
-
-  def avod_sheets
-    if current_account_user.admin?
-      order_sheets = if params[:sort].present?
-        current_account.order_sheets.where(budget_type: "avod").sort_by_params(params[:sort], sort_direction)
-      else
-        current_account.order_sheets.where(budget_type: "avod").order(name: :desc)
-      end
-    elsif current_account_user.member?
-      order_sheets = current_user.order_sheets.where(budget_type: "avod").sort_by_params(params[:sort], sort_direction)
-    elsif current_user.admin?
-      order_sheets = OrderSheet.where(budget_type: "avod").sort_by_params(params[:sort], sort_direction)
-    end
-    @order_sheet_total_budget = order_sheets.sum(:budget_amount)
-    @pagy, @order_sheets = pagy(order_sheets)
   end
 
   # GET /order_sheets/1 or /order_sheets/1.json
@@ -79,12 +37,25 @@ class OrderSheetsController < ApplicationController
 
   # GET /order_sheets/new
   def new
-    @order_sheet = OrderSheet.new
-    @media_properties = MediaProperty.all
-    @order_sheet.order_sheet_media_properties.build
-
+    order_sheet = OrderSheet.find_by(id: params[:order_sheet])
+    @order_sheet ||= order_sheet.dup
+    @order_sheet ||= OrderSheet.new
     @general_budget_selected = true
+    @external_budget_selected = true
 
+    if order_sheet.present?
+      # This returns a collection of duped order_sheet_media_properties but with
+      # id: nil and order_sheet_id: nil
+      @order_sheet.order_sheet_media_properties =
+        order_sheet.order_sheet_media_properties.each_with_object([]) do |osmp, arr|
+          # osmp = order_sheet_media_property
+          arr << osmp.dup
+        end.each { |os| os.order_sheet_id = nil }
+    else
+      @order_sheet.order_sheet_media_properties.build
+    end
+
+    flash.now[:alert] = "You are cloning #{order_sheet.name}." if order_sheet.present?
     # Uncomment to authorize with Pundit
     # authorize @order_sheet
   end
@@ -93,7 +64,6 @@ class OrderSheetsController < ApplicationController
   def edit
     # @request_types = RequestType.all
     # @media_types = MediaType.all
-    @media_properties = MediaProperty.all
 
     @order_sheet.order_sheet_statuses.build
   end
@@ -114,8 +84,8 @@ class OrderSheetsController < ApplicationController
         format.html { redirect_to @order_sheet, notice: "Order sheet was successfully created." }
         format.json { render :show, status: :created, location: @order_sheet }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @order_sheet.errors, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_entity, media_properties: @media_properties }
+        format.json { render json: @order_sheet.errors, status: :unprocessable_entity, media_properties: @media_properties }
       end
     end
   end
@@ -151,10 +121,17 @@ class OrderSheetsController < ApplicationController
   # end
 
   def order_sheet_media_property_field
-    @media_properties = MediaProperty.all
   end
 
   private
+
+  def order_sheets_service
+    Searchable::OrderSheets.new(current_user, current_account, params, @order_sheets).budgets
+  end
+
+  def set_media_properties
+    @media_properties = MediaProperty.all
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_order_sheet
@@ -179,6 +156,7 @@ class OrderSheetsController < ApplicationController
       :media_type,
       :request_type,
       :general_budget_type,
+      :external_budget_type,
       :budget_amount,
       :name,
       order_sheet_statuses_attributes: [

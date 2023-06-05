@@ -87,4 +87,6 @@ class User < ApplicationRecord
   def attachable_plain_text_representation(caption = nil)
     caption || name
   end
+
+  def member? = true
 end

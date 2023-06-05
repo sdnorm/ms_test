@@ -1,42 +1,79 @@
 <%= content_for :title, "Order Sheets" %>
-
-<div class="px-4 sm:px-6 lg:px-8">
-  <div class="sm:flex sm:items-center mt-6">
-    <div class="sm:flex-auto">
-			Total Budget for shown order sheets: <%= number_to_currency(@order_sheet_total_budget) %>
-    </div>
-    <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-      <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-tertiary" %>
-    </div>
-  </div>
-  <div class="mt-8 flow-root">
-    <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-      <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
-				<% if current_account_user.admin? %>
-					<div class="overflow-hidden bg-white shadow sm:rounded-md">
-						<ul class="list-none list-reset flex border-b">
-							<li class="mr-1 <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'index') %>" data-tabs-target="tab" data-action="click->tabs#change">
-								<%= link_to "All", root_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
-							</li>
-							<li class="mr-1  <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'base_budget_sheets') %>" data-tabs-target="tab" data-action="click->tabs#change">
-								<%= link_to "Base Budget", base_budget_sheets_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
-							</li>
-							<li class="mr-1  <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'non_base_budget_sheets') %>" data-tabs-target="tab" data-action="click->tabs#change">
-								<%= link_to "Non Base Budget", non_base_budget_sheets_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
-							</li>
-							<li class="mr-1  <%= 'tab-active' if current_page?(controller: 'order_sheets', action: 'avod_sheets') %>" data-tabs-target="tab" data-action="click->tabs#change">
-								<%= link_to "AVOD Budget", avod_sheets_path, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
-							</li>
-						</ul>
-					<% end %>
-					<%= render partial: "index_table", locals: { order_sheets: order_sheets } %>
-				</div>
+<%= turbo_frame_tag 'order_sheets' do %>
+  <div class="px-4 sm:px-6 lg:px-8" data-controller="order-sheets">
+    <div class="sm:flex sm:items-center mt-6">
+      <div class="sm:flex-auto">
+        Total Budget for shown order sheets: <%= number_to_currency(@order_sheet_total_budget) %>
+      </div>
+      <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+        <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-tertiary", target: "_top" %>
+        <%  pdf_params = { format: :pdf, type: params[:type], start_date: params[:start_date], end_date: params[:end_date] } %>
+        <%= link_to "Generate PDF", order_sheets_path(pdf_params), method: :get, class: "btn btn-secondary" if policy(:order_sheet).generate_pdf? %>
       </div>
     </div>
+    <%= form_with url: order_sheets_path, class: 'form', method: :get, data: { turbo_frame: "order_sheets", turbo_action: "advance", target: "order-sheets.form", order_sheets_target: "form", action: "input->order-sheets#search" } do |f| %>
+      <div date-rangepicker class="flex items-center mt-5 justify-end">
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+            <svg aria-hidden="true" class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+          </div>
+          <%= f.text_field :start_date,
+            data: {
+              action: "change->order-sheets#search",
+            }, placeholder: "Select date start", class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
+            style: "border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem;",
+            value: params[:start_date] %>
+        </div>
+        <span class="mx-4 text-gray-500">to</span>
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+            <svg aria-hidden="true" class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+          </div>
+          <%= f.text_field :end_date,
+            data: {
+              action: "change->order-sheets#search",
+            }, placeholder: "Select date end", class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
+            style: "border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem;",
+            value: params[:end_date] %>
+        </div>
+        <div class="relative ml-0 md:ml-3">
+          <%#= link_to "Search", order_sheets_path(pdf_params), method: :get, class: "btn btn-primary" if policy(:order_sheet).generate_pdf? %>
+          <%= f.submit "Search", class: "btn btn-primary" %>
+        </div>
+      </div>
+      <div class="mt-5 flow-root">
+        <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+          <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+            <% if current_account_user.admin? %>
+              <div class="overflow-hidden bg-white shadow sm:rounded-md" data-controller="tabs">
+                <ul class="list-none list-reset flex border-b">
+                  <%= f.hidden_field :type, value: params[:type] || 'all' %>
+                  <li class="mr-1 <%= 'tab-active' if @type == 'all' || @type == nil %>" data-tabs-target="tab" data-action="">
+                    <%= link_to "All", root_path(type: :all), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+                  </li>
+                  <li class="mr-1 <%= 'tab-active' if @type == 'base' %>" data-tabs-target="tab" data-action="">
+                    <%= link_to "Base Budget", root_path(type: :base), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+                  </li>
+                  <li class="mr-1 <%= 'tab-active' if @type == 'non_base' %>" data-tabs-target="tab" data-action="">
+                    <%= link_to "Non Base Budget", root_path(type: :non_base), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+                  </li>
+                  <li class="mr-1 <%= 'tab-active' if @type == 'avod' %>" data-tabs-target="tab" data-action="">
+                    <%= link_to "AVOD Budget", root_path(type: :avod), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+                  </li>
+                </ul>
+              <% end %>
+              <%= turbo_frame_tag 'order_sheets_table' do %>
+                <%= render partial: "index_table", locals: { order_sheets: order_sheets } %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+    <% if @pagy.pages > 1 %>
+      <div class="my-6 text-center">
+        <%== pagy_nav(@pagy) %>
+      </div>
+    <% end %>
   </div>
-	<% if @pagy.pages > 1 %>
-    <div class="my-6 text-center">
-      <%== pagy_nav(@pagy) %>
-    </div>
-  <% end %>
-</div>
+<% end %>

@@ -20,5 +20,8 @@ import "./controllers"
 import "./src/**/*"
 require("local-time").start()
 
+// Flowbite
+import "flowbite/dist/datepicker.turbo.min.js"
+
 // Start Rails UJS
 Rails.start()

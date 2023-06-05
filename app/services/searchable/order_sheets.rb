@@ -1,0 +1,49 @@
+# A service object for searching/filtering Order Sheets
+module Searchable
+  class OrderSheets < Search
+    def budgets
+      scope = scope_by_type
+      scope = scope_by_date(scope)
+      scope.sort_by_params(params[:sort], sort_direction)
+    end
+
+    private
+
+    # To do: Need to implement record scoping by account_user in Pundit
+    def scope_by_current_account_user
+      if account_user.admin?
+        account.order_sheets
+      elsif account_user.member?
+        account_user.order_sheets
+      else
+        OrderSheet.all
+      end
+    end
+
+    def scope_by_date(scope)
+      return scope unless @params[:start_date].present? && @params[:end_date].present?
+
+      start_date = Date.strptime(params[:start_date], "%m/%d/%Y")
+      end_date = Date.strptime(params[:end_date], "%m/%d/%Y")
+      return scope if start_date > end_date
+
+      beginning_of_day = start_date.noon.in_time_zone(account_user.time_zone).beginning_of_day
+      end_of_day = end_date.noon.in_time_zone(account_user.time_zone).end_of_day
+
+      scope.created_between(beginning_of_day.utc, end_of_day.utc)
+    end
+
+    def scope_by_type
+      case params[:type]
+      when "base"
+        scope_by_current_account_user.base_budgets(true)
+      when "non_base"
+        scope_by_current_account_user.base_budgets(false)
+      when "avod"
+        scope_by_current_account_user.avods
+      else
+        scope_by_current_account_user
+      end
+    end
+  end
+end
