@@ -82,6 +82,9 @@ class OrderSheetsController < ApplicationController
     # Uncomment to authorize with Pundit
     # authorize @order_sheet
 
+    @order_sheet.effective_start_date = Date.strptime(params[:order_sheet][:effective_start_date].to_s, "%m/%d/%Y")
+    @order_sheet.effective_end_date = Date.strptime(params[:order_sheet][:effective_end_date].to_s, "%m/%d/%Y")
+
     @order_sheet.status = 0
     @order_sheet.user = current_user
     @order_sheet.account = current_account
