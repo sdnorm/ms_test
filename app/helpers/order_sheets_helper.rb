@@ -19,4 +19,12 @@ module OrderSheetsHelper
 
     false
   end
+
+  def notes_indicator(order_sheet)
+    return if order_sheet.notes.blank?
+
+    tag.span(title: "Contains notes") do
+      fa_icon("sticky-note", weight: "fa-solid", class: "text-yellow-400")
+    end
+  end
 end
