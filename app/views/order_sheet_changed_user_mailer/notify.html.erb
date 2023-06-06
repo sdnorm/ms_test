@@ -1,0 +1,16 @@
+<div stlye="margin-left: 2em; margin-right: 2em;">
+  <h2>Order Sheet Updated</h2>
+
+  <p>
+    <%= @order_sheet.name %> has been updated.
+  </p>
+  <p>
+    Budget Amount: <%= number_to_currency(@order_sheet.budget_amount) %>
+  </p>
+  <p>
+    Status: <%= @order_sheet.status %>
+  </p>
+  <p>
+    You can view the order sheet <%= link_to "HERE", order_sheet_url(@order_sheet) %>
+  </p>
+</div>

@@ -11,8 +11,8 @@ module Searchable
 
     # To do: Need to implement record scoping by account_user in Pundit
     def scope_by_current_account_user
-      if account_user.admin?
-        OrderSheet.all
+      if current_account_user.admin?
+        account.order_sheets.all
       elsif account_user.member?
         account_user.order_sheets
       else

@@ -131,25 +131,45 @@ class OrderSheet < ApplicationRecord
     TCUV: 5
   }, _prefix: :external
 
-  after_create :after_create_actions
-
-  after_update :notify_user, unless: proc { |model| model.previous_changes[:status] }
+  # after_create :after_create_actions
+  # after_update :after_update_actions
 
   def after_create_actions
     create_order_sheet_status_record
-    notify_admin
+    notify_admin_created
+    notify_user_created
+  end
+
+  def after_update_actions
+    if status == "approved"
+      notify_user_approved_os
+    else
+      notify_admin_updated
+      notify_user_updated
+    end
   end
 
   def create_order_sheet_status_record
     order_sheet_statuses.create(name: status)
   end
 
-  def notify_user
-    OrderSheetChangeMailer.update(self).deliver_later
-    # OrderSheetStatusChange.with(account: account, order_sheet: self).deliver_later(user)
+  def notify_user_approved_os
+    OrderSheetApprovedMailer.notify(self).deliver_later
   end
 
-  def notify_admin
-    OrderSheetCreationMailer.notify(self).deliver_later
+  def notify_user_created
+    OrderSheetCreationUserMailer.notify(self).deliver_later
+  end
+
+  def notify_user_updated
+    OrderSheetChangedUserMailer.notify(self).deliver_later
+  end
+
+  def notify_admin_created
+    OrderSheetCreationAdminMailer.notify(self).deliver_later
+  end
+
+  def notify_admin_updated
+    OrderSheetChangedAdminMailer.notify(self).deliver_later
   end
 end

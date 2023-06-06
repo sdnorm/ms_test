@@ -91,6 +91,7 @@ class OrderSheetsController < ApplicationController
 
     respond_to do |format|
       if @order_sheet.save
+        @order_sheet.after_create_actions
         format.html { redirect_to @order_sheet, notice: "Order sheet was successfully created." }
         format.json { render :show, status: :created, location: @order_sheet }
       else
@@ -104,6 +105,7 @@ class OrderSheetsController < ApplicationController
   def update
     respond_to do |format|
       if @order_sheet.update(order_sheet_params)
+        @order_sheet.after_update_actions
         format.html { redirect_to @order_sheet, notice: "Order sheet was successfully updated." }
         format.json { render :show, status: :ok, location: @order_sheet }
       else
@@ -152,7 +154,7 @@ class OrderSheetsController < ApplicationController
   end
 
   def order_sheets_service
-    Searchable::OrderSheets.new(current_user, current_account, params, @order_sheets).budgets
+    Searchable::OrderSheets.new(current_user, current_account, params, @order_sheets, current_account_user).budgets
   end
 
   def set_media_properties
