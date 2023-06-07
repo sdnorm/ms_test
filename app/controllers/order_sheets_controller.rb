@@ -17,7 +17,6 @@ class OrderSheetsController < ApplicationController
     @pagy, @order_sheets = pagy(@order_sheets)
 
     respond_to do |format|
-      format.turbo_stream { render turbo_stream: turbo_stream.replace("order_sheets_table", partial: "index_table", locals: {order_sheets: @order_sheets}) }
       format.html
       format.pdf do
         authorize OrderSheet, :generate_pdf?
