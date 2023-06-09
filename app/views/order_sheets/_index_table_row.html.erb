@@ -4,14 +4,17 @@
   <tr>
     <td class="whitespace-nowrap py-1 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-3">
       <%= order_sheet.id %>
-      <%= link_to new_order_sheet_path(order_sheet: order_sheet), class: "text-black mx-4", title: "Clone this order sheet", data: { controller: "tooltip", "tippy-content": "Clone this order sheet.", "tippy-delay": "0", "tippy-arrow": "true", "tippy-size": "regular", "tippy-animation": "fade" }, target: "_top" do %>
-        <%= render_svg "icons/eye", styles: "icon-xs text-gray-600 inline-block", title: "Clone this order sheet" %>
+      <%= link_to order_sheet_path(order_sheet), class: "text-black mx-2", title: "View this order sheet", data: { controller: "tooltip", "tippy-content": "View this order sheet.", "tippy-delay": "0", "tippy-arrow": "true", "tippy-size": "regular", "tippy-animation": "fade" }, target: "_top" do %>
+        <%= render_svg "icons/eye", styles: "icon-xs text-gray-600 inline-block", title: "View this order sheet" %>
+      <% end %>
+      <%= link_to new_order_sheet_path(order_sheet: order_sheet), class: "text-black mr-2", title: "Clone this order sheet", data: { controller: "tooltip", "tippy-content": "Clone this order sheet.", "tippy-delay": "0", "tippy-arrow": "true", "tippy-size": "regular", "tippy-animation": "fade" }, target: "_top" do %>
+        <%= render_svg "icons/copy", styles: "icon-xs text-gray-600 inline-block", title: "Clone this order sheet" %>
       <% end %>
       <%= notes_indicator(order_sheet) %>
     </td>
 
     <td class="px-3 py-0 text-sm text-gray-500">
-      <%= order_sheet.name.to_s.truncate(12) %>
+      <%= order_sheet.name.to_s.truncate(25) %>
     </td>
     <td class="whitespace-nowrap text-right px-3 text-sm text-gray-500">
       <%= number_to_currency(order_sheet.budget_amount) %>

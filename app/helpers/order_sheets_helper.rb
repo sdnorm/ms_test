@@ -23,7 +23,7 @@ module OrderSheetsHelper
   def notes_indicator(order_sheet)
     return if order_sheet.notes.blank?
 
-    tag.span(title: "Contains notes") do
+    tag.span(title: "Contains notes", data: {controller: "tooltip", "tippy-content": "This sheet contains notes.", "tippy-delay": "0", "tippy-arrow": "true", "tippy-size": "regular", "tippy-animation": "fade"}) do
       fa_icon("sticky-note", weight: "fa-solid", class: "text-yellow-400")
     end
   end
