@@ -102,14 +102,14 @@
                 <%= field_set_tag nil, id: 'general_budget_types', class: 'mb-3', disabled: @general_budget_selected, data: {radio_button_target: "fieldset"} do %>
                   <div class="input-group input-group-static mb-2 mt-1">
                     <%= form.label :general_budget_type %>
-                    <%= form.select(:general_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}, order_sheet.general_budget_type), include_blank: true, class: "form-control, w-full") %>
+                    <%= form.select(:general_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}.sort, order_sheet.general_budget_type), include_blank: true, class: "form-control, w-full") %>
                   </div>
                 <% end %>
                 <%= radio_button("order_sheet", "budget_type", "external", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "external_budget_types"}) %> External
                 <%= field_set_tag nil, id: 'external_budget_types', class: 'mb-3', disabled: @external_budget_selected, data: {radio_button_target: "fieldset"} do %>
                   <div class="input-group input-group-static mb-2 mt-1">
                     <%= form.label :external_budget_type %>
-                    <%= form.select(:external_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}, order_sheet.general_budget_type), include_blank: true, class: "form-control, w-full") %>
+                    <%= form.select(:external_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}.sort, order_sheet.general_budget_type), include_blank: true, class: "form-control, w-full") %>
                   </div>
                 <% end %>
               </div>
@@ -148,13 +148,19 @@
     </div>
   </div>
 
-  <div class="hidden sm:block" aria-hidden="true">
+  <%
+=begin%>
+ <div class="hidden sm:block" aria-hidden="true">
     <div class="py-5">
       <div class="border-t border-gray-200"></div>
     </div>
-  </div>
+  </div> 
+<%
+=end%>
 
-  <div>
+  <%
+=begin%>
+ <div>
     <div class="md:grid md:grid-cols-3 md:gap-6">
       <div class="md:col-span-1">
         <div class="px-4 sm:px-0">
@@ -171,7 +177,9 @@
           </div>
       </div>
     </div>
-  </div>
+  </div> 
+<%
+=end%>
 
   <div class="hidden sm:block" aria-hidden="true">
     <div class="py-5">
@@ -190,7 +198,7 @@
           <div class="shadow sm:overflow-hidden sm:rounded-md">
             <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
               <div id="order_sheet_request_types" class="mb-2">
-                <%= form.select(:request_type,options_for_select(OrderSheet.request_types.map {|key, value| [key.titleize, OrderSheet.request_types.key((value))]}, order_sheet.request_type), class: "form-control, w-full") %>
+                <%= form.select(:request_type,options_for_select(OrderSheet.request_types.map {|key, value| [key.titleize, OrderSheet.request_types.key((value))]}.sort, order_sheet.request_type), class: "form-control, w-full") %>
               </div>
             </div>
           </div>
@@ -215,7 +223,7 @@
         <div class="shadow sm:overflow-hidden sm:rounded-md">
           <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
             <div id="order_sheet_budget_assignments" class="mb-2">
-              <%= form.select(:budget_assignment,options_for_select(OrderSheet.budget_assignments.map {|key, value| [key.titleize, OrderSheet.budget_assignments.key((value))]}, order_sheet.budget_assignment), class: "form-control, w-full") %>
+              <%= form.select(:budget_assignment,options_for_select(OrderSheet.budget_assignments.map {|key, value| [key.titleize, OrderSheet.budget_assignments.key((value))]}.sort, order_sheet.budget_assignment), class: "form-control, w-full") %>
             </div>
           </div>
         </div>

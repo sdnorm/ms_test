@@ -4,17 +4,14 @@
   <tr>
     <td class="whitespace-nowrap py-1 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-3">
       <%= order_sheet.id %>
-    </td>
-    <td class="whitespace-nowrap py-0 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-3">
-      <%= link_to new_order_sheet_path(order_sheet: order_sheet), class: "text-black", title: "Clone this order sheet", target: "_top" do %>
-        <%= render_svg "icons/copy", styles: "fill-current icon-sm text-gray-600 inline-block" %>
+      <%= link_to new_order_sheet_path(order_sheet: order_sheet), class: "text-black mx-4", title: "Clone this order sheet", data: { controller: "tooltip", "tippy-content": "Clone this order sheet.", "tippy-delay": "0", "tippy-arrow": "true", "tippy-size": "regular", "tippy-animation": "fade" }, target: "_top" do %>
+        <%= render_svg "icons/eye", styles: "icon-xs text-gray-600 inline-block", title: "Clone this order sheet" %>
       <% end %>
-    </td>
-    <td class="px-3 py-0 text-sm text-gray-500">
       <%= notes_indicator(order_sheet) %>
     </td>
+
     <td class="px-3 py-0 text-sm text-gray-500">
-      <%= order_sheet.name %>
+      <%= order_sheet.name.to_s.truncate(12) %>
     </td>
     <td class="whitespace-nowrap text-right px-3 text-sm text-gray-500">
       <%= number_to_currency(order_sheet.budget_amount) %>
@@ -40,9 +37,13 @@
     <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
       <%= order_sheet.budget_type %>
     </td>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
+    <%
+=begin%>
+ <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
       <%= order_sheet.media_type %>
-    </td>
+    </td> 
+<%
+=end%>
     <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
       <%= order_sheet.request_type %>
     </td>

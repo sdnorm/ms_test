@@ -157,7 +157,7 @@ class OrderSheetsController < ApplicationController
   end
 
   def set_media_properties
-    @media_properties = MediaProperty.all
+    @media_properties = MediaProperty.all.order(:name)
   end
 
   # Use callbacks to share common setup or constraints between actions.

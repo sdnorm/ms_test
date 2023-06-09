@@ -1,8 +1,6 @@
 <thead>
   <tr>
-    <th scope="col" class="py-1 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-3"><%= sortable order_sheets, :id, "Sheet #", class: "text-gray-700 mr-1" %></th>
-    <th scope="col" class="pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-3"></th>
-    <th scope="col" class="pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-3"></th>    
+    <th scope="col" class="py-1 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-3"><%= sortable order_sheets, :id, "Sheet #", class: "text-gray-700 mr-1" %></th>   
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :name, "Name", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :budget_amount, "Budget", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :status, "Status", class: "text-gray-700 mr-1" %></th>
@@ -10,7 +8,11 @@
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :effective_start_date, "Start Date", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :effective_end_date, "End Date", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :budget_type, "Budget Type", class: "text-gray-700 mr-1" %></th>
-    <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :media_type, "Media Type", class: "text-gray-700 mr-1" %></th>
+    <%
+=begin%>
+ <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :media_type, "Media Type", class: "text-gray-700 mr-1" %></th> 
+<%
+=end%>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :request_type, "Request Type", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :budget_assignment, "Budget Assignment", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :media_property, "Media Property", class: "text-gray-700 mr-1" %></th>
