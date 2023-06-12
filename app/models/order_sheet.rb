@@ -124,11 +124,10 @@ class OrderSheet < ApplicationRecord
   }, _prefix: :general
 
   enum external_budget_type: {
-    tda_sales: 0,
-    conquest: 1,
-    hyper_local: 3,
-    "parts_&_service": 4,
-    TCUV: 5
+    MASN: 0,
+    MD_State_Fair: 1,
+    Auto_Show: 3,
+    Dallas_Credit_Union: 5
   }, _prefix: :external
 
   # after_create :after_create_actions

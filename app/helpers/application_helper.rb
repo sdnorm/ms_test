@@ -106,4 +106,12 @@ module ApplicationHelper
       general_budget_type
     end
   end
+
+  def upcase_masn(budget_type)
+    if budget_type == "masn" || budget_type == "Masn"
+      "MASN"
+    else
+      budget_type
+    end
+  end
 end

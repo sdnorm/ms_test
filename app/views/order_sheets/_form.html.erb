@@ -109,7 +109,7 @@
                 <%= field_set_tag nil, id: 'external_budget_types', class: 'mb-3', disabled: @external_budget_selected, data: {radio_button_target: "fieldset"} do %>
                   <div class="input-group input-group-static mb-2 mt-1">
                     <%= form.label :external_budget_type %>
-                    <%= form.select(:external_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}.sort, order_sheet.general_budget_type), include_blank: true, class: "form-control, w-full") %>
+                    <%= form.select(:external_budget_type,options_for_select(OrderSheet.external_budget_types.map {|key, value| [upcase_masn(key.titleize), OrderSheet.external_budget_types.key((value))]}.sort, order_sheet.external_budget_type), include_blank: true, class: "form-control, w-full") %>
                   </div>
                 <% end %>
               </div>
@@ -272,26 +272,22 @@
       <div class="mt-5 md:col-span-2 md:mt-0">
         <div class="shadow sm:overflow-hidden sm:rounded-md">
           <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-            <div date-rangepicker class="flex items-center">
+            <div class="flex items-center">
               <div class="relative">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                  <svg aria-hidden="true" class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
-                </div>
+                <%= form.label :effective_start_date %>
                 <% if order_sheet.new_record? %>
-                  <%= form.text_field :effective_start_date, class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500", placeholder: "Select start date", value:"#{(Date.today + 1.month).at_beginning_of_month.strftime('%m/%d/%Y')}" %>
+                  <%= form.date_field :effective_start_date, class: "form-control w-full", value: "#{(Date.today + 1.month).at_beginning_of_month}" %>
                 <% else %>
-                  <%= form.text_field :effective_start_date, class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500", placeholder: "Select start date" %>
+                  <%= form.date_field :effective_start_date, class: "form-control w-full" %>
                 <% end %>
               </div>
               <span class="mx-4 text-gray-500">to</span>
               <div class="relative">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                  <svg aria-hidden="true" class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
-                </div>
+                <%= form.label :effective_end_date %>
                 <% if order_sheet.new_record? %>
-                  <%= form.text_field :effective_end_date, class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500", placeholder: "Select end date", value:"#{(Date.today + 1.month).at_end_of_month.strftime('%m/%d/%Y')}" %>
+                  <%= form.date_field :effective_end_date, class: "form-control w-full", value: "#{(Date.today + 1.month).at_end_of_month}" %>
                 <% else %>
-                  <%= form.text_field :effective_end_date, class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500", placeholder: "Select end date" %>
+                  <%= form.date_field :effective_end_date, class: "form-control w-full" %>
                 <% end %>
               </div>
             </div>
