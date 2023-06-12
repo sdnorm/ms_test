@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/excid3/administrate.git
-  revision: eda2bdb33ae26515581efd483ceb27d10f6e9640
+  revision: dd6d9987123c11eacf5e635ff28aca231b1b6da0
   branch: jumpstart
   specs:
     administrate (0.18.0)
@@ -323,7 +323,7 @@ GEM
       nio4r (~> 2.0)
     pundit (2.3.0)
       activesupport (>= 3.0.0)
-    racc (1.6.2)
+    racc (1.7.0)
     rack (2.2.7)
     rack-protection (3.0.6)
       rack
@@ -440,7 +440,7 @@ GEM
     stimulus-rails (1.2.1)
       railties (>= 6.0.0)
     thor (1.2.2)
-    tilt (2.1.0)
+    tilt (2.2.0)
     timeout (0.3.2)
     ttfunk (1.7.0)
     turbo-rails (1.4.0)
