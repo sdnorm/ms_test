@@ -304,7 +304,7 @@ GEM
     parallel (1.23.0)
     parser (3.2.2.1)
       ast (~> 2.4.1)
-    pay (6.5.0)
+    pay (6.6.1)
       rails (>= 6.0.0)
     pdf-core (0.9.0)
     pg (1.5.3)
@@ -520,7 +520,7 @@ DEPENDENCIES
   omniauth-rails_csrf_protection (~> 1.0)
   overcommit
   pagy (~> 6.0)
-  pay (~> 6.2)
+  pay (~> 6.6)
   pg
   pg_search (~> 2.3)
   prawn!
