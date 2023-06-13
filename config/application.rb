@@ -7,6 +7,7 @@ require "rails/all"
 Bundler.require(*Rails.groups)
 
 require "jumpstart"
+require "grover"
 
 module JumpstartApp
   class Application < Rails::Application
@@ -41,5 +42,7 @@ module JumpstartApp
     # libvips is up to 10x faster and consumes 1/10th the memory of imagemagick
     # If you need to use imagemagick, uncomment this to switch
     # config.active_storage.variant_processor = :mini_magick
+
+    config.middleware.use Grover::Middleware
   end
 end
