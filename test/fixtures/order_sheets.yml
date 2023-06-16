@@ -8,12 +8,14 @@
 #  budget_amount        :decimal(, )
 #  budget_assignment    :bigint
 #  budget_type          :bigint
+#  campaign_manager     :string
 #  date_processed       :datetime
 #  effective_end_date   :datetime
 #  effective_start_date :datetime
 #  external_budget_type :bigint
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
+#  geo_target           :string
 #  media_type           :bigint
 #  name                 :string
 #  notes                :text

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_04_041346) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_16_171320) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -236,6 +236,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_04_041346) do
     t.decimal "budget_amount"
     t.bigint "media_type"
     t.bigint "external_budget_type"
+    t.string "campaign_manager"
+    t.string "geo_target"
     t.index ["account_id"], name: "index_order_sheets_on_account_id"
     t.index ["user_id"], name: "index_order_sheets_on_user_id"
   end
