@@ -39,59 +39,103 @@
           <%= link_to "Edit", edit_order_sheet_path(@order_sheet), class: "btn btn-tertiary" %>
         <% end %>
       </div>
-    </div>
+      <div class="mt-8 border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+        <div>
+          <dl class="grid grid-cols-1 sm:grid-cols-2">
+            <div class="px-4 pb-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Request Type</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                <%= @order_sheet.request_type.titleize %>
+              </dd>
+            </div>
+            <div class="px-4 pb-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Budget Assignment</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                <%= @order_sheet.budget_assignment.titleize %>
+              </dd>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Media Property</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                <% @order_sheet.order_sheet_media_properties.each do |osmp| %>
+                  <dd class="mt-1 text-sm text-gray-900"> <%= osmp.media_property.name %></dd>
+                <% end %>
+              </dd>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Budget Amount</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2"><%= number_to_currency(@order_sheet.budget_amount) %></dd>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Effective start date</dt>
+              <% unless @order_sheet.effective_start_date.blank? %>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= @order_sheet.effective_start_date.strftime("%B %d, %Y") %>
+                </dd>
+              <% end %>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Effective end date</dt>
+              <% unless @order_sheet.effective_start_date.blank? %>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= @order_sheet.effective_end_date.strftime("%B %d, %Y") %>
+                </dd>
+              <% end %>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Date Processed</dt>
+              <% unless @order_sheet.date_processed.blank? %>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= @order_sheet.date_processed.strftime("%B %d, %Y") %>
+                </dd>
+              <% end %>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Notes</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2"><%= @order_sheet.notes %></dd>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Campaign Manager</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                <%= @order_sheet.campaign_manager %>
+              </dd>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Base Budget</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                <%= @order_sheet.base_budget %>
+              </dd>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Budget Type</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                <%= @order_sheet.budget_type.titleize %>
+              </dd>
+            </div>
+            <% OrderSheet.budget_types.keys.each do |budget_type| %>
+              <% title = begin
+                           next if @order_sheet.send("#{budget_type}_budget_type").blank?
 
-    <div class="border-t border-gray-200 px-4 py-4 sm:px-6">
-      <dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
-        <%
-=begin%>
- <div class="sm:col-span-1">
-          <dt class="text-sm font-bold border-b border-gray-200">Media Type</dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.media_type %></dd>
-        </div> 
-<%
-=end%>
-        <div class="sm:col-span-1">
-          <dt class="text-sm font-bold border-b border-gray-200">Request Type</dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.request_type %></dd>
+                           @order_sheet.send("#{budget_type}_budget_type")
+                         rescue NoMethodError
+                           next
+                         end %>
+              <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+                <dt class="text-sm font-medium leading-6 text-gray-900"><%= budget_type.titleize %> Budget Type</dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= title %>
+                </dd>
+              </div>
+            <% end %>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Geo Target</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                <%= @order_sheet.geo_target %>
+              </dd>
+            </div>
+          </dl>
         </div>
-        <div class="sm:col-span-1">
-          <dt class="text-sm font-bold border-b border-gray-200">Budget Assignment</dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.budget_assignment %></dd>
-        </div>
-        <div class="sm:col-span-1">
-          <dt class="text-sm font-bold border-b border-gray-200">Media Property</dt>
-          <% @order_sheet.order_sheet_media_properties.each do |osmp| %>
-            <dd class="mt-1 text-sm text-gray-900"> <%= osmp.media_property.name %></dd>
-          <% end %>
-        </div>
-        <div class="sm:col-span-1">
-          <dt class="text-sm font-bold border-b border-gray-200">Budget Amount</dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= number_to_currency(@order_sheet.budget_amount) %></dd>
-        </div>
-        <div class="sm:col-span-1">
-          <dt class="text-sm font-bold border-b border-gray-200">Effective start date</dt>
-					<% unless @order_sheet.effective_start_date == nil %>
-            <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.effective_start_date.strftime("%B %d, %Y") %></dd>
-					<% end %>
-        </div>
-        <div class="sm:col-span-1">
-          <dt class="text-sm font-bold border-b border-gray-200">Effective end date</dt>
-					<% unless @order_sheet.effective_start_date == nil %>
-            <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.effective_end_date.strftime("%B %d, %Y") %></dd>
-					<% end %>
-        </div>
-        <div class="sm:col-span-1">
-          <dt class="text-sm font-bold border-b border-gray-200">Date Processed</dt>
-					  <% unless @order_sheet.date_processed == nil %>
-          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.date_processed.strftime("%B %d, %Y") %></dd>
-					<% end %>
-        </div>
-        <div class="sm:col-span-2">
-          <dt class="text-sm font-bold border-b border-gray-200">Notes</dt>
-          <dd class="mt-1 text-sm text-gray-900"><%= @order_sheet.notes %></dd>
-        </div>
-      </dl>
+      </div>
     </div>
   </div>
 </div>
