@@ -4,8 +4,8 @@
     <div class="sm:flex sm:items-center mt-3">
       <div class="sm:flex-auto">
         Total Budget for shown order sheets: <%= number_to_currency(@order_sheet_total_budget) %>
-        <%  pdf_params = { format: :pdf, type: params[:type], start_date: params[:start_date], end_date: params[:end_date] } %>
-        <%  csv_params = { format: :csv, type: params[:type], start_date: params[:start_date], end_date: params[:end_date] } %>
+        <%  pdf_params = { format: :pdf, type: session[:type], start_date: session[:start_date], end_date: session[:end_date] } %>
+        <%  csv_params = { format: :csv, type: session[:type], start_date: session[:start_date], end_date: session[:end_date] } %>
 
 
         <%= link_to "Generate PDF", order_sheets_path(pdf_params), method: :get, class: "btn btn-small btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
@@ -26,7 +26,7 @@
               action: "change->order-sheets#search",
             }, placeholder: "Select date start", class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
             style: "border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem;",
-            value: params[:start_date] %>
+            value: session[:start_date] %>
         </div>
         <span class="mx-4 text-gray-500">to</span>
         <div class="relative">
@@ -38,7 +38,7 @@
               action: "change->order-sheets#search",
             }, placeholder: "Select date end", class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
             style: "border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem;",
-            value: params[:end_date] %>
+            value: session[:end_date] %>
         </div>
         <div class="relative ml-0 md:ml-3">
           <%= f.submit "Search", class: "btn btn-primary btn-outline" %>
@@ -50,7 +50,7 @@
             <% if current_account_user.admin? %>
               <div class="overflow-hidden bg-white shadow sm:rounded-md" data-controller="tabs">
                 <ul class="list-none list-reset flex border-b">
-                  <%= f.hidden_field :type, value: params[:type] || 'non_base' %>
+                  <%= f.hidden_field :type, value: session[:type] || 'non_base' %>
                   <li class="mr-1 <%= 'tab-active' if @type == 'non_base' || @type == nil %>" data-tabs-target="tab" data-action="">
                     <%= link_to "Non Base Budget", root_path(type: :non_base), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                   </li>

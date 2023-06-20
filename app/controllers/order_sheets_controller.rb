@@ -1,5 +1,6 @@
 class OrderSheetsController < ApplicationController
   require "csv"
+  before_action :set_session, only: :index
   before_action :set_order_sheet, only: [:show, :edit, :update, :destroy]
   before_action :set_media_properties, only: [:new, :create, :edit, :order_sheet_media_property_field]
 
@@ -11,7 +12,7 @@ class OrderSheetsController < ApplicationController
   def index
     @order_sheets = OrderSheet.all
     @order_sheets = order_sheets_service
-    @type = params[:type]
+    @type = session[:type]
 
     @order_sheet_total_budget = @order_sheets.sum(:budget_amount)
     @pagy, @order_sheets = pagy(@order_sheets)
@@ -146,6 +147,12 @@ class OrderSheetsController < ApplicationController
 
   private
 
+  def set_session
+    session[:type] = params[:type] || session[:type]
+    session[:start_date] = params[:start_date] || session[:start_date]
+    session[:end_date] = params[:end_date] || session[:end_date]
+  end
+
   def csv_headers
     OrderSheet::CSV_HEADERS
   end
@@ -163,7 +170,7 @@ class OrderSheetsController < ApplicationController
   end
 
   def order_sheets_service
-    Searchable::OrderSheets.new(current_user, current_account, params, @order_sheets, current_account_user).budgets
+    Searchable::OrderSheets.new(current_user, current_account, params, @order_sheets, current_account_user, session).budgets
   end
 
   def set_media_properties

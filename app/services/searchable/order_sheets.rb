@@ -21,10 +21,10 @@ module Searchable
     end
 
     def scope_by_date(scope)
-      return scope unless @params[:start_date].present? && @params[:end_date].present?
+      return scope unless session[:start_date].present? && session[:end_date].present?
 
-      start_date = Date.strptime(params[:start_date], "%m/%d/%Y")
-      end_date = Date.strptime(params[:end_date], "%m/%d/%Y")
+      start_date = Date.strptime(session[:start_date], "%m/%d/%Y")
+      end_date = Date.strptime(session[:end_date], "%m/%d/%Y")
       return scope if start_date > end_date
 
       beginning_of_day = start_date.noon.in_time_zone(account_user.time_zone).beginning_of_day
@@ -35,7 +35,7 @@ module Searchable
 
     def scope_by_type
       # Make non-base the default scope
-      case params[:type]
+      case session[:type]
       when "base"
         scope_by_current_account_user.base_budgets(true)
       when "non_base"
