@@ -7,7 +7,7 @@
         <%  pdf_params = { format: :pdf, type: params[:type], start_date: params[:start_date], end_date: params[:end_date] } %>
         <%  csv_params = { format: :csv, type: params[:type], start_date: params[:start_date], end_date: params[:end_date] } %>
 
-        
+
         <%= link_to "Generate PDF", order_sheets_path(pdf_params), method: :get, class: "btn btn-small btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
         <%= link_to "Generate CSV", order_sheets_path(csv_params), class: "btn btn-small btn-primary btn-outline", method: :get %>
       </div>
@@ -50,18 +50,18 @@
             <% if current_account_user.admin? %>
               <div class="overflow-hidden bg-white shadow sm:rounded-md" data-controller="tabs">
                 <ul class="list-none list-reset flex border-b">
-                  <%= f.hidden_field :type, value: params[:type] || 'all' %>
-                  <li class="mr-1 <%= 'tab-active' if @type == 'all' || @type == nil %>" data-tabs-target="tab" data-action="">
-                    <%= link_to "All", root_path(type: :all), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+                  <%= f.hidden_field :type, value: params[:type] || 'non_base' %>
+                  <li class="mr-1 <%= 'tab-active' if @type == 'non_base' || @type == nil %>" data-tabs-target="tab" data-action="">
+                    <%= link_to "Non Base Budget", root_path(type: :non_base), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                   </li>
                   <li class="mr-1 <%= 'tab-active' if @type == 'base' %>" data-tabs-target="tab" data-action="">
                     <%= link_to "Base Budget", root_path(type: :base), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                   </li>
-                  <li class="mr-1 <%= 'tab-active' if @type == 'non_base' %>" data-tabs-target="tab" data-action="">
-                    <%= link_to "Non Base Budget", root_path(type: :non_base), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
-                  </li>
                   <li class="mr-1 <%= 'tab-active' if @type == 'avod' %>" data-tabs-target="tab" data-action="">
                     <%= link_to "AVOD Budget", root_path(type: :avod), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+                  </li>
+                  <li class="mr-1 <%= 'tab-active' if @type == 'all' %>" data-tabs-target="tab" data-action="">
+                    <%= link_to "All", root_path(type: :all), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                   </li>
                 </ul>
               <% end %>

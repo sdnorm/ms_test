@@ -34,6 +34,7 @@ module Searchable
     end
 
     def scope_by_type
+      # Make non-base the default scope
       case params[:type]
       when "base"
         scope_by_current_account_user.base_budgets(true)
@@ -41,8 +42,10 @@ module Searchable
         scope_by_current_account_user.base_budgets(false)
       when "avod"
         scope_by_current_account_user.avods
-      else
+      when "all"
         scope_by_current_account_user
+      else
+        scope_by_current_account_user.base_budgets(false)
       end
     end
   end
