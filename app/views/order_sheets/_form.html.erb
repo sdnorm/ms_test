@@ -1,225 +1,113 @@
-<%= form_with(model: order_sheet, class: "space-y-8") do |form| %>
-  <%= render "shared/error_messages", resource: form.object %>
+<div class="bg-white p-6 rounded-lg">
   <div>
-    <% if current_account_user.admin? %>
-      <% unless order_sheet.new_record? %>
-        <div class="md:grid md:grid-cols-3 md:gap-6">
-          <div class="md:col-span-1">
-            <div class="px-4 sm:px-0">
-              <h3 class="text-lg font-medium leading-6 text-gray-900">Status</h3>
-            </div>
-          </div>
-          <div class="mt-5 md:col-span-2 md:mt-0">
-            <div class="shadow sm:overflow-hidden sm:rounded-md">
-              <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-                <div id="order_sheet_request_types" class="mb-2">
-                  <%= form.fields_for :order_sheet_statuses, OrderSheetStatus.new do |order_sheet_status| %>
-                    <fieldset class="mb-4 sm:col-span-3">
-                      <div class="mt-1">
-                        <%= order_sheet_status.select :name, options_for_select(OrderSheetStatus.names.map {|key, value| [key.titleize, key]}, order_sheet.status), {class: 'form-control block rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'} %>
-                        <%= order_sheet_status.hidden_field :id %>
+    <div class="mt-5 space-y-6 md:col-span-2 md:mt-0">
+      <div>
+        <div class="mt-6">
+          <%= form_with(model: order_sheet, class: "space-y-8") do |form| %>
+            <%= render "shared/error_messages", resource: form.object %>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 p-0 m-0">
+              <div class="sm:col-span-2 sm:px-0 mb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="base-budget" class="block text-sm font-medium text-gray-700">Base Budget</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <label class="switch" for="checkbox">
+                    <%= form.check_box :base_budget, id: "checkbox" %>
+                    <div class="slider round"></div>
+                  </label>
+                </dd>
+              </div>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= form.text_field :name, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                </dd>
+              </div>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="budget-amount" class="block text-sm font-medium text-gray-700">Budget Amount</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <div id="order_sheet_request_types" class="mb-2" data-controller="decimal-conversion">
+                    <div class="relative mt-2 rounded-md shadow-sm">
+                      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                        <span class="text-gray-500 sm:text-sm">$</span>
                       </div>
-                    </fieldset>
-                  <% end %>
-                </div>
+                      <%= form.number_field :budget_amount, class: "form-control block rounded-md pl-7
+                        pr-12 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", placeholder: "0.00",
+                        data: { decimal_conversion_target: "input" }, step: :any %>
+                    </div>
+                  </div>
+                </dd>
               </div>
-            </div>
-          </div>
-        </div>
-        <div class="hidden sm:block" aria-hidden="true">
-          <div class="py-5">
-            <div class="border-t border-gray-200"></div>
-          </div>
-        </div>
-        <div class="md:grid md:grid-cols-3 md:gap-6">
-          <div class="md:col-span-1">
-            <div class="px-4 sm:px-0">
-              <h3 class="text-lg font-medium leading-6 text-gray-900">Campaign Manager</h3>
-            </div>
-          </div>
-          <div class="mt-5 md:col-span-2 md:mt-0">
-            <div class="shadow sm:overflow-hidden sm:rounded-md">
-              <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-                <div id="order_sheet_request_types" class="mb-2">
-                  <%= form.select(:campaign_manager, options_for_select(["Max/Alex", "Matt/Kelly"], order_sheet.campaign_manager), class: "form-control, w-full") %>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    <% end %>
-
-    <div class="hidden sm:block" aria-hidden="true">
-      <div class="py-5">
-        <div class="border-t border-gray-200"></div>
-      </div>
-    </div>
-    <div>
-      <div class="md:grid md:grid-cols-3 md:gap-6">
-        <div class="md:col-span-1">
-          <div class="px-4 sm:px-0">
-            <h3 class="text-lg font-medium leading-6 text-gray-900">Base Budget</h3>
-          </div>
-        </div>
-        <div class="mt-5 md:col-span-2 md:mt-0">
-          <div class="shadow sm:overflow-hidden sm:rounded-md">
-            <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-							<label class="switch" for="checkbox">
-								<%= form.check_box :base_budget, id: "checkbox" %>
-								<div class="slider round"></div>
-							</label>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hidden sm:block" aria-hidden="true">
-      <div class="py-5">
-        <div class="border-t border-gray-200"></div>
-      </div>
-    </div>
-  <% end %>
-
-  <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Name</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-          <div class="shadow sm:overflow-hidden sm:rounded-md">
-            <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-              <div id="order_sheet_request_types" class="mb-2">
-                <%= form.text_field :name, class: "form-control block w-1/2 rounded-md focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
-              </div>
-            </div>
-          </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-
-	<div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Budget Type</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-        <div class="shadow sm:overflow-hidden sm:rounded-md">
-          <div class="space-y-6 bg-white px-4 py-5 sm:p-6" data-controller='radio-button'>
-            <div class="mb-2">
-              <div class="col-md-10 mx-auto">
-                <%= radio_button("order_sheet", "budget_type", "general", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "general_budget_types"}) %> General
-                <%= field_set_tag nil, id: 'general_budget_types', class: 'mb-3', disabled: @general_budget_selected, data: {radio_button_target: "fieldset"} do %>
-                  <div class="input-group input-group-static mb-2 mt-1">
-                    <%= form.label :general_budget_type %>
-                    <%= form.select(:general_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}.sort, order_sheet.general_budget_type), include_blank: true, class: "form-control, w-full") %>
+              <% if current_account_user.admin? %>
+                <% unless order_sheet.new_record? %>
+                  <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                    <dt class="text-sm font-medium leading-6 text-gray-900">
+                      <label for="status" class="block text-sm font-medium text-gray-700">Status</label>
+                    </dt>
+                    <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                      <%= form.fields_for :order_sheet_statuses, OrderSheetStatus.new do |order_sheet_status| %>
+                        <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                          <div>
+                            <%= order_sheet_status.select :name, options_for_select(OrderSheetStatus.names.map {|key, value| [key.titleize, key]}, order_sheet.status), { class: 'block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm' } %>
+                            <%= order_sheet_status.hidden_field :id %>
+                          </div>
+                        </dd>
+                      <% end %>
+                    </dd>
+                  </div>
+                  <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                    <dt class="text-sm font-medium leading-6 text-gray-900">
+                      <label for="campaign-manager" class="block text-sm font-medium text-gray-700">Campaign Manager</label>
+                    </dt>
+                    <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                      <%= form.select(:campaign_manager, options_for_select(["Max/Alex", "Matt/Kelly"], order_sheet.campaign_manager), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                    </dd>
                   </div>
                 <% end %>
-                <%= radio_button("order_sheet", "budget_type", "external", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "external_budget_types"}) %> External
-                <%= field_set_tag nil, id: 'external_budget_types', class: 'mb-3', disabled: @external_budget_selected, data: {radio_button_target: "fieldset"} do %>
-                  <div class="input-group input-group-static mb-2 mt-1">
-                    <%= form.label :external_budget_type %>
-                    <%= form.select(:external_budget_type,options_for_select(OrderSheet.external_budget_types.map {|key, value| [upcase_masn(key.titleize), OrderSheet.external_budget_types.key((value))]}.sort, order_sheet.external_budget_type), include_blank: true, class: "form-control, w-full") %>
+              <% end %>
+              <div class="px-4 sm:col-span-2 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="budget-type" class="block text-sm font-medium text-gray-700">Budget Type</label>
+                </dt>
+                <div class="space-y-6 bg-white" data-controller='radio-button'>
+                  <div>
+                    <div class="mx-auto text-sm font-medium text-gray-70">
+                      <%= radio_button("order_sheet", "budget_type", "general", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "general_budget_types"}) %> General
+                      <%= field_set_tag nil, id: 'general_budget_types', class: 'mb-3', disabled: @general_budget_selected, data: {radio_button_target: "fieldset"} do %>
+                        <div class="input-group input-group-static mb-2 mt-1">
+                          <dt class="text-sm font-medium leading-6 text-gray-900">
+                            <%= form.label :general_budget_type, class: "block text-sm font-medium text-gray-700" %>
+                          </dt>
+                          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                            <%= form.select(:general_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}.sort, order_sheet.general_budget_type), include_blank: true, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                          </dd>
+                        </div>
+                      <% end %>
+                      <%= radio_button("order_sheet", "budget_type", "external", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "external_budget_types"}) %> External
+                      <%= field_set_tag nil, id: 'external_budget_types', class: 'mb-3', disabled: @external_budget_selected, data: {radio_button_target: "fieldset"} do %>
+                        <div class="input-group input-group-static mb-2 mt-1">
+                          <%= form.label :external_budget_type %>
+                          <%= form.select(:external_budget_type,options_for_select(OrderSheet.external_budget_types.map {|key, value| [upcase_masn(key.titleize), OrderSheet.external_budget_types.key((value))]}.sort, order_sheet.external_budget_type), include_blank: true, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                        </div>
+                      <% end %>
+                    </div>
                   </div>
-                <% end %>
+                  <div class="mx-auto text-sm font-medium text-gray-70">
+                    <%= radio_button("order_sheet", "budget_type", "avod", data: {action: "click->radio-button#deselectFieldset", radio_button_fieldset_param: "general_budget_types"})  %> AVOD
+                  </div>
+                  <hr>
+                </div>
               </div>
-            </div>
-            <div class="mb-2">
-              <%= radio_button("order_sheet", "budget_type", "avod", data: {action: "click->radio-button#deselectFieldset", radio_button_fieldset_param: "general_budget_types"})  %> AVOD
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-   <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Budget Amount</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-          <div class="shadow sm:overflow-hidden sm:rounded-md">
-            <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-              <div id="order_sheet_request_types" class="mb-2">
-                <%= form.number_field :budget_amount, class: "form-control block w-1/2 rounded-md pl-7 pr-12 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", placeholder: "$0.00" %>
-              </div>
-            </div>
-          </div>
-      </div>
-    </div>
-  </div>
-
-  <%
-=begin%>
- <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div> 
-<%
-=end%>
-
-  <%
-=begin%>
- <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Media Type</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-          <div class="shadow sm:overflow-hidden sm:rounded-md">
-            <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-              <div id="order_sheet_media_types" class="mb-2">
-                <%= form.select(:media_type,options_for_select(OrderSheet.media_types.map {|key, value| [key.titleize, OrderSheet.media_types.key((value))]}, order_sheet.media_type), class: "form-control, w-full") %>
-              </div>
-            </div>
-          </div>
-      </div>
-    </div>
-  </div> 
-<%
-=end%>
-
-  <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Geo Target</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-          <div class="shadow sm:overflow-hidden sm:rounded-md">
-            <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-              <div id="order_sheet_request_types" class="mb-2">
-                <%= form.select(:geo_target,options_for_select([
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="geo-target" class="block text-sm font-medium text-gray-700">Geo Target</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= form.select(:geo_target,options_for_select([
                   "ADI",
                   "Baltimore",
                   "Bradford",
@@ -241,179 +129,99 @@
                   "Washington D.C.",
                   "Wheeling",
                   "OTHER"
-                ], order_sheet.geo_target), class: "form-control, w-full") %>
+                ], order_sheet.geo_target), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                </dd>
               </div>
-            </div>
-          </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Request Type</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-          <div class="shadow sm:overflow-hidden sm:rounded-md">
-            <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-              <div id="order_sheet_request_types" class="mb-2">
-                <%= form.select(:request_type,options_for_select(OrderSheet.request_types.map {|key, value| [key.titleize, OrderSheet.request_types.key((value))]}.sort, order_sheet.request_type), class: "form-control, w-full") %>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="request-type" class="block text-sm font-medium text-gray-700">Request Type</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= form.select(:request_type,options_for_select(OrderSheet.request_types.map {|key, value| [key.titleize, OrderSheet.request_types.key((value))]}.sort, order_sheet.request_type), class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                </dd>
               </div>
-            </div>
-          </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Budget Assignment</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-        <div class="shadow sm:overflow-hidden sm:rounded-md">
-          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-            <div id="order_sheet_budget_assignments" class="mb-2">
-              <%= form.select(:budget_assignment,options_for_select(OrderSheet.budget_assignments.map {|key, value| [key.titleize, OrderSheet.budget_assignments.key((value))]}.sort, order_sheet.budget_assignment), class: "form-control, w-full") %>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Media Property</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-        <div class="shadow sm:overflow-hidden sm:rounded-md">
-          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-            <div id="order_sheet_media_properties" class="mb-2">
-              <%= render partial: "order_sheet_media_property", collection: order_sheet.order_sheet_media_properties, locals: { media_properties: @media_properties } %>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Start/End Dates</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-        <div class="shadow sm:overflow-hidden sm:rounded-md">
-          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-            <div class="flex items-center">
-              <div class="relative">
-                <%= form.label :effective_start_date %>
-                <% if order_sheet.new_record? %>
-                  <%= form.date_field :effective_start_date, class: "form-control w-full", value: "#{(Date.today + 1.month).at_beginning_of_month}" %>
-                <% else %>
-                  <%= form.date_field :effective_start_date, class: "form-control w-full" %>
-                <% end %>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="budget-assignment" class="block text-sm font-medium text-gray-700">Budget Assignment</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= form.select(:budget_assignment,options_for_select(OrderSheet.budget_assignments.map {|key, value| [key.titleize, OrderSheet.budget_assignments.key((value))]}.sort, order_sheet.budget_assignment), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                </dd>
               </div>
-              <span class="mx-4 text-gray-500">to</span>
-              <div class="relative">
-                <%= form.label :effective_end_date %>
-                <% if order_sheet.new_record? %>
-                  <%= form.date_field :effective_end_date, class: "form-control w-full", value: "#{(Date.today + 1.month).at_end_of_month}" %>
-                <% else %>
-                  <%= form.date_field :effective_end_date, class: "form-control w-full" %>
-                <% end %>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="media-property" class="block text-sm font-medium text-gray-700">Media Property</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <div id="order_sheet_media_properties" class="mb-2">
+                    <%= render partial: "order_sheet_media_property", collection: order_sheet.order_sheet_media_properties, locals: { media_properties: @media_properties } %>
+                  </div>
+                </dd>
               </div>
-            </div>
-          </div>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="effective-start-date" class="block text-sm font-medium text-gray-700">Effective Start Date</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <% if order_sheet.new_record? %>
+                    <%= form.date_field :effective_start_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{(Date.today + 1.month).at_beginning_of_month}" %>
+                  <% else %>
+                    <%= form.date_field :effective_start_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                  <% end %>
+                </dd>
+              </div>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="effective-end-date" class="block text-sm font-medium text-gray-700">Effective End Date</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <% if order_sheet.new_record? %>
+                    <%= form.date_field :effective_end_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{(Date.today + 1.month).at_beginning_of_month}" %>
+                  <% else %>
+                    <%= form.date_field :effective_end_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                  <% end %>
+                </dd>
+              </div>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="date-processed" class="block text-sm font-medium text-gray-700">Date Processed</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <% if order_sheet.new_record? %>
+                    <%= form.date_field :date_processed, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{(Date.today + 1.month).at_beginning_of_month}" %>
+                  <% else %>
+                    <%= form.date_field :date_processed, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                  <% end %>
+                </dd>
+              </div>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="notes" class="block text-sm font-medium text-gray-700">Notes</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <% if order_sheet.new_record? %>
+                    <%= form.text_area :notes, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{(Date.today + 1.month).at_beginning_of_month}" %>
+                  <% else %>
+                    <%= form.text_area :notes, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                  <% end %>
+                </dd>
+              </div>
+              <div class="px-4 py-6 sm:col-span-2 sm:px-0">
+                <div class="flex justify-end">
+                  <%= form.button button_text(form.send(:submit_default_value)), :class=> "md:mr-1 inline-flex justify-center rounded-md border border-transparent btn-primary py-2 px-4 text-sm font-medium text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
+
+                  <% if form.object.new_record? %>
+                    <%= link_to t("cancel"), order_sheets_path, class: "btn btn-white" %>
+                  <% else %>
+                    <%= link_to t("cancel"), order_sheet_path(@order_sheet), class: "btn btn-white" %>
+                  <% end %>
+                </div>
+              </div>
+            </dl>
+            <%= form.hidden_field :is_duplicate, value: is_duplicate?(params[:order_sheet]) %>
+          <% end %>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-      <div class="md:col-span-1">
-        <div class="px-4 sm:px-0">
-          <h3 class="text-lg font-medium leading-6 text-gray-900">Process Date and Notes</h3>
-        </div>
-      </div>
-      <div class="mt-5 md:col-span-2 md:mt-0">
-        <div class="shadow sm:overflow-hidden sm:rounded-md">
-          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
-            <div class="form-group">
-              <%= form.label :date_processed %>
-              <% if order_sheet.new_record? %>
-                <%= form.date_field :date_processed, class: "form-control w-1/2", value: "#{Date.today}" %>
-              <% else %>
-                <%= form.date_field :date_processed, class: "form-control w-1/2" %>
-              <% end %>
-            </div>
-
-            <div class="form-group">
-              <%= form.label :notes %>
-              <%= form.text_area :notes, class: "form-control", rows: 10 %>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <%= form.hidden_field :is_duplicate, value: is_duplicate?(params[:order_sheet]) %>
-  </div>
-
-  <div class="mt-5 flex justify-end">
-    <%= form.button button_text(form.send(:submit_default_value)), class: "btn btn-tertiary mx-3" %>
-
-    <% if form.object.new_record? %>
-      <%= link_to t("cancel"), order_sheets_path, class: "btn btn-white" %>
-    <% else %>
-      <%= link_to t("cancel"), order_sheet_path(@order_sheet), class: "btn btn-white" %>
-    <% end %>
-  </div>
-
-  <div class="hidden sm:block" aria-hidden="true">
-    <div class="py-5">
-      <div class="border-t border-gray-200"></div>
-    </div>
-  </div>
-<% end %>
+</div>
