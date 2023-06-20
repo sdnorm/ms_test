@@ -43,6 +43,6 @@ module JumpstartApp
     # If you need to use imagemagick, uncomment this to switch
     # config.active_storage.variant_processor = :mini_magick
 
-    config.middleware.use Grover::Middleware
+    config.middleware.use Grover::Middleware unless Rails.env.development?
   end
 end

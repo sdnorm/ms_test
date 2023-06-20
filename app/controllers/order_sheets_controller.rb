@@ -39,6 +39,16 @@ class OrderSheetsController < ApplicationController
 
   # GET /order_sheets/1 or /order_sheets/1.json
   def show
+    respond_to do |format|
+      format.html
+      format.pdf do
+        authorize OrderSheet, :generate_pdf?
+
+        html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
+        pdf = Grover.new(html, format: "A4", landscape: true)
+        send_data pdf.to_pdf, filename: format("OrderSheet-%s-%s.pdf", @order_sheet.name, date_time), type: "application/pdf", disposition: "attachment"
+      end
+    end
   end
 
   # GET /order_sheets/new
