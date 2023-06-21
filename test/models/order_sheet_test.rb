@@ -16,7 +16,7 @@
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
 #  geo_target           :string
-#  media_type           :bigint
+#  media_type           :string
 #  name                 :string
 #  notes                :text
 #  request_type         :bigint

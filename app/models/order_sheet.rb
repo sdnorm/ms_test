@@ -16,7 +16,7 @@
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
 #  geo_target           :string
-#  media_type           :bigint
+#  media_type           :string
 #  name                 :string
 #  notes                :text
 #  request_type         :bigint
@@ -92,7 +92,7 @@ class OrderSheet < ApplicationRecord
 
   enum request_type: {
     additional_media: 0,
-    hyper_local: 1
+    net_new_media: 1
   }
 
   enum media_type: {
@@ -120,7 +120,7 @@ class OrderSheet < ApplicationRecord
   enum general_budget_type: {
     tda_sales: 0,
     conquest: 1,
-    hyper_local: 3,
+    net_new_media: 3,
     "parts_&_service": 4,
     TCUV: 5
   }, _prefix: :general

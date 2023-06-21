@@ -140,13 +140,97 @@
                   <%= form.select(:request_type,options_for_select(OrderSheet.request_types.map {|key, value| [key.titleize, OrderSheet.request_types.key((value))]}.sort, order_sheet.request_type), class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
                 </dd>
               </div>
-              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
-                <dt class="text-sm font-medium leading-6 text-gray-900">
-                  <label for="budget-assignment" class="block text-sm font-medium text-gray-700">Budget Assignment</label>
-                </dt>
-                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <%= form.select(:budget_assignment,options_for_select(OrderSheet.budget_assignments.map {|key, value| [key.titleize, OrderSheet.budget_assignments.key((value))]}.sort, order_sheet.budget_assignment), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
-                </dd>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden sm:block" aria-hidden="true">
+    <div class="py-5">
+      <div class="border-t border-gray-200"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="md:grid md:grid-cols-3 md:gap-6">
+      <div class="md:col-span-1">
+        <div class="px-4 sm:px-0">
+          <h3 class="text-lg font-medium leading-6 text-gray-900">Media Type</h3>
+        </div>
+      </div>
+      <div class="mt-5 md:col-span-2 md:mt-0">
+        <div class="shadow sm:overflow-hidden sm:rounded-md">
+          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
+            <div id="order_sheet_budget_assignments" class="mb-2">
+              <%= form.select(:media_type, options_for_select([
+                "SEM",
+                "Display",
+                "Video",
+                "Paid Social",
+                "Online Radio",
+                "Hyperlocal",
+                "Parts & Service",
+                "TCUV",
+                "Endemic",
+                "Multicultural"
+              ], order_sheet.media_type), class: "form-control, w-full") %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden sm:block" aria-hidden="true">
+    <div class="py-5">
+      <div class="border-t border-gray-200"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="md:grid md:grid-cols-3 md:gap-6">
+      <div class="md:col-span-1">
+        <div class="px-4 sm:px-0">
+          <h3 class="text-lg font-medium leading-6 text-gray-900">Media Property</h3>
+        </div>
+      </div>
+      <div class="mt-5 md:col-span-2 md:mt-0">
+        <div class="shadow sm:overflow-hidden sm:rounded-md">
+          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
+            <div id="order_sheet_media_properties" class="mb-2">
+              <%= render partial: "order_sheet_media_property", collection: order_sheet.order_sheet_media_properties, locals: { media_properties: @media_properties } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden sm:block" aria-hidden="true">
+    <div class="py-5">
+      <div class="border-t border-gray-200"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="md:grid md:grid-cols-3 md:gap-6">
+      <div class="md:col-span-1">
+        <div class="px-4 sm:px-0">
+          <h3 class="text-lg font-medium leading-6 text-gray-900">Start/End Dates</h3>
+        </div>
+      </div>
+      <div class="mt-5 md:col-span-2 md:mt-0">
+        <div class="shadow sm:overflow-hidden sm:rounded-md">
+          <div class="space-y-6 bg-white px-4 py-5 sm:p-6">
+            <div class="flex items-center">
+              <div class="relative">
+                <%= form.label :effective_start_date %>
+                <% if order_sheet.new_record? %>
+                  <%= form.date_field :effective_start_date, class: "form-control w-full", value: "#{(Date.today + 1.month).at_beginning_of_month}" %>
+                <% else %>
+                  <%= form.date_field :effective_start_date, class: "form-control w-full" %>
+                <% end %>
               </div>
               <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
                 <dt class="text-sm font-medium leading-6 text-gray-900">
