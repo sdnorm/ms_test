@@ -6,6 +6,7 @@
 #  avod_budget          :boolean          default(FALSE)
 #  base_budget          :boolean          default(FALSE)
 #  budget_amount        :decimal(, )
+#  budget_amount_type   :integer          default(0)
 #  budget_assignment    :bigint
 #  budget_type          :bigint
 #  campaign_manager     :string

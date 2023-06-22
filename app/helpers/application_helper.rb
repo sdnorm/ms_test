@@ -114,4 +114,8 @@ module ApplicationHelper
       budget_type
     end
   end
+
+  def friendly_bool bool
+    bool ? "Yes" : "No"
+  end
 end

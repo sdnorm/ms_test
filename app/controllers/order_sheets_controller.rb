@@ -203,6 +203,7 @@ class OrderSheetsController < ApplicationController
       :external_budget_type,
       :budget_amount,
       :name,
+      :budget_amount_type,
       order_sheet_statuses_attributes: [
         :id,
         :name

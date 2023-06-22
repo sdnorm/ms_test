@@ -40,19 +40,27 @@
         <% end %>
         <%= link_to "Generate PDF", order_sheet_path(format: :pdf), method: :get, class: "btn btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
       </div>
-      <div class="mt-8 border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+      <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
         <div>
           <dl class="grid grid-cols-1 sm:grid-cols-2">
-            <div class="px-4 pb-6 sm:col-span-1 sm:px-0">
+            <div class="px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Name</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2"><%= @order_sheet.name %></dd>
+            </div>
+            <div class="px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Media Type</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2"><%= @order_sheet.media_type&.titleize %></dd>
+            </div>
+            <div class="border-t border-gray-100 py-6 px-4 pb-6 sm:col-span-1 sm:px-0">
               <dt class="text-sm font-medium leading-6 text-gray-900">Request Type</dt>
               <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                <%= @order_sheet.request_type.titleize %>
+                <%= @order_sheet.request_type&.titleize %>
               </dd>
             </div>
-            <div class="px-4 pb-6 sm:col-span-1 sm:px-0">
+            <div class="border-t border-gray-100 py-6 px-4 pb-6 sm:col-span-1 sm:px-0">
               <dt class="text-sm font-medium leading-6 text-gray-900">Budget Assignment</dt>
               <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                <%= @order_sheet.budget_assignment.titleize %>
+                <%= @order_sheet.budget_assignment&.titleize %>
               </dd>
             </div>
             <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
@@ -62,6 +70,10 @@
                   <dd class="mt-1 text-sm text-gray-900"> <%= osmp.media_property.name %></dd>
                 <% end %>
               </dd>
+            </div>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900">Budget Amount Type</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2"><%= @order_sheet.budget_amount_type&.titleize %></dd>
             </div>
             <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
               <dt class="text-sm font-medium leading-6 text-gray-900">Budget Amount</dt>
@@ -102,15 +114,15 @@
               </dd>
             </div>
             <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
-              <dt class="text-sm font-medium leading-6 text-gray-900">Base Budget</dt>
+              <dt class="text-sm font-medium leading-6 text-gray-900">Base Budget?</dt>
               <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                <%= @order_sheet.base_budget %>
+                <%= friendly_bool @order_sheet.base_budget %>
               </dd>
             </div>
             <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
               <dt class="text-sm font-medium leading-6 text-gray-900">Budget Type</dt>
               <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                <%= @order_sheet.budget_type.titleize %>
+                <%= @order_sheet.budget_type&.titleize %>
               </dd>
             </div>
             <% OrderSheet.budget_types.keys.each do |budget_type| %>

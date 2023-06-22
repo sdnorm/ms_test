@@ -6,6 +6,7 @@
 #  avod_budget          :boolean          default(FALSE)
 #  base_budget          :boolean          default(FALSE)
 #  budget_amount        :decimal(, )
+#  budget_amount_type   :integer          default(0)
 #  budget_assignment    :bigint
 #  budget_type          :bigint
 #  campaign_manager     :string
@@ -99,7 +100,11 @@ class OrderSheet < ApplicationRecord
     sem: 0,
     display_banner: 1,
     paid_social: 2,
-    ctv: 3
+    online_radio: 3,
+    hyperlocal: 4,
+    "parts_&_service": 5,
+    TCUV: 6,
+    multicultural: 7
   }, _prefix: :media_type
 
   enum budget_assignment: {
@@ -131,6 +136,11 @@ class OrderSheet < ApplicationRecord
     Auto_Show: 3,
     Dallas_Credit_Union: 5
   }, _prefix: :external
+
+  enum budget_amount_type: {
+    net: 0,
+    gross: 1
+  }, _suffix: :budget_amount
 
   # after_create :after_create_actions
   # after_update :after_update_actions
