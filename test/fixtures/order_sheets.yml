@@ -6,14 +6,14 @@
 #  avod_budget          :boolean          default(FALSE)
 #  base_budget          :boolean          default(FALSE)
 #  budget_amount        :decimal(, )
-#  budget_amount_type   :integer          default(0)
+#  budget_amount_type   :integer          default("net")
 #  budget_assignment    :bigint
 #  budget_type          :bigint
 #  campaign_manager     :string
 #  date_processed       :datetime
 #  effective_end_date   :datetime
 #  effective_start_date :datetime
-#  external_budget_type :bigint
+#  external_budget_type :string
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
 #  geo_target           :string

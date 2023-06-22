@@ -76,16 +76,16 @@
                       <% end %>
                     </dd>
                   </div>
-                  <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
-                    <dt class="text-sm font-medium leading-6 text-gray-900">
-                      <label for="campaign-manager" class="block text-sm font-medium text-gray-700">Campaign Manager</label>
-                    </dt>
-                    <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                      <%= form.select(:campaign_manager, options_for_select(["Max/Alex", "Matt/Kelly"], order_sheet.campaign_manager), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
-                    </dd>
-                  </div>
                 <% end %>
               <% end %>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="campaign-manager" class="block text-sm font-medium text-gray-700">Campaign Manager</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <%= form.select(:campaign_manager, options_for_select(["Max/Alex", "Matt/Kelly"], order_sheet.campaign_manager), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                </dd>
+              </div>
               <div class="px-4 sm:col-span-2 sm:px-0 pr-0 md:pr-3 pb-5">
                 <dt class="text-sm font-medium leading-6 text-gray-900">
                   <label for="budget-type" class="block text-sm font-medium text-gray-700">Budget Type</label>
@@ -108,7 +108,14 @@
                       <%= field_set_tag nil, id: 'external_budget_types', class: 'mb-3', disabled: @external_budget_selected, data: {radio_button_target: "fieldset"} do %>
                         <div class="input-group input-group-static mb-2 mt-1">
                           <%= form.label :external_budget_type %>
-                          <%= form.select(:external_budget_type,options_for_select(OrderSheet.external_budget_types.map {|key, value| [upcase_masn(key.titleize), OrderSheet.external_budget_types.key((value))]}.sort, order_sheet.external_budget_type), include_blank: true, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                          <%= form.select(:external_budget_type,options_for_select(
+                            [ 
+                              "MASN",
+                              "MD State Fair",
+                              "Auto Show",
+                              "Dallas Credit Union"
+                            ], 
+                            order_sheet.external_budget_type), include_blank: true, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
                         </div>
                       <% end %>
                     </div>
@@ -162,7 +169,18 @@
                   <label for="geo-target" class="block text-sm font-medium text-gray-700">Media Type</label>
                 </dt>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <%= form.select(:media_type, options_for_select(OrderSheet.media_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.media_types.key((value))]}.sort, order_sheet.budget_assignment), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                <%= form.select(:media_type, options_for_select([
+                  "SEM",
+                  "Display",
+                  "Video",
+                  "Paid Social",
+                  "Online Radio",
+                  "Hyperlocal",
+                  "Parts & Service",
+                  "TCUV",
+                  "Endemic",
+                  "Multicultural"
+                ], order_sheet.media_type), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
                 </dd>
               </div>
               <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">

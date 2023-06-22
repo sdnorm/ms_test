@@ -6,14 +6,14 @@
 #  avod_budget          :boolean          default(FALSE)
 #  base_budget          :boolean          default(FALSE)
 #  budget_amount        :decimal(, )
-#  budget_amount_type   :integer          default(0)
+#  budget_amount_type   :integer          default("net")
 #  budget_assignment    :bigint
 #  budget_type          :bigint
 #  campaign_manager     :string
 #  date_processed       :datetime
 #  effective_end_date   :datetime
 #  effective_start_date :datetime
-#  external_budget_type :bigint
+#  external_budget_type :string
 #  general_budget       :boolean          default(FALSE)
 #  general_budget_type  :bigint
 #  geo_target           :string
@@ -96,25 +96,25 @@ class OrderSheet < ApplicationRecord
     net_new_media: 1
   }
 
-  enum media_type: {
-    sem: 0,
-    display_banner: 1,
-    paid_social: 2,
-    online_radio: 3,
-    hyperlocal: 4,
-    "parts_&_service": 5,
-    TCUV: 6,
-    multicultural: 7
-  }, _prefix: :media_type
+  # enum media_type: {
+  #   sem: 0,
+  #   display_banner: 1,
+  #   paid_social: 2,
+  #   online_radio: 3,
+  #   net_new_media: 4,
+  #   "parts_&_service": 5,
+  #   TCUV: 6,
+  #   multicultural: 7
+  # }, _prefix: :media_type
 
-  enum budget_assignment: {
-    sem: 0,
-    multicultural: 1,
-    display: 2,
-    video: 3,
-    paid_social: 4,
-    online_radio: 5
-  }, _prefix: :budget_assignment
+  # enum budget_assignment: {
+  #   sem: 0,
+  #   multicultural: 1,
+  #   display: 2,
+  #   video: 3,
+  #   paid_social: 4,
+  #   online_radio: 5
+  # }, _prefix: :budget_assignment
 
   enum budget_type: {
     general: 0,
@@ -130,12 +130,12 @@ class OrderSheet < ApplicationRecord
     TCUV: 5
   }, _prefix: :general
 
-  enum external_budget_type: {
-    MASN: 0,
-    MD_State_Fair: 1,
-    Auto_Show: 3,
-    Dallas_Credit_Union: 5
-  }, _prefix: :external
+  # enum external_budget_type: {
+  #   MASN: 0,
+  #   MD_State_Fair: 1,
+  #   Auto_Show: 3,
+  #   Dallas_Credit_Union: 5
+  # }, _prefix: :external
 
   enum budget_amount_type: {
     net: 0,

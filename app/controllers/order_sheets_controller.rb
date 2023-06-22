@@ -204,6 +204,9 @@ class OrderSheetsController < ApplicationController
       :budget_amount,
       :name,
       :budget_amount_type,
+      :campaign_manager,
+      :geo_target,
+      :media_type,
       order_sheet_statuses_attributes: [
         :id,
         :name
