@@ -10,9 +10,13 @@ class OrderSheetsController < ApplicationController
 
   # GET /order_sheets
   def index
+    reset_session_variables if params[:clear]
+
     @order_sheets = OrderSheet.all
     @order_sheets = order_sheets_service
     @type = session[:type]
+    @media_property = session[:media_property]
+    @campaign_manager = session[:campaign_manager]
 
     @order_sheet_total_budget = @order_sheets.sum(:budget_amount)
     @pagy, @order_sheets = pagy(@order_sheets)
@@ -147,10 +151,22 @@ class OrderSheetsController < ApplicationController
 
   private
 
+  def reset_session_variables
+    session_variables.each do |variable|
+      session.send(:delete, variable) && params.send(:delete, variable)
+    end
+  end
+
+  # To dynamically store filters in session,
+  # add the filter variable/params to the session_variables array
   def set_session
-    session[:type] = params[:type] || session[:type]
-    session[:start_date] = params[:start_date] || session[:start_date]
-    session[:end_date] = params[:end_date] || session[:end_date]
+    session_variables.each do |variable|
+      session[variable] = params[variable] || session[variable]
+    end
+  end
+
+  def session_variables
+    %i[type start_date end_date media_property campaign_manager]
   end
 
   def csv_headers

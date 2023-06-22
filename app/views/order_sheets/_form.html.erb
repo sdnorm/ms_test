@@ -76,6 +76,14 @@
                       <% end %>
                     </dd>
                   </div>
+                  <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                    <dt class="text-sm font-medium leading-6 text-gray-900">
+                      <label for="campaign-manager" class="block text-sm font-medium text-gray-700">Campaign Manager</label>
+                    </dt>
+                    <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                      <%= form.select(:campaign_manager, options_for_select(OrderSheet::CAMPAIGN_MANAGERS, order_sheet.campaign_manager), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                    </dd>
+                  </div>
                 <% end %>
               <% end %>
               <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
@@ -257,4 +265,3 @@
     </div>
   </div>
 </div>
-  

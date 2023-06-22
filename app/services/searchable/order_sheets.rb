@@ -2,9 +2,12 @@
 module Searchable
   class OrderSheets < Search
     def budgets
-      scope = scope_by_type
-      scope = scope_by_date(scope)
-      scope.sort_by_params(params[:sort], sort_direction)
+      # We are fetching all scope data from rails sessions and not from params
+      @scope = scope_by_type
+      @scope = scope_by_media_property
+      @scope = scope_by_campaign_manager
+      @scope = scope_by_date
+      @scope.sort_by_params(params[:sort], sort_direction)
     end
 
     private
@@ -20,17 +23,17 @@ module Searchable
       end
     end
 
-    def scope_by_date(scope)
-      return scope unless session[:start_date].present? && session[:end_date].present?
+    def scope_by_date
+      return @scope unless session[:start_date].present? && session[:end_date].present?
 
       start_date = Date.strptime(session[:start_date], "%m/%d/%Y")
       end_date = Date.strptime(session[:end_date], "%m/%d/%Y")
-      return scope if start_date > end_date
+      return @scope if start_date > end_date
 
       beginning_of_day = start_date.noon.in_time_zone(account_user.time_zone).beginning_of_day
       end_of_day = end_date.noon.in_time_zone(account_user.time_zone).end_of_day
 
-      scope.created_between(beginning_of_day.utc, end_of_day.utc)
+      @scope.created_between(beginning_of_day.utc, end_of_day.utc)
     end
 
     def scope_by_type
@@ -47,6 +50,18 @@ module Searchable
       else
         scope_by_current_account_user.base_budgets(false)
       end
+    end
+
+    def scope_by_media_property
+      return @scope if session[:media_property].blank?
+
+      @scope.media_properties_by("id", session[:media_property])
+    end
+
+    def scope_by_campaign_manager
+      return @scope if session[:campaign_manager].blank?
+
+      @scope.by_campaign_manager(session[:campaign_manager])
     end
   end
 end

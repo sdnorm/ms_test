@@ -58,6 +58,11 @@ class OrderSheet < ApplicationRecord
     "Media Property"
   ]
 
+  CAMPAIGN_MANAGERS = [
+    "Max/Alex",
+    "Matt/Kelly"
+  ]
+
   has_many :order_sheet_media_properties, dependent: :destroy, inverse_of: :order_sheet
   has_many :media_properties, through: :order_sheet_media_properties
   has_many :order_sheet_statuses, dependent: :destroy, inverse_of: :order_sheet
@@ -75,6 +80,9 @@ class OrderSheet < ApplicationRecord
   scope :base_budgets, ->(bool) { where(base_budget: bool) } # true = base budget sheets; false = non-base budget sheets
   scope :avods, -> { where(budget_type: "avod") }
   scope :created_between, ->(start_date, end_date) { where("effective_start_date >= ? AND effective_start_date <= ?", start_date, end_date) }
+  # Search order sheets with media properties' columns
+  scope :media_properties_by, ->(field, query) { joins(:media_properties).where("media_properties.#{field} = ?", query) }
+  scope :by_campaign_manager, ->(query) { where("campaign_manager ILIKE ?", "%#{query}%") }
 
   # enum status: {
   #   submitted: 0,
