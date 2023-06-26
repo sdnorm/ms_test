@@ -4,7 +4,7 @@
 <div class="container px-4 mx-auto my-8">
   <div class="overflow-hidden bg-white shadow sm:rounded-lg">
     <div class="px-2 py-5 sm:px-6">
-      <div class="flex items-center justify-between">
+      <div class="block md:flex items-center justify-between gap-4">
         <h1 class="h3">
           <%= link_to "Order Sheets", root_path, class: "text-black" %>
           <span class="text-gray-400 font-light mx-2">\</span>
@@ -13,7 +13,7 @@
         <% if current_account_user.admin? %>
           <%= form_with(model: @order_sheet, class: "w-full max-w-md lg:col-span-5 lg:pt-2") do |form| %>
             <%= render "shared/error_messages", resource: form.object %>
-            <div class="flex gap-x-4">
+            <div class="flex gap-x-4 items-center">
               <%= form.fields_for :order_sheet_statuses, OrderSheetStatus.new do |order_sheet_status| %>
                 <label for="name" class="sr-only">Status</label>
                 <%= order_sheet_status.select :name, options_for_select(OrderSheetStatus.names.map {|key, value| [key.titleize, key]}, @order_sheet.status), {class: 'min-w-0 flex-auto rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6'} %>
@@ -23,22 +23,28 @@
             </div>
           <% end %>
         <% end %>
-        <% if @order_sheet.status == "Approved" %>
-          <button class="btn btn-white mr-2" disabled>
-            <span class="when-enabled">White</span>
-            <span class="when-disabled">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" role="img" aria-labelledby="asemvijnkfwq9a328io0yvrz6n2mmkcv" class="animate-spin inline-block h-4 w-4 mr-2">
-                <title id="asemvijnkfwq9a328io0yvrz6n2mmkcv">Icons/spinner</title>
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              Processing...
-            </span>
-          </button>
-        <% else %>
-          <%= link_to "Edit", edit_order_sheet_path(@order_sheet), class: "btn btn-tertiary" %>
-        <% end %>
-        <%= link_to "Generate PDF", order_sheet_path(format: :pdf), method: :get, class: "btn btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
+        <div class="my-3 md:0 justify-end flex flex-wrap gap-4">
+          <div>
+            <% if @order_sheet.status == "Approved" %>
+              <button class="btn btn-white mr-2" disabled>
+                <span class="when-enabled">White</span>
+                <span class="when-disabled">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" role="img" aria-labelledby="asemvijnkfwq9a328io0yvrz6n2mmkcv" class="animate-spin inline-block h-4 w-4 mr-2">
+                    <title id="asemvijnkfwq9a328io0yvrz6n2mmkcv">Icons/spinner</title>
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Processing...
+                </span>
+              </button>
+            <% else %>
+              <%= link_to "Edit", edit_order_sheet_path(@order_sheet), class: "btn btn-tertiary" %>
+            <% end %>
+          </div>
+          <div>
+            <%= link_to "Generate PDF", order_sheet_path(format: :pdf), method: :get, class: "btn btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
+          </div>
+        </div>
       </div>
       <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
         <div>
