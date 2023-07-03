@@ -158,7 +158,7 @@ GEM
     crack (0.4.5)
       rexml
     crass (1.0.6)
-    cssbundling-rails (1.1.2)
+    cssbundling-rails (1.2.0)
       railties (>= 6.0.0)
     date (3.3.3)
     debug (1.8.0)
@@ -497,7 +497,7 @@ DEPENDENCIES
   bootsnap (>= 1.4.2)
   capybara (>= 3.26)
   country_select (~> 8.0)
-  cssbundling-rails (~> 1.1.0)
+  cssbundling-rails (~> 1.2.0)
   debug (~> 1.8)
   devise (~> 4.9.0)
   devise-i18n (~> 1.10)
