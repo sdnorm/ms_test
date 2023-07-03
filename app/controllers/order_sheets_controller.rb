@@ -223,6 +223,7 @@ class OrderSheetsController < ApplicationController
       :campaign_manager,
       :geo_target,
       :media_type,
+      :attachment,
       order_sheet_statuses_attributes: [
         :id,
         :name
