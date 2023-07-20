@@ -2,18 +2,18 @@
 	<div class="space-y-6 lg:col-span-2 lg:col-start-1">
 		<!-- Description list-->
 		<section aria-labelledby="applicant-information-title">
-			<div class="bg-white shadow sm:rounded-lg">				
+			<div class="bg-white shadow sm:rounded-lg">
 				<div class="border-t border-gray-200 px-4 py-5 sm:px-6">
 					<dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
 						<div class="sm:col-span-1">
 							<dt class="text-sm font-bold border-b border-gray-200">Request Type(s)</dt>
-							<% order_sheet.request_types.each do |rt| %>	
+							<% order_sheet.request_types.each do |rt| %>
 								<dd class="mt-1 text-sm text-gray-900"><%= rt.name %></dd>
 							<% end %>
 						</div>
 						<div class="sm:col-span-1">
 							<dt class="text-sm font-bold border-b border-gray-200">Media Type(s)</dt>
-							<% order_sheet.media_types.each do |mt| %>	
+							<% order_sheet.media_types.each do |mt| %>
 								<dd class="mt-1 text-sm text-gray-900"><%= mt.name %></dd>
 							<% end %>
 						</div>
@@ -25,18 +25,18 @@
 						</div>
 						<div class="sm:col-span-1">
 						</div>
-			
+
 						<div class="sm:col-span-1">
 							<dt class="text-sm font-medium text-gray-500">Effective start date</dt>
-							<dd class="mt-1 text-sm text-gray-900"><%= order_sheet.effective_start_date.strftime("%B %d, %Y") %></dd>
+							<dd class="mt-1 text-sm text-gray-900"><%= mdy_date_format order_sheet.effective_start_date %></dd>
 						</div>
 						<div class="sm:col-span-1">
 							<dt class="text-sm font-medium text-gray-500">Effective end date</dt>
-							<dd class="mt-1 text-sm text-gray-900"><%= order_sheet.effective_end_date.strftime("%B %d, %Y") %></dd>
+							<dd class="mt-1 text-sm text-gray-900"><%= mdy_date_format order_sheet.effective_end_date %></dd>
 						</div>
 						<div class="sm:col-span-1">
 							<dt class="text-sm font-medium text-gray-500">Date Processed</dt>
-							<dd class="mt-1 text-sm text-gray-900"><%= order_sheet.date_processed.strftime("%B %d, %Y") %></dd>
+							<dd class="mt-1 text-sm text-gray-900"><%= mdy_date_format order_sheet.date_processed %></dd>
 						</div>
 						<div class="sm:col-span-1">
 							<dt class="text-sm font-medium text-gray-500"></dt>

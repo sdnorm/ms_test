@@ -28,7 +28,7 @@ class CsvGenerator
       if data.is_a? BigDecimal
         data.to_i
       elsif data.is_a? ActiveSupport::TimeWithZone
-        data.strftime("%B %d, %Y")
+        data.strftime("%m/%d/%y")
       else
         data
       end

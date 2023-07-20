@@ -118,4 +118,8 @@ module ApplicationHelper
   def friendly_bool bool
     bool ? "Yes" : "No"
   end
+
+  def mdy_date_format date
+    date.strftime("%m/%d/%y")
+  end
 end
