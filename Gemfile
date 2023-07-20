@@ -87,3 +87,4 @@ eval_gemfile "Gemfile.jumpstart"
 # gem "strong_migrations", "~> 0.7.6"
 
 gem "grover"
+gem "combine_pdf"

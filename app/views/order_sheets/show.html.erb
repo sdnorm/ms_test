@@ -42,7 +42,7 @@
             <% end %>
           </div>
           <div>
-            <%= link_to "Generate PDF", order_sheet_path(format: :pdf), method: :get, class: "btn btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
+            <%= link_to "Generate PDF", order_sheet_path(@order_sheet, format: :pdf), method: :get, class: "btn btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
           </div>
         </div>
       </div>

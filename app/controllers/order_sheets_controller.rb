@@ -149,6 +149,26 @@ class OrderSheetsController < ApplicationController
   def order_sheet_media_property_field
   end
 
+  def generate_pdfs
+    authorize OrderSheet, :generate_pdf?
+
+    order_sheets = OrderSheet.where(id: params[:order_sheet_ids])
+
+    pdf = CombinePDF.new
+    order_sheets.each do |order_sheet|
+      @order_sheet = order_sheet
+      html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
+      grover_pdf = Grover.new(html, format: "A4", landscape: true)
+      pdf << CombinePDF.parse(grover_pdf.to_pdf)
+    end
+
+    respond_to do |format|
+      format.pdf do
+        send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment"
+      end
+    end
+  end
+
   private
 
   def reset_session_variables
@@ -182,7 +202,7 @@ class OrderSheetsController < ApplicationController
   end
 
   def date_time
-    DateTime.now.strftime("%b%m%Y-%I:%M%p")
+    DateTime.now.strftime("%b%m%Y%I%M%p")
   end
 
   def order_sheets_service

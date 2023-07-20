@@ -1,6 +1,11 @@
 <thead>
   <tr>
-    <th scope="col" class="py-1 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-3"><%= sortable order_sheets, :id, "Sheet #", class: "text-gray-700 mr-1" %></th>   
+    <th scope="col" class="py-1 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-3"><%= sortable order_sheets, :id, "Sheet #", class: "text-gray-700 mr-1" %>
+      <div class="flex flex-wrap items-center">
+        <input type="checkbox" id="order_sheet_checkbox_master" class="order_sheet_checkbox_master" data-controller="pdf" data-action="click->pdf#toggleCheckboxes">
+        <label for="order_sheet_checkbox_master" class="text-sm font-medium text-gray-900 py-1 pl-4 pr-3 sm:pl-3">Select All</label>
+      </div>
+    </th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :name, "Name", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :budget_amount, "Budget", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :status, "Status", class: "text-gray-700 mr-1" %></th>
@@ -10,7 +15,7 @@
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :campaign_manager, "Campaign Manager", class: "text-gray-700 mr-1" %></th>
     <%
 =begin%>
- <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :media_type, "Media Type", class: "text-gray-700 mr-1" %></th> 
+ <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :media_type, "Media Type", class: "text-gray-700 mr-1" %></th>
 <%
 =end%>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :geo_target, "Geo Target", class: "text-gray-700 mr-1" %></th>

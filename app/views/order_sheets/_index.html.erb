@@ -9,6 +9,14 @@
 
 
         <%= link_to "Generate PDF", order_sheets_path(pdf_params), method: :get, class: "btn btn-small btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
+        <% if policy(:order_sheet).generate_pdf? %>
+          <% pdfs_data = { controller: "pdf", action: "click->pdf#bulkGenerate", pdf_target: "btn" } %>
+          <%= link_to "", class: "btn btn-small btn-primary btn-outline", data: pdfs_data do %>
+            Generate Bulk PDFs
+            <%= render_svg("icons/spinner", id: "pdf-spinner", styles: "animate-spin h-4 w-4 ml-2 hidden") %>
+          <% end %>
+        <% end %>
+
         <%= link_to "Generate CSV", order_sheets_path(csv_params), class: "btn btn-small btn-primary btn-outline", method: :get %>
       </div>
       <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">

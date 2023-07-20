@@ -1,8 +1,8 @@
 <div id="<%= dom_id(order_sheet, :index_list_item) %>">
   <%= turbo_stream_from order_sheet %>
-
   <tr>
     <td class="whitespace-nowrap py-1 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-3">
+      <input type="checkbox" class="order_sheet_checkbox mr-2" value="<%= order_sheet.id %>">
       <%= order_sheet.id %>
       <%= link_to order_sheet_path(order_sheet), class: "text-black mx-2", title: "View this order sheet", data: { controller: "tooltip", "tippy-content": "View this order sheet.", "tippy-delay": "0", "tippy-arrow": "true", "tippy-size": "regular", "tippy-animation": "fade" }, target: "_top" do %>
         <%= render_svg "icons/eye", styles: "icon-xs text-gray-600 inline-block", title: "View this order sheet" %>
@@ -44,7 +44,7 @@
 =begin%>
  <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
       <%= order_sheet.media_type %>
-    </td> 
+    </td>
 <%
 =end%>
     <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
