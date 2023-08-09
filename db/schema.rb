@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_22_165412) do
+ActiveRecord::Schema[7.0].define(version: 2023_08_01_205108) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -161,6 +161,22 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_22_165412) do
     t.index ["owner_id", "owner_type"], name: "index_connected_accounts_on_owner_id_and_owner_type"
   end
 
+  create_table "dropdown_options", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "value", null: false
+    t.boolean "is_active", default: true
+    t.bigint "dropdown_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dropdown_id"], name: "index_dropdown_options_on_dropdown_id"
+  end
+
+  create_table "dropdowns", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "inbound_webhooks", force: :cascade do |t|
     t.integer "status", default: 0, null: false
     t.text "body"
@@ -229,8 +245,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_22_165412) do
     t.bigint "budget_assignment"
     t.boolean "base_budget", default: false
     t.string "name"
-    t.bigint "request_type"
-    t.bigint "general_budget_type"
+    t.string "request_type"
+    t.string "general_budget_type"
     t.boolean "general_budget", default: false
     t.boolean "avod_budget", default: false
     t.decimal "budget_amount"
@@ -397,6 +413,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_22_165412) do
   add_foreign_key "accounts", "users", column: "owner_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "api_tokens", "users"
+  add_foreign_key "dropdown_options", "dropdowns"
   add_foreign_key "order_sheet_media_properties", "media_properties"
   add_foreign_key "order_sheet_media_properties", "order_sheets"
   add_foreign_key "order_sheet_statuses", "order_sheets"

@@ -15,12 +15,12 @@
 #  effective_start_date :datetime
 #  external_budget_type :string
 #  general_budget       :boolean          default(FALSE)
-#  general_budget_type  :bigint
+#  general_budget_type  :string
 #  geo_target           :string
 #  media_type           :string
 #  name                 :string
 #  notes                :text
-#  request_type         :bigint
+#  request_type         :string
 #  status               :integer          default("submitted")
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
@@ -81,7 +81,10 @@ class OrderSheet < ApplicationRecord
 
   # Scopes
   scope :base_budgets, ->(bool) { where(base_budget: bool) } # true = base budget sheets; false = non-base budget sheets
+  scope :not_external, -> { where.not(budget_type: "external") }
+  scope :not_avod, -> { where.not(budget_type: "avod") }
   scope :avods, -> { where(budget_type: "avod") }
+  scope :externals, -> { where(budget_type: "external") }
   scope :created_between, ->(start_date, end_date) { where("effective_start_date >= ? AND effective_start_date <= ?", start_date, end_date) }
   # Search order sheets with media properties' columns
   scope :media_properties_by, ->(field, query) { joins(:media_properties).where("media_properties.#{field} = ?", query) }

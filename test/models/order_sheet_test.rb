@@ -15,12 +15,12 @@
 #  effective_start_date :datetime
 #  external_budget_type :string
 #  general_budget       :boolean          default(FALSE)
-#  general_budget_type  :bigint
+#  general_budget_type  :string
 #  geo_target           :string
 #  media_type           :string
 #  name                 :string
 #  notes                :text
-#  request_type         :bigint
+#  request_type         :string
 #  status               :integer          default("submitted")
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
