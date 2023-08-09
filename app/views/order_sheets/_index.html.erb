@@ -83,9 +83,11 @@
                   <li class="mr-1 <%= 'tab-active' if @type == 'external' || @type == nil %>" data-tabs-target="tab" data-action="">
                     <%= link_to "External Budget", root_path(type: :external), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                   </li>
-                  <li class="mr-1 <%= 'tab-active' if @type == 'all' %>" data-tabs-target="tab" data-action="">
-                    <%= link_to "All", root_path(type: :all), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
-                  </li>
+                  <% if current_user.admin? || current_user.email == "aherndon@pivnet.net" %>
+                    <li class="mr-1 <%= 'tab-active' if @type == 'all' %>" data-tabs-target="tab" data-action="">
+                      <%= link_to "All", root_path(type: :all), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
+                    </li>
+                  <% end %>
                 </ul>
               <% end %>
               <%= turbo_frame_tag 'order_sheets_table' do %>
