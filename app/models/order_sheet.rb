@@ -136,13 +136,14 @@ class OrderSheet < ApplicationRecord
     external: 3
   }
 
-  enum general_budget_type: {
-    tda_sales: 0,
-    conquest: 1,
-    net_new_media: 3,
-    "parts_&_service": 4,
-    TCUV: 5
-  }, _prefix: :general
+  # enum general_budget_type: {
+  #   tda_sales: 0,
+  #   conquest: 1,
+  #   net_new_media: 3,
+  #   "parts_&_service": 4,
+  #   TCUV: 5,
+  #   hyperlocal: 6
+  # }, _prefix: :general
 
   # enum external_budget_type: {
   #   MASN: 0,

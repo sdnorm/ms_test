@@ -100,7 +100,16 @@
                             <%= form.label :general_budget_type, class: "block text-sm font-medium text-gray-700" %>
                           </dt>
                           <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                            <%= form.select(:general_budget_type,options_for_select(OrderSheet.general_budget_types.map {|key, value| [upcase_tcuv(key.titleize), OrderSheet.general_budget_types.key((value))]}.sort, order_sheet.general_budget_type), include_blank: true, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                            <%= form.select(:general_budget_type,options_for_select(
+                              [
+                                "TDA Sales",
+                                "Conquest",
+                                "Net New Media",
+                                "Parts & Service",
+                                "TCUV",
+                                "Hyperlocal"
+                              ], 
+                              order_sheet.general_budget_type), include_blank: true, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
                           </dd>
                         </div>
                       <% end %>
@@ -134,6 +143,7 @@
                   <%= form.select(:geo_target,options_for_select([
                   "Regional",
                   "Baltimore",
+                  "Beckley-Bluefield",
                   "Bradford",
                   "Charleston-Huntington",
                   "Charlottesville",

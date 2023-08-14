@@ -24,7 +24,7 @@
       </div>
     </div>
     <%= form_with url: order_sheets_path, class: 'form', method: :get, data: { turbo_frame: "order_sheets", turbo_action: "advance", target: "order-sheets.form", order_sheets_target: "form" } do |f| %>
-      <div class="flex flex-wrap items-center mt-3 justify-end">
+      <div class="flex flex-wrap items-center mt-3 justify-start">
         <div class="mb-1 mr-3">
           <%= f.select :media_property, MediaProperty.all.map{ |mp| [mp.name, mp.id]}, include_blank: "Select a Media Property", selected: @media_property %>
         </div>
@@ -80,7 +80,7 @@
                   <li class="mr-1 <%= 'tab-active' if @type == 'avod' %>" data-tabs-target="tab" data-action="">
                     <%= link_to "AVOD Budget", root_path(type: :avod), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                   </li>
-                  <li class="mr-1 <%= 'tab-active' if @type == 'external' || @type == nil %>" data-tabs-target="tab" data-action="">
+                  <li class="mr-1 <%= 'tab-active' if @type == 'external' %>" data-tabs-target="tab" data-action="">
                     <%= link_to "External Budget", root_path(type: :external), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                   </li>
                   <% if current_user.admin? || current_user.email == "aherndon@pivnet.net" %>
