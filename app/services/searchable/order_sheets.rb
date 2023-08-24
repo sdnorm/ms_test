@@ -30,10 +30,10 @@ module Searchable
       end_date = Date.strptime(session[:end_date], "%m/%d/%Y")
       return @scope if start_date > end_date
 
-      beginning_of_day = start_date.noon.in_time_zone(account_user.time_zone).beginning_of_day
-      end_of_day = end_date.noon.in_time_zone(account_user.time_zone).end_of_day
+      start_date_beginning_of_day = start_date.noon.in_time_zone(account_user.time_zone).beginning_of_day
+      end_date_end_of_day = end_date.noon.in_time_zone(account_user.time_zone).end_of_day
 
-      @scope.created_between(beginning_of_day.utc, end_of_day.utc)
+      @scope.overlapping_date_range(start_date_beginning_of_day.utc, end_date_end_of_day.utc)
     end
 
     def scope_by_type

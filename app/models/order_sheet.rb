@@ -89,6 +89,14 @@ class OrderSheet < ApplicationRecord
   # Search order sheets with media properties' columns
   scope :media_properties_by, ->(field, query) { joins(:media_properties).where("media_properties.#{field} = ?", query) }
   scope :by_campaign_manager, ->(query) { where("campaign_manager ILIKE ?", "%#{query}%") }
+  # Retrieve records that have overlapping date ranges with the provided range
+  scope :overlapping_date_range, ->(start_date, end_date) {
+    where(
+      "(effective_start_date, effective_end_date) OVERLAPS (?, ?)",
+      start_date,
+      end_date
+    )
+  }
 
   # enum status: {
   #   submitted: 0,
