@@ -169,6 +169,23 @@ class OrderSheetsController < ApplicationController
     end
   end
 
+  # This persists all of the un/selected checkboxes by saving it in session
+  def selected_checkboxes
+    selected_ids = params[:selected_ids].split(",").present? ? params[:selected_ids].split(",").map!(&:to_i) : session[:selected_ids]
+    deselected_ids = params[:deselected_ids].split(",").map!(&:to_i) || []
+    ids = selected_ids - deselected_ids
+    session[:selected_ids] ||= []
+
+    if deselected_ids.present?
+      session[:selected_ids] -= deselected_ids
+    else
+      session[:selected_ids] << ids
+    end
+    session[:selected_ids] = session[:selected_ids].flatten.uniq.map!(&:to_i)
+
+    render json: {}, status: :ok
+  end
+
   private
 
   def reset_session_variables
@@ -186,7 +203,7 @@ class OrderSheetsController < ApplicationController
   end
 
   def session_variables
-    %i[type start_date end_date media_property campaign_manager]
+    %i[type start_date end_date media_property campaign_manager selected_ids]
   end
 
   def csv_headers
@@ -194,7 +211,7 @@ class OrderSheetsController < ApplicationController
   end
 
   def order_sheets_for_csv
-    @order_sheets.map do |sheet|
+    OrderSheet.where(id: session[:selected_ids]).order(id: :asc).map do |sheet|
       [sheet.id, sheet.name, sheet.budget_amount, sheet.status, sheet.date_processed,
         sheet.effective_start_date, sheet.effective_end_date, sheet.budget_type, sheet.media_type,
         sheet.request_type, sheet.budget_assignment, sheet.order_sheet_media_properties.first&.media_property&.name]

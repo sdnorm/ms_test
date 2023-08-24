@@ -154,6 +154,7 @@ Rails.application.routes.draw do
     resources :channels
     resources :order_sheets do
       collection do
+        post :selected_checkboxes
         post :generate_pdfs
         get "order_sheet_request_type_field"
         get "order_sheet_media_type_field"

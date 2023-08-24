@@ -4,7 +4,24 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ['checkbox', 'btn']
 
-  connect() {}
+  connect() {
+    if(document.getElementById("order_sheet_checkbox_master")) {
+      debugger
+      const masterCheckbox = document.querySelector(".order_sheet_checkbox_master")
+      const checkboxes = document.querySelectorAll(".order_sheet_checkbox")
+      const checkedBoxes = []
+
+      checkboxes.forEach((checkbox) => {
+        if (checkbox.checked) {
+          checkedBoxes.push(checkbox.value)
+        }
+      })
+
+      if (checkedBoxes.length === checkboxes.length) {
+        masterCheckbox.checked = true
+      }
+    }
+  }
 
   bulkGenerate(event) {
     event.preventDefault()
@@ -68,6 +85,41 @@ export default class extends Controller {
     const checkboxes = document.querySelectorAll(".order_sheet_checkbox")
 
     const isChecked = masterCheckbox.checked
-    checkboxes.forEach((checkbox) => (checkbox.checked = isChecked))
+    const selectedBoxes = []
+    const unselectedBoxes = []
+
+    checkboxes.forEach((checkbox) => {
+      checkbox.checked = isChecked
+      if (checkbox.checked) {
+        selectedBoxes.push(parseInt(checkbox.value))
+      } else {
+        unselectedBoxes.push(parseInt(checkbox.value))
+      }
+    })
+
+    Rails.ajax({
+      url: `/order_sheets/selected_checkboxes?selected_ids=${selectedBoxes}&deselected_ids=${unselectedBoxes}`,
+      type: 'post',
+      error: console.log(this)
+    })
+  }
+
+  deselectCheckboxes(event) {
+    const checkboxes = document.querySelectorAll(".order_sheet_checkbox")
+    const unselectedBoxes = []
+
+    checkboxes.forEach((checkbox) => {
+      if (checkbox.checked) {
+        checkbox.checked = false
+        document.querySelector(".order_sheet_checkbox_master").checked = false
+        unselectedBoxes.push(parseInt(checkbox.value))
+      }
+    })
+
+    Rails.ajax({
+      url: `/order_sheets/selected_checkboxes?selected_ids=&deselected_ids=${unselectedBoxes}`,
+      type: 'post',
+      error: console.log(this)
+    })
   }
 }
