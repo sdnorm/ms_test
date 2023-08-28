@@ -7,7 +7,7 @@ class OrderSheetApprovedMailer < ApplicationMailer
 
     mail(
       to: "#{@order_sheet.user.email}, #{@account.email}",
-      bcc: "aherndon@pivnet.net, mfink@pivnet.net",
+      bcc: manager_recipients,
       subject: "Approved: Order Sheet #{@order_sheet.name} :: #{number_to_currency(@order_sheet.budget_amount)}"
     )
   end

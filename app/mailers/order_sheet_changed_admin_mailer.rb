@@ -4,7 +4,7 @@ class OrderSheetChangedAdminMailer < ApplicationMailer
     @account = @order_sheet.account
 
     mail(
-      to: @account.email,
+      to: manager_recipients,
       subject: "Order #{@order_sheet.name} has been UPDATED"
     )
   end

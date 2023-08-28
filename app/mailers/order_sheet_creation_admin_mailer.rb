@@ -6,7 +6,7 @@ class OrderSheetCreationAdminMailer < ApplicationMailer
     @account = @order_sheet.account
 
     mail(
-      to: @account.email,
+      to: manager_recipients, # @account.email,
       subject: "Order #{@order_sheet.name} Created: #{number_to_currency(@order_sheet.budget_amount)}"
     )
   end
