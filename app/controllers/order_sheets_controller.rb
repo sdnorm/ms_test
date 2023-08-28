@@ -27,7 +27,7 @@ class OrderSheetsController < ApplicationController
         authorize OrderSheet, :generate_pdf?
 
         html = render_to_string(template: "order_sheets/index", layout: "layouts/pdf", formats: [:html], locals: {order_sheets: @order_sheets})
-        pdf = Grover.new(html, format: "A4", landscape: true)
+        pdf = Grover.new(html, format: "A4")
         send_data pdf.to_pdf, filename: format("OrderSheets-%s.pdf", date_time), type: "application/pdf", disposition: "attachment"
       end
       format.csv do
@@ -50,7 +50,7 @@ class OrderSheetsController < ApplicationController
         authorize OrderSheet, :generate_pdf?
 
         html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-        pdf = Grover.new(html, format: "A4", landscape: true)
+        pdf = Grover.new(html, format: "A4")
         send_data pdf.to_pdf, filename: format("OrderSheet-%s-%s.pdf", @order_sheet.name, date_time), type: "application/pdf", disposition: "attachment"
       end
     end
@@ -152,13 +152,13 @@ class OrderSheetsController < ApplicationController
   def generate_pdfs
     authorize OrderSheet, :generate_pdf?
 
-    order_sheets = OrderSheet.where(id: params[:order_sheet_ids])
+    order_sheets = OrderSheet.where(id: session[:selected_ids])
 
     pdf = CombinePDF.new
     order_sheets.each do |order_sheet|
       @order_sheet = order_sheet
       html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-      grover_pdf = Grover.new(html, format: "A4", landscape: true)
+      grover_pdf = Grover.new(html, format: "A4")
       pdf << CombinePDF.parse(grover_pdf.to_pdf)
     end
 

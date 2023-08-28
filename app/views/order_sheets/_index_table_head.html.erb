@@ -5,10 +5,6 @@
         <input type="checkbox" id="order_sheet_checkbox_master" class="order_sheet_checkbox_master" data-controller="pdf" data-action="click->pdf#toggleCheckboxes">
         <label for="order_sheet_checkbox_master" class="text-sm font-medium text-gray-900 py-1 pl-4 pr-3 sm:pl-3">Select All</label>
       </div>
-      <div class="flex flex-wrap items-center">
-        <button id="order_sheet_deselect_master" class="bg-slate-300 rounded-lg" data-controller="pdf" data-action="click->pdf#deselectCheckboxes">
-        <label for="order_sheet_deselect_master" class="text-sm font-medium text-gray-900 py-1 pl-4 pr-3 sm:pl-3">Deselect All</label>
-      </div>
     </th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :name, "Name", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :budget_amount, "Budget", class: "text-gray-700 mr-1" %></th>

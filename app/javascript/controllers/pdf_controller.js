@@ -6,7 +6,6 @@ export default class extends Controller {
 
   connect() {
     if(document.getElementById("order_sheet_checkbox_master")) {
-      debugger
       const masterCheckbox = document.querySelector(".order_sheet_checkbox_master")
       const checkboxes = document.querySelectorAll(".order_sheet_checkbox")
       const checkedBoxes = []
@@ -97,27 +96,23 @@ export default class extends Controller {
       }
     })
 
-    Rails.ajax({
-      url: `/order_sheets/selected_checkboxes?selected_ids=${selectedBoxes}&deselected_ids=${unselectedBoxes}`,
-      type: 'post',
-      error: console.log(this)
-    })
+    this.updateCheckboxState(selectedBoxes, unselectedBoxes)
   }
 
-  deselectCheckboxes(event) {
-    const checkboxes = document.querySelectorAll(".order_sheet_checkbox")
-    const unselectedBoxes = []
+  toggleCheckboxState(event) {
+    const checkboxValue = event.target.value
+    const isChecked = event.target.checked
 
-    checkboxes.forEach((checkbox) => {
-      if (checkbox.checked) {
-        checkbox.checked = false
-        document.querySelector(".order_sheet_checkbox_master").checked = false
-        unselectedBoxes.push(parseInt(checkbox.value))
-      }
-    })
+    if (isChecked) {
+      this.updateCheckboxState(checkboxValue, '')
+    } else {
+      this.updateCheckboxState('', checkboxValue)
+    }
+  }
 
+  updateCheckboxState(selected, unSelected) {
     Rails.ajax({
-      url: `/order_sheets/selected_checkboxes?selected_ids=&deselected_ids=${unselectedBoxes}`,
+      url: `/order_sheets/selected_checkboxes?selected_ids=${selected}&deselected_ids=${unSelected}`,
       type: 'post',
       error: console.log(this)
     })
