@@ -20,7 +20,7 @@
     "esbuild": "^0.19.2",
     "esbuild-rails": "^1.0.7",
     "flatpickr": "^4.6.10",
-    "flowbite": "^1.7.0",
+    "flowbite": "^1.8.1",
     "flowbite-datepicker": "^1.2.2",
     "glob": "^10.3.3",
     "js-cookie": "^3.0.5",
