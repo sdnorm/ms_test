@@ -7,7 +7,14 @@ module Searchable
       @scope = scope_by_media_property
       @scope = scope_by_campaign_manager
       @scope = scope_by_date
-      @scope.sort_by_params(params[:sort], sort_direction)
+      if params[:sort] == "" || params[:sort].nil?
+        sorting_by = "date_processed"
+        sort_direction = :desc
+      else
+        sort_direction = params[:direction]
+        sorting_by = params[:sort]
+      end
+      @scope.sort_by_params(sorting_by, sort_direction)
     end
 
     private
