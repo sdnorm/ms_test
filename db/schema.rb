@@ -134,6 +134,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_01_205108) do
     t.index ["user_id"], name: "index_api_tokens_on_user_id"
   end
 
+  create_table "budget_groups", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "categories", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -184,7 +190,30 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_01_205108) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "locations", force: :cascade do |t|
+    t.string "name"
+    t.string "contact_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "account_id", null: false
+    t.index ["account_id"], name: "index_locations_on_account_id"
+  end
+
   create_table "media_properties", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "media_property_budgets", force: :cascade do |t|
+    t.decimal "budget"
+    t.bigint "media_property_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["media_property_id"], name: "index_media_property_budgets_on_media_property_id"
+  end
+
+  create_table "media_types", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -221,6 +250,24 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_01_205108) do
     t.decimal "budget"
     t.index ["media_property_id"], name: "index_order_sheet_media_properties_on_media_property_id"
     t.index ["order_sheet_id"], name: "index_order_sheet_media_properties_on_order_sheet_id"
+  end
+
+  create_table "order_sheet_media_types", force: :cascade do |t|
+    t.bigint "order_sheet_id", null: false
+    t.bigint "media_type_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["media_type_id"], name: "index_order_sheet_media_types_on_media_type_id"
+    t.index ["order_sheet_id"], name: "index_order_sheet_media_types_on_order_sheet_id"
+  end
+
+  create_table "order_sheet_request_types", force: :cascade do |t|
+    t.bigint "order_sheet_id", null: false
+    t.bigint "request_type_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_sheet_id"], name: "index_order_sheet_request_types_on_order_sheet_id"
+    t.index ["request_type_id"], name: "index_order_sheet_request_types_on_request_type_id"
   end
 
   create_table "order_sheet_statuses", force: :cascade do |t|
@@ -416,6 +463,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_01_205108) do
   add_foreign_key "dropdown_options", "dropdowns"
   add_foreign_key "order_sheet_media_properties", "media_properties"
   add_foreign_key "order_sheet_media_properties", "order_sheets"
+  add_foreign_key "order_sheet_media_types", "media_types"
   add_foreign_key "order_sheet_statuses", "order_sheets"
   add_foreign_key "order_sheets", "accounts"
   add_foreign_key "order_sheets", "users"
