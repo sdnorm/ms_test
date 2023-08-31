@@ -3,7 +3,7 @@
     <div class="mt-5 space-y-6 md:col-span-2 md:mt-0">
       <div>
         <div class="mt-6">
-          <%= form_with(model: order_sheet, class: "space-y-8") do |form| %>
+          <%= form_with(model: order_sheet, class: "space-y-8", multipart: true) do |form| %>
             <%= render "shared/error_messages", resource: form.object %>
             <dl class="grid grid-cols-1 sm:grid-cols-2 p-0 m-0">
               <div class="sm:col-span-2 sm:px-0 mb-5">
@@ -108,7 +108,7 @@
                                 "Parts & Service",
                                 "TCUV",
                                 "Hyperlocal"
-                              ], 
+                              ],
                               order_sheet.general_budget_type), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
                           </dd>
                         </div>
@@ -248,28 +248,39 @@
                     <%= form.text_area :notes, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
                 </dd>
               </div>
-              <div class="px-4 sm:col-span-2 sm:px-0 pr-0 md:pr-3 pb-5">
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
                 <dt class="text-sm font-medium leading-6 text-gray-900">
-                  <label for="attachment" class="block text-sm font-medium text-gray-700">Attachment</label>
+                  <label class="block text-sm font-medium text-gray-700">Attachment</label>
                 </dt>
-                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <%= form.file_field :attachment, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", direct_upload: true %>
-                  <% if order_sheet.attachment.present? %>
-                    <div class="my-3 pb-3 border-b border-gray-100 grid grid-cols-1 md:grid-cols-3 items-center">
-                      <div>
-                        <svg class="h-5 w-5 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M15.621 4.379a3 3 0 00-4.242 0l-7 7a3 3 0 004.241 4.243h.001l.497-.5a.75.75 0 011.064 1.057l-.498.501-.002.002a4.5 4.5 0 01-6.364-6.364l7-7a4.5 4.5 0 016.368 6.36l-3.455 3.553A2.625 2.625 0 119.52 9.52l3.45-3.451a.75.75 0 111.061 1.06l-3.45 3.451a1.125 1.125 0 001.587 1.595l3.454-3.553a3 3 0 000-4.242z" clip-rule="evenodd" />
-                      </div>
-                      <div class="flex items-center">
-                        <span class="text-xs"><%= order_sheet.attachment.blob&.filename.to_s %></span>
-                      </div>
-                      <div class="flex items-center justify-start md:justify-end">
-                        <%= link_to 'Download', rails_blob_url(order_sheet.attachment, disposition: 'attachment'), download: order_sheet.attachment.blob.filename.to_s, class: "font-medium text-indigo-600 hover:text-indigo-500" %>
+                <div class="dropzone dropzone-default dz-clickable" data-controller="dropzone" data-dropzone-max-file-size-value="2" data-dropzone-max-files-value="5">
+                  <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                    <div class="flex max-w-lg justify-center rounded-md border-2 border-dashed border-gray-300 px-6 py-10 dropzone-msg dz-message needsclick cursor-pointer" data-dropzone-target="dropHere">
+                      <div class="space-y-1 text-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                          <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="flex flex-col text-sm text-gray-600">
+                          <span class="dropzone-msg-desc mb-3">Drop & Drag files (or click here) to upload an attachment</span>
+                          <%= form.file_field :attachment, direct_upload: true, data: { dropzone_target: 'input' } %>
+                          <% if order_sheet.attachment.present? %>
+                            <div class="my-3 pb-3 border-b border-gray-100 grid grid-cols-1 md:grid-cols-3 items-center">
+                              <div>
+                                <svg class="h-5 w-5 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M15.621 4.379a3 3 0 00-4.242 0l-7 7a3 3 0 004.241 4.243h.001l.497-.5a.75.75 0 011.064 1.057l-.498.501-.002.002a4.5 4.5 0 01-6.364-6.364l7-7a4.5 4.5 0 016.368 6.36l-3.455 3.553A2.625 2.625 0 119.52 9.52l3.45-3.451a.75.75 0 111.061 1.06l-3.45 3.451a1.125 1.125 0 001.587 1.595l3.454-3.553a3 3 0 000-4.242z" clip-rule="evenodd" />
+                              </div>
+                              <div class="flex items-center">
+                                <span class="text-xs"><%= order_sheet.attachment.blob&.filename.to_s %></span>
+                              </div>
+                            </div>
+                          <% end %>
+                        </div>
                       </div>
                     </div>
-                  <% end %>
-                </dd>
+                  </dd>
+                  <%= render 'shared/custom_dropzone_preview' %>
+                </div>
               </div>
+
               <div class="px-4 py-6 sm:col-span-2 sm:px-0">
                 <div class="flex justify-end">
                   <%= form.button button_text(form.send(:submit_default_value)), :class=> "md:mr-1 inline-flex justify-center rounded-md border border-transparent btn-primary py-2 px-4 text-sm font-medium text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
