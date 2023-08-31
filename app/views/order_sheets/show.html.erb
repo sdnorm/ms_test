@@ -125,21 +125,17 @@
                 <%= @order_sheet.budget_type&.titleize %>
               </dd>
             </div>
-            <% OrderSheet.budget_types.keys.each do |budget_type| %>
-              <% title = begin
-                           next if @order_sheet.send("#{budget_type}_budget_type").blank?
-
-                           @order_sheet.send("#{budget_type}_budget_type")
-                         rescue NoMethodError
-                           next
-                         end %>
-              <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
-                <dt class="text-sm font-medium leading-6 text-gray-900"><%= budget_type.titleize %> Budget Type</dt>
-                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <%= title %>
-                </dd>
-              </div>
+            <% if @order_sheet.budget_type == "general" %>
+              <% specific_budget_type = @order_sheet.general_budget_type %>
+            <% elsif @order_sheet.budget_type == "external" %>
+              <% specific_budget_type = @order_sheet.external_budget_type %>
             <% end %>
+            <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
+              <dt class="text-sm font-medium leading-6 text-gray-900"><%= @order_sheet.budget_type.titleize %> Budget Type</dt>
+              <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                <%= specific_budget_type %>
+              </dd>
+            </div>
             <div class="border-t border-gray-100 px-4 py-6 sm:col-span-1 sm:px-0">
               <dt class="text-sm font-medium leading-6 text-gray-900">Geo Target</dt>
               <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">

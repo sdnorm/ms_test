@@ -118,47 +118,11 @@ class OrderSheet < ApplicationRecord
     net_new_media: 1
   }
 
-  # enum media_type: {
-  #   sem: 0,
-  #   display_banner: 1,
-  #   paid_social: 2,
-  #   online_radio: 3,
-  #   net_new_media: 4,
-  #   "parts_&_service": 5,
-  #   TCUV: 6,
-  #   multicultural: 7
-  # }, _prefix: :media_type
-
-  # enum budget_assignment: {
-  #   sem: 0,
-  #   multicultural: 1,
-  #   display: 2,
-  #   video: 3,
-  #   paid_social: 4,
-  #   online_radio: 5
-  # }, _prefix: :budget_assignment
-
   enum budget_type: {
     general: 0,
     avod: 1,
     external: 3
   }
-
-  # enum general_budget_type: {
-  #   tda_sales: 0,
-  #   conquest: 1,
-  #   net_new_media: 3,
-  #   "parts_&_service": 4,
-  #   TCUV: 5,
-  #   hyperlocal: 6
-  # }, _prefix: :general
-
-  # enum external_budget_type: {
-  #   MASN: 0,
-  #   MD_State_Fair: 1,
-  #   Auto_Show: 3,
-  #   Dallas_Credit_Union: 5
-  # }, _prefix: :external
 
   enum budget_amount_type: {
     net: 0,
