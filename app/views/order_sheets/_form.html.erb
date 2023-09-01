@@ -111,7 +111,6 @@
                                   "Hyperlocal"
                                 ],
                                 order_sheet.general_budget_type),
-                                include_blank: true,
                                 class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
                             </dd>
                           </div>
@@ -124,13 +123,12 @@
                             <%= form.label :external_budget_type %>
                             <%= form.select(:external_budget_type,options_for_select(
                               [
-                                "MASN",
                                 "MD State Fair",
                                 "Auto Show",
-                                "Dallas Credit Union"
+                                "Dallas Credit Union",
+                                "MASN"
                               ],
                               order_sheet.external_budget_type),
-                              include_blank: true,
                               class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
                           </div>
                         <% end %>
