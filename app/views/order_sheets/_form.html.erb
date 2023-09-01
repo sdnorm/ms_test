@@ -93,44 +93,52 @@
                 <div class="space-y-6 bg-white" data-controller='radio-button'>
                   <div>
                     <div class="mx-auto text-sm font-medium text-gray-70">
-                      <%= radio_button("order_sheet", "budget_type", "general", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "general_budget_types"}) %> General
-                      <%= field_set_tag nil, id: 'general_budget_types', class: 'mb-3', disabled: @general_budget_selected, data: {radio_button_target: "fieldset"} do %>
-                        <div class="input-group input-group-static mb-2 mt-1">
-                          <dt class="text-sm font-medium leading-6 text-gray-900">
-                            <%= form.label :general_budget_type, class: "block text-sm font-medium text-gray-700" %>
-                          </dt>
-                          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                            <%= form.select(:general_budget_type,options_for_select(
+                      <div>
+                        <%= radio_button("order_sheet", "budget_type", "general", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "general_budget_types"}) %> General
+                        <%= field_set_tag nil, id: 'general_budget_types', class: "mb-3 #{to_hide_or_not_budget_type_dropdown('general', order_sheet.budget_type)}", disabled: @general_budget_selected, data: {radio_button_target: "fieldset"} do %>
+                          <div class="input-group input-group-static mb-2 mt-1">
+                            <dt class="text-sm font-medium leading-6 text-gray-900">
+                              <%= form.label :general_budget_type, class: "block text-sm font-medium text-gray-700" %>
+                            </dt>
+                            <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                              <%= form.select(:general_budget_type,options_for_select(
+                                [
+                                  "TDA Sales",
+                                  "Conquest",
+                                  "Net New Media",
+                                  "Parts & Service",
+                                  "TCUV",
+                                  "Hyperlocal"
+                                ],
+                                order_sheet.general_budget_type),
+                                include_blank: true,
+                                class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                            </dd>
+                          </div>
+                        <% end %>
+                      </div>
+                      <div class="mt-5">
+                        <%= radio_button("order_sheet", "budget_type", "external", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "external_budget_types"}) %> External
+                        <%= field_set_tag nil, id: 'external_budget_types', class: "mb-3 #{to_hide_or_not_budget_type_dropdown('external', order_sheet.budget_type)}", disabled: @external_budget_selected, data: {radio_button_target: "fieldset"} do %>
+                          <div class="input-group input-group-static mb-2 mt-1">
+                            <%= form.label :external_budget_type %>
+                            <%= form.select(:external_budget_type,options_for_select(
                               [
-                                "TDA Sales",
-                                "Conquest",
-                                "Net New Media",
-                                "Parts & Service",
-                                "TCUV",
-                                "Hyperlocal"
+                                "MASN",
+                                "MD State Fair",
+                                "Auto Show",
+                                "Dallas Credit Union"
                               ],
-                              order_sheet.general_budget_type), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
-                          </dd>
-                        </div>
-                      <% end %>
-                      <%= radio_button("order_sheet", "budget_type", "external", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "external_budget_types"}) %> External
-                      <%= field_set_tag nil, id: 'external_budget_types', class: 'mb-3', disabled: @external_budget_selected, data: {radio_button_target: "fieldset"} do %>
-                        <div class="input-group input-group-static mb-2 mt-1">
-                          <%= form.label :external_budget_type %>
-                          <%= form.select(:external_budget_type,options_for_select(
-                            [
-                              "MASN",
-                              "MD State Fair",
-                              "Auto Show",
-                              "Dallas Credit Union"
-                            ],
-                            order_sheet.external_budget_type), class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
-                        </div>
-                      <% end %>
+                              order_sheet.external_budget_type),
+                              include_blank: true,
+                              class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                          </div>
+                        <% end %>
+                      </div>
                     </div>
                   </div>
                   <div class="mx-auto text-sm font-medium text-gray-70">
-                    <%= radio_button("order_sheet", "budget_type", "avod", data: {action: "click->radio-button#deselectFieldset", radio_button_fieldset_param: "general_budget_types"})  %> AVOD
+                    <%= radio_button("order_sheet", "budget_type", "avod", data: {action: "click->radio-button#deselectFieldset", radio_button_fieldset_param: "avod_budget_types"})  %> AVOD
                   </div>
                   <hr>
                 </div>

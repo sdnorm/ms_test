@@ -122,4 +122,8 @@ module ApplicationHelper
   def mdy_date_format date
     date.strftime("%m/%d/%y")
   end
+
+  def to_hide_or_not_budget_type_dropdown(dropdown_for_budget, choosen_budget)
+    (dropdown_for_budget == choosen_budget) ? "" : "hidden"
+  end
 end
