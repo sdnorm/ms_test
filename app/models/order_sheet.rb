@@ -43,6 +43,8 @@ class OrderSheet < ApplicationRecord
   # after_update_commit -> { broadcast_replace_later_to self }
   # after_destroy_commit -> { broadcast_remove_to :order_sheets, target: dom_id(self, :index_list_item) }
 
+  has_paper_trail
+
   CSV_HEADERS = [
     "Order Sheet #",
     "Name",

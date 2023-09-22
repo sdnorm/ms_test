@@ -3,6 +3,7 @@ class OrderSheetsController < ApplicationController
   before_action :set_session, only: :index
   before_action :set_order_sheet, only: [:show, :edit, :update, :destroy]
   before_action :set_media_properties, only: [:new, :create, :edit, :order_sheet_media_property_field]
+  before_action :set_paper_trail_whodunnit
 
   # Uncomment to enforce Pundit authorization
   # after_action :verify_authorized
