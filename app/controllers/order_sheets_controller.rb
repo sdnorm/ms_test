@@ -214,7 +214,7 @@ class OrderSheetsController < ApplicationController
     OrderSheet.where(id: session[:selected_ids]).order(id: :asc).map do |sheet|
       [sheet.id, sheet.name, sheet.budget_amount, sheet.status, sheet.date_processed,
         sheet.effective_start_date, sheet.effective_end_date, sheet.budget_type, sheet.media_type,
-        sheet.request_type, sheet.budget_assignment, sheet.order_sheet_media_properties.first&.media_property&.name]
+        sheet.request_type, sheet.budget_assignment, sheet.order_sheet_media_properties.first&.media_property&.name, sheet.geo_target]
     end
   end
 

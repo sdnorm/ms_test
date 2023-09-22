@@ -55,7 +55,8 @@ class OrderSheet < ApplicationRecord
     "Media Type",
     "Request Type",
     "Budget Assignment",
-    "Media Property"
+    "Media Property",
+    "Geo Target"
   ]
 
   CAMPAIGN_MANAGERS = [
