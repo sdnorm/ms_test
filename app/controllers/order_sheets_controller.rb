@@ -27,7 +27,8 @@ class OrderSheetsController < ApplicationController
         authorize OrderSheet, :generate_pdf?
 
         html = render_to_string(template: "order_sheets/index", layout: "layouts/pdf", formats: [:html], locals: {order_sheets: @order_sheets})
-        pdf = Grover.new(html, format: "A4")
+        # pdf = Grover.new(html, format: "A4")
+        pdf = Grover.new(html, format: "A4", margin: {top: "0px", bottom: "0px", left: "0px", right: "0px"})
         send_data pdf.to_pdf, filename: format("OrderSheets-%s.pdf", date_time), type: "application/pdf", disposition: "attachment"
       end
       format.csv do
@@ -50,7 +51,7 @@ class OrderSheetsController < ApplicationController
         authorize OrderSheet, :generate_pdf?
 
         html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-        pdf = Grover.new(html, format: "A4")
+        pdf = Grover.new(html, format: "A4", margin: {top: "0px", bottom: "0px", left: "0px", right: "0px"})
         send_data pdf.to_pdf, filename: format("OrderSheet-%s-%s.pdf", @order_sheet.name, date_time), type: "application/pdf", disposition: "attachment"
       end
     end
