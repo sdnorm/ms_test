@@ -1,7 +1,7 @@
 class OrderSheetsController < ApplicationController
   require "csv"
   before_action :set_session, only: :index
-  before_action :set_order_sheet, only: [:show, :edit, :update, :destroy]
+  before_action :set_order_sheet, only: [:show, :edit, :update, :destroy, :single_sheet_pdf]
   before_action :set_media_properties, only: [:new, :create, :edit, :order_sheet_media_property_field]
   before_action :set_paper_trail_whodunnit
 
@@ -46,20 +46,6 @@ class OrderSheetsController < ApplicationController
 
   # GET /order_sheets/1 or /order_sheets/1.json
   def show
-    # pdf = CombinePDF.new
-    # # order_sheets.each do |order_sheet|
-    #   @order_sheet = order_sheet
-    #   html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-    #   grover_pdf = Grover.new(html, format: "A4")
-    #   pdf << CombinePDF.parse(grover_pdf.to_pdf)
-    # # end
-
-    # respond_to do |format|
-    #   format.html
-    #   format.pdf do
-    #     send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment"
-    #   end
-    # end
     respond_to do |format|
       format.html
       format.pdf do
@@ -73,6 +59,18 @@ class OrderSheetsController < ApplicationController
         # html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
         # pdf = Grover.new(html, format: "A4", margin: {top: "0px", bottom: "0px", left: "0px", right: "0px"})
         # send_data pdf.to_pdf, filename: format("OrderSheet-%s-%s.pdf", @order_sheet.name, date_time), type: "application/pdf", disposition: "attachment"
+      end
+    end
+  end
+
+  def single_sheet_pdf
+    pdf = CombinePDF.new
+    html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
+    grover_pdf = Grover.new(html, format: "A4")
+    pdf << CombinePDF.parse(grover_pdf.to_pdf)
+    respond_to do |format|
+      format.pdf do
+        send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment"
       end
     end
   end

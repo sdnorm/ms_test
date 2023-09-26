@@ -156,6 +156,7 @@ Rails.application.routes.draw do
       collection do
         post :selected_checkboxes
         post :generate_pdfs
+        post :single_sheet_pdf
         get "order_sheet_request_type_field"
         get "order_sheet_media_type_field"
         get "order_sheet_media_property_field"
