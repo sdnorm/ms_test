@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_22_194752) do
+ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -275,6 +275,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_22_194752) do
     t.integer "name", default: 0
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "submitted_by_id"
+    t.index ["submitted_by_id"], name: "index_order_sheet_statuses_on_submitted_by_id"
     t.index ["order_sheet_id"], name: "index_order_sheet_statuses_on_order_sheet_id"
   end
 
@@ -475,6 +477,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_22_194752) do
   add_foreign_key "order_sheet_media_properties", "media_properties"
   add_foreign_key "order_sheet_media_properties", "order_sheets"
   add_foreign_key "order_sheet_media_types", "media_types"
+  add_foreign_key "order_sheet_statuses", "users", column: "submitted_by_id"
   add_foreign_key "order_sheet_statuses", "order_sheets"
   add_foreign_key "order_sheets", "accounts"
   add_foreign_key "order_sheets", "users"
