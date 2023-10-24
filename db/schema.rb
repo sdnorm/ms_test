@@ -276,8 +276,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "submitted_by_id"
-    t.index ["submitted_by_id"], name: "index_order_sheet_statuses_on_submitted_by_id"
     t.index ["order_sheet_id"], name: "index_order_sheet_statuses_on_order_sheet_id"
+    t.index ["submitted_by_id"], name: "index_order_sheet_statuses_on_submitted_by_id"
   end
 
   create_table "order_sheets", force: :cascade do |t|
@@ -477,8 +477,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
   add_foreign_key "order_sheet_media_properties", "media_properties"
   add_foreign_key "order_sheet_media_properties", "order_sheets"
   add_foreign_key "order_sheet_media_types", "media_types"
-  add_foreign_key "order_sheet_statuses", "users", column: "submitted_by_id"
   add_foreign_key "order_sheet_statuses", "order_sheets"
+  add_foreign_key "order_sheet_statuses", "users", column: "submitted_by_id"
   add_foreign_key "order_sheets", "accounts"
   add_foreign_key "order_sheets", "users"
   add_foreign_key "pay_charges", "pay_customers", column: "customer_id"
