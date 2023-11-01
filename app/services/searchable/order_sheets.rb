@@ -49,7 +49,8 @@ module Searchable
       when "base"
         scope_by_current_account_user.base_budgets(true)
       when "non_base"
-        scope_by_current_account_user.base_budgets(false).where.not(budget_type: ["avod", "external"], id: [296, 297])
+        # sheets = scope_by_current_account_user.base_budgets(false).where.not(budget_type: ["avod", "external"], id: [296, 297])
+        scope_by_current_account_user.base_budgets(false).not_external.where.not(avod_budget: true)
       when "avod"
         scope_by_current_account_user.avods
       when "external"
