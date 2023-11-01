@@ -104,7 +104,7 @@ class OrderSheet < ApplicationRecord
   before_save :set_avod_budget
 
   def set_avod_budget
-    self.avod_budget = true if self.budget_type == "avod"
+    self.avod_budget = true if budget_type == "avod"
   end
 
   # enum status: {
