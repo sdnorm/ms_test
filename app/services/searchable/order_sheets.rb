@@ -49,7 +49,7 @@ module Searchable
       when "base"
         scope_by_current_account_user.base_budgets(true)
       when "non_base"
-        scope_by_current_account_user.base_budgets(false).not_external.not_avod
+        scope_by_current_account_user.base_budgets(false).where.not(budget_type: ["avod", "external"])
       when "avod"
         scope_by_current_account_user.avods
       when "external"
