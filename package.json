@@ -7,7 +7,7 @@
     "@hotwired/turbo-rails": "^7.3.0",
     "@rails/actioncable": "^7.1.1",
     "@rails/actiontext": "^7.1.1",
-    "@rails/activestorage": "^7.0.8",
+    "@rails/activestorage": "^7.1.2",
     "@rails/request.js": "^0.0.9",
     "@rails/ujs": "^7.1.1",
     "@tailwindcss/aspect-ratio": "^0.4.0",
