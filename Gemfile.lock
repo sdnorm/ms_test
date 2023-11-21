@@ -118,7 +118,7 @@ GEM
       request_store (>= 1.0.5)
     addressable (2.8.5)
       public_suffix (>= 2.0.2, < 6.0)
-    administrate-field-active_storage (0.4.2)
+    administrate-field-active_storage (1.0.0)
       administrate (>= 0.2.2)
       rails (>= 7.0)
     ast (2.4.2)
@@ -497,7 +497,7 @@ PLATFORMS
 DEPENDENCIES
   acts_as_tenant (~> 0.6)
   administrate!
-  administrate-field-active_storage (~> 0.4.1)
+  administrate-field-active_storage (~> 1.0.0)
   annotate!
   bootsnap (>= 1.4.2)
   capybara (>= 3.26)
