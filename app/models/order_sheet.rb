@@ -67,7 +67,8 @@ class OrderSheet < ApplicationRecord
   ]
 
   # ActiveStorage Associations
-  has_one_attached :attachment
+  # has_one_attached :attachment
+  has_many_attached :attachments
 
   has_many :order_sheet_media_properties, dependent: :destroy, inverse_of: :order_sheet
   has_many :media_properties, through: :order_sheet_media_properties
