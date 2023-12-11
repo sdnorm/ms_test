@@ -856,10 +856,10 @@ flatpickr@^4.6.10:
   resolved "https://registry.yarnpkg.com/flatpickr/-/flatpickr-4.6.13.tgz#8a029548187fd6e0d670908471e43abe9ad18d94"
   integrity sha512-97PMG/aywoYpB4IvbvUJi0RQi8vearvU0oov1WW3k0WZPBMrTQVqekSX5CjSG/M4Q3i6A/0FKXC7RyAoAUUSPw==
 
-flowbite-datepicker@^1.2.4:
-  version "1.2.4"
-  resolved "https://registry.yarnpkg.com/flowbite-datepicker/-/flowbite-datepicker-1.2.4.tgz#87c364b66b79c3eddaac5aae131721c97b5b9722"
-  integrity sha512-JSH3SNm77jNuui++XpWwYB0cpvz1CCO7EpU+18/mcAkp+/giJphs4vZjTLFmccL3gSF/3IrTyWJdR6CTJ3Kn0w==
+flowbite-datepicker@^1.2.5:
+  version "1.2.5"
+  resolved "https://registry.yarnpkg.com/flowbite-datepicker/-/flowbite-datepicker-1.2.5.tgz#9bbd4d7283215366150241311c9f3bc1e53f987c"
+  integrity sha512-jkFYLIO6a07l9dGksc3vKc6ukyQ5O7C+vR7Z7CELa13FtbT7z1cpusL8a8Am8W+MsELDxvecIlBdDt0mY2Q63A==
   dependencies:
     flowbite "^2.0.0"
 
