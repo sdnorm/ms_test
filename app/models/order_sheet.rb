@@ -120,7 +120,8 @@ class OrderSheet < ApplicationRecord
     submitted: 0,
     approved: 1,
     expired: 2, # out of date
-    archived: 3 # rejected
+    archived: 3, # rejected
+    active: 4
   }
 
   enum request_type: {
