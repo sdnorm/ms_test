@@ -22,8 +22,7 @@ module Jumpstart
 
     initializer "turbo.native.navigation.helper" do
       ActiveSupport.on_load(:action_controller_base) do
-        include Turbo::Native::Navigation
-        # helper Turbo::Native::Navigation
+        helper Turbo::Native::Navigation
       end
     end
 

@@ -4,7 +4,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby "~> 3.2"
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem "rails", "~> 7.1.2"
+gem "rails", "~> 7.0.8"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails", ">= 3.4.1"
@@ -16,7 +16,7 @@ gem "pg"
 gem "puma", "~> 6.4"
 
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
-gem "turbo-rails", "~> 1.5"
+gem "turbo-rails", "~> 1.4"
 
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails", "~> 1.3"
@@ -48,7 +48,7 @@ group :development, :test do
   # gem "pry-rails"
   gem "debug", "~> 1.9"
 
-  gem "annotate" # , github: "excid3/annotate_models", branch: "rails7"
+  gem "annotate", github: "excid3/annotate_models", branch: "rails7"
   gem "letter_opener_web", "~> 2.0"
   gem "standard", require: false
   gem "erb_lint", require: false
