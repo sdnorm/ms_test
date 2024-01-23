@@ -10,7 +10,7 @@ gem "inline_svg", "~> 1.6"
 gem "invisible_captcha", "~> 2.0"
 gem "jsbundling-rails", "~> 1.2.1"
 gem "jumpstart", path: "lib/jumpstart", group: :omit
-gem "local_time", "~> 2.1"
+gem "local_time", "~> 3.0"
 gem "name_of_person", "~> 1.1"
 gem "noticed", "~> 1.5"
 gem "oj", "~> 3.16"
