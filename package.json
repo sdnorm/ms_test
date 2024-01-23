@@ -26,7 +26,7 @@
     "glob": "^10.3.10",
     "js-cookie": "^3.0.5",
     "jstz": "^2.1.1",
-    "local-time": "^2.1.0",
+    "local-time": "^3.0.2",
     "postcss": "^8.4.33",
     "postcss-import": "^16.0.0",
     "puppeteer": "^21.7.0",
