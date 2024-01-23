@@ -32,7 +32,7 @@ GIT
 
 GIT
   remote: https://github.com/prawnpdf/prawn.git
-  revision: c3a47a4a50535f253f67e5f29b996aaf5f75d603
+  revision: a3054b7401f02e2478f5f4d92cd3a0eaac9fef3a
   specs:
     prawn (2.4.0)
       matrix (~> 0.4)
@@ -307,7 +307,7 @@ GEM
       activerecord (>= 6.1)
       request_store (~> 1.4)
     parallel (1.24.0)
-    parser (3.3.0.4)
+    parser (3.3.0.5)
       ast (~> 2.4.1)
       racc
     pay (6.8.1)
@@ -422,15 +422,16 @@ GEM
       sprockets-rails
       tilt
     selectize-rails (0.12.6)
-    selenium-webdriver (4.16.0)
+    selenium-webdriver (4.17.0)
+      base64 (~> 0.2)
       rexml (~> 3.2, >= 3.2.5)
       rubyzip (>= 1.2.2, < 3.0)
       websocket (~> 1.0)
-    sidekiq (7.2.0)
+    sidekiq (7.2.1)
       concurrent-ruby (< 2)
       connection_pool (>= 2.3.0)
       rack (>= 2.2.4)
-      redis-client (>= 0.14.0)
+      redis-client (>= 0.19.0)
     smart_properties (1.17.0)
     sprockets (4.2.1)
       concurrent-ruby (~> 1.0)
