@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
+ActiveRecord::Schema[7.0].define(version: 2023_12_27_181658) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -85,7 +85,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.string "content_type"
     t.text "metadata"
     t.bigint "byte_size", null: false
-    t.string "checksum", null: false
+    t.string "checksum"
     t.datetime "created_at", precision: nil, null: false
     t.string "service_name", null: false
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
@@ -304,6 +304,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.string "campaign_manager"
     t.string "geo_target"
     t.integer "budget_amount_type", default: 0
+    t.string "progress"
     t.index ["account_id"], name: "index_order_sheets_on_account_id"
     t.index ["user_id"], name: "index_order_sheets_on_user_id"
   end
@@ -320,6 +321,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.jsonb "metadata"
     t.integer "subscription_id"
     t.bigint "customer_id"
+    t.string "stripe_account"
     t.index ["customer_id", "processor_id"], name: "index_pay_charges_on_customer_id_and_processor_id", unique: true
   end
 
@@ -333,6 +335,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.datetime "deleted_at", precision: nil
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "stripe_account"
     t.index ["owner_type", "owner_id", "deleted_at"], name: "customer_owner_processor_index"
     t.index ["processor", "processor_id"], name: "index_pay_customers_on_processor_and_processor_id"
   end
@@ -357,6 +360,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.jsonb "data"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "stripe_account"
     t.index ["customer_id", "processor_id"], name: "index_pay_payment_methods_on_customer_id_and_processor_id", unique: true
   end
 
@@ -380,6 +384,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.string "pause_behavior"
     t.datetime "pause_starts_at"
     t.datetime "pause_resumes_at"
+    t.string "payment_method_id"
+    t.string "stripe_account"
     t.index ["customer_id", "processor_id"], name: "index_pay_subscriptions_on_customer_id_and_processor_id", unique: true
     t.index ["metered"], name: "index_pay_subscriptions_on_metered"
     t.index ["pause_starts_at"], name: "index_pay_subscriptions_on_pause_starts_at"
@@ -407,6 +413,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.string "description"
     t.string "unit_label"
     t.boolean "charge_per_unit"
+    t.string "stripe_id"
+    t.string "braintree_id"
+    t.string "paddle_billing_id"
+    t.string "paddle_classic_id"
+    t.string "lemon_squeezy_id"
+    t.string "fake_processor_id"
   end
 
   create_table "request_types", force: :cascade do |t|
@@ -447,6 +459,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_19_164606) do
     t.string "otp_secret"
     t.integer "last_otp_timestep"
     t.text "otp_backup_codes"
+    t.jsonb "preferences"
+    t.virtual "name", type: :string, as: "(((first_name)::text || ' '::text) || (COALESCE(last_name, ''::character varying))::text)", stored: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invitations_count"], name: "index_users_on_invitations_count"

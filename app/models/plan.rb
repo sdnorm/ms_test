@@ -16,6 +16,12 @@
 #  unit_label        :string
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
+#  braintree_id      :string
+#  fake_processor_id :string
+#  lemon_squeezy_id  :string
+#  paddle_billing_id :string
+#  paddle_classic_id :string
+#  stripe_id         :string
 #
 
 class Plan < ApplicationRecord
@@ -105,6 +111,6 @@ class Plan < ApplicationRecord
   def id_for_processor(processor_name, currency: "usd")
     return if processor_name.nil?
     processor_name = :braintree if processor_name.to_s == "paypal"
-    send("#{processor_name}_id")
+    send(:"#{processor_name}_id")
   end
 end

@@ -20,6 +20,7 @@
 #  media_type           :string
 #  name                 :string
 #  notes                :text
+#  progress             :string
 #  request_type         :string
 #  status               :integer          default("submitted")
 #  created_at           :datetime         not null

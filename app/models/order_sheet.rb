@@ -20,6 +20,7 @@
 #  media_type           :string
 #  name                 :string
 #  notes                :text
+#  progress             :string
 #  request_type         :string
 #  status               :integer          default("submitted")
 #  created_at           :datetime         not null
@@ -65,6 +66,13 @@ class OrderSheet < ApplicationRecord
     "Max/Alex",
     "Matt/Kelly"
   ]
+
+  PROGRESS = [
+    "No Progress",
+    "Budget/Pacing/Opty Done",
+    "Platform Set/Running",
+    "Ended"
+  ].freeze
 
   # ActiveStorage Associations
   # has_one_attached :attachment

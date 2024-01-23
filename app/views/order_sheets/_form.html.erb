@@ -212,6 +212,22 @@
                   </div>
                 </dd>
               </div>
+              <% if current_account_user.campaign_manager? %>
+                <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                  <dt class="text-sm font-medium leading-6 text-gray-900">
+                    <label for="media-property" class="block text-sm font-medium text-gray-700">Progress</label>
+                  </dt>
+                  <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                    <%= form.select(:progress,
+                      options_for_select(
+                        OrderSheet::PROGRESS,
+                        class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      ))
+                      %>
+                  </dd>
+                </div>
+              <% end %>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5"></div>
               <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
                 <dt class="text-sm font-medium leading-6 text-gray-900">
                   <label for="effective-start-date" class="block text-sm font-medium text-gray-700">Effective Start Date</label>
