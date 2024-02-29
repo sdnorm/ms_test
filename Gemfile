@@ -89,3 +89,5 @@ eval_gemfile "Gemfile.jumpstart"
 gem "grover"
 gem "combine_pdf"
 gem "paper_trail"
+
+gem 'aws-sdk-s3', require: false

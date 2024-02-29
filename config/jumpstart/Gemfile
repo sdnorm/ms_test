@@ -1,2 +1,1 @@
-gem "honeybadger"
 gem "sidekiq"

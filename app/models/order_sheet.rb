@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# rubocop:disable Metrics/ClassLength
 # == Schema Information
 #
 # Table name: order_sheets
@@ -47,31 +50,31 @@ class OrderSheet < ApplicationRecord
   has_paper_trail
 
   CSV_HEADERS = [
-    "Order Sheet #",
-    "Name",
-    "Budget",
-    "Status",
-    "Date Processed",
-    "Start Date",
-    "End Date",
-    "Budget Type",
-    "Media Type",
-    "Request Type",
-    "Budget Assignment",
-    "Media Property",
-    "Geo Target"
-  ]
+    'Order Sheet #',
+    'Name',
+    'Budget',
+    'Status',
+    'Date Processed',
+    'Start Date',
+    'End Date',
+    'Budget Type',
+    'Media Type',
+    'Request Type',
+    'Budget Assignment',
+    'Media Property',
+    'Geo Target'
+  ].freeze
 
   CAMPAIGN_MANAGERS = [
-    "Max/Alex",
-    "Matt/Kelly"
-  ]
+    'Max/Alex',
+    'Matt/Kelly'
+  ].freeze
 
   PROGRESS = [
-    "No Progress",
-    "Budget/Pacing/Opty Done",
-    "Platform Set/Running",
-    "Ended"
+    'No Progress',
+    'Budget/Pacing/Opty Done',
+    'Platform Set/Running',
+    'Ended'
   ].freeze
 
   # ActiveStorage Associations
@@ -86,34 +89,36 @@ class OrderSheet < ApplicationRecord
   belongs_to :account
 
   validates_presence_of :name, :budget_type, :budget_amount, :order_sheet_media_properties,
-    :effective_start_date, :effective_end_date, :date_processed
+                        :effective_start_date, :effective_end_date, :date_processed
 
   accepts_nested_attributes_for :order_sheet_media_properties
   accepts_nested_attributes_for :order_sheet_statuses
 
   # Scopes
   scope :base_budgets, ->(bool) { where(base_budget: bool) } # true = base budget sheets; false = non-base budget sheets
-  scope :not_external, -> { where.not(budget_type: "external") }
-  scope :not_avod, -> { where.not(budget_type: "avod") }
-  scope :avods, -> { where(budget_type: "avod") }
-  scope :externals, -> { where(budget_type: "external") }
-  scope :created_between, ->(start_date, end_date) { where("effective_start_date >= ? AND effective_start_date <= ?", start_date, end_date) }
-  # Search order sheets with media properties' columns
-  scope :media_properties_by, ->(field, query) { joins(:media_properties).where("media_properties.#{field} = ?", query) }
-  scope :by_campaign_manager, ->(query) { where("campaign_manager ILIKE ?", "%#{query}%") }
+  scope :not_external, -> { where.not(budget_type: 'external') }
+  scope :not_avod, -> { where.not(budget_type: 'avod') }
+  scope :avods, -> { where(budget_type: 'avod') }
+  scope :externals, -> { where(budget_type: 'external') }
+  scope :created_between, ->(start_date, end_date) {
+    where('effective_start_date >= ? AND effective_start_date <= ?', start_date, end_date) 
+  }
+  scope :media_properties_by, ->(field, query) { 
+    joins(:media_properties).where("media_properties.\"#{field}\" = ?", query) 
+  }
+  scope :by_campaign_manager, ->(query) { where('campaign_manager ILIKE ?', "%#{query}%") }
   # Retrieve records that have overlapping date ranges with the provided range
-  scope :overlapping_date_range, ->(start_date, end_date) {
+  scope :overlapping_date_range, lambda { |start_date, end_date|
     where(
-      "(effective_start_date, effective_end_date) OVERLAPS (?, ?)",
-      start_date,
-      end_date
+      '(effective_start_date, effective_end_date) OVERLAPS (?, ?)',
+      start_date, end_date
     )
   }
 
   before_save :set_avod_budget
 
   def set_avod_budget
-    self.avod_budget = true if budget_type == "avod"
+    self.avod_budget = true if budget_type == 'avod'
   end
 
   # enum status: {
@@ -158,7 +163,7 @@ class OrderSheet < ApplicationRecord
   end
 
   def after_update_actions
-    if status == "approved"
+    if status == 'approved'
       notify_user_approved_os
     else
       notify_admin_updated
@@ -189,4 +194,50 @@ class OrderSheet < ApplicationRecord
   def notify_admin_updated
     OrderSheetChangedAdminMailer.notify(self).deliver_later
   end
+
+  def move_to_spaces
+    OrderSheet.find_each do |order_sheet|
+      order_sheet.attachments.each { |attachment| process_attachment(attachment) } if order_sheet.attachments.any?
+    end
+  end
+
+  private
+
+  def process_attachment(attachment)
+    temp_download = download_attachment(attachment)
+    new_blob = create_blob_from_attachment(attachment, temp_download)
+    attach_new_blob(attachment, new_blob)
+  ensure
+    cleanup_temp_file(temp_download)
+  end
+
+  def download_attachment(attachment)
+    temp_download = Tempfile.new
+    temp_download.binmode
+    temp_download.write(attachment.download)
+    temp_download.rewind
+    temp_download
+  end
+
+  def create_blob_from_attachment(attachment, temp_download)
+    ActiveStorage::Blob.create_after_upload!(
+      io: temp_download,
+      filename: attachment.filename,
+      content_type: attachment.content_type,
+      metadata: nil, # Add any metadata if required
+      service_name: :digitalocean_spaces # Specify the DigitalOcean service name
+    )
+  end
+
+  def attach_new_blob(attachment, new_blob)
+    attachment.record.attachments.attach(new_blob)
+    # attachment.purge
+  end
+
+  def cleanup_temp_file(temp_download)
+    temp_download&.close
+    temp_download&.unlink
+  end
 end
+
+# rubocop:enable Metrics/ClassLength
