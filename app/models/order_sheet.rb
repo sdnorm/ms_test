@@ -50,31 +50,31 @@ class OrderSheet < ApplicationRecord
   has_paper_trail
 
   CSV_HEADERS = [
-    'Order Sheet #',
-    'Name',
-    'Budget',
-    'Status',
-    'Date Processed',
-    'Start Date',
-    'End Date',
-    'Budget Type',
-    'Media Type',
-    'Request Type',
-    'Budget Assignment',
-    'Media Property',
-    'Geo Target'
+    "Order Sheet #",
+    "Name",
+    "Budget",
+    "Status",
+    "Date Processed",
+    "Start Date",
+    "End Date",
+    "Budget Type",
+    "Media Type",
+    "Request Type",
+    "Budget Assignment",
+    "Media Property",
+    "Geo Target"
   ].freeze
 
   CAMPAIGN_MANAGERS = [
-    'Max/Alex',
-    'Matt/Kelly'
+    "Max/Alex",
+    "Matt/Kelly"
   ].freeze
 
   PROGRESS = [
-    'No Progress',
-    'Budget/Pacing/Opty Done',
-    'Platform Set/Running',
-    'Ended'
+    "No Progress",
+    "Budget/Pacing/Opty Done",
+    "Platform Set/Running",
+    "Ended"
   ].freeze
 
   # ActiveStorage Associations
@@ -89,28 +89,28 @@ class OrderSheet < ApplicationRecord
   belongs_to :account
 
   validates_presence_of :name, :budget_type, :budget_amount, :order_sheet_media_properties,
-                        :effective_start_date, :effective_end_date, :date_processed
+    :effective_start_date, :effective_end_date, :date_processed
 
   accepts_nested_attributes_for :order_sheet_media_properties
   accepts_nested_attributes_for :order_sheet_statuses
 
   # Scopes
   scope :base_budgets, ->(bool) { where(base_budget: bool) } # true = base budget sheets; false = non-base budget sheets
-  scope :not_external, -> { where.not(budget_type: 'external') }
-  scope :not_avod, -> { where.not(budget_type: 'avod') }
-  scope :avods, -> { where(budget_type: 'avod') }
-  scope :externals, -> { where(budget_type: 'external') }
+  scope :not_external, -> { where.not(budget_type: "external") }
+  scope :not_avod, -> { where.not(budget_type: "avod") }
+  scope :avods, -> { where(budget_type: "avod") }
+  scope :externals, -> { where(budget_type: "external") }
   scope :created_between, ->(start_date, end_date) {
-    where('effective_start_date >= ? AND effective_start_date <= ?', start_date, end_date) 
+    where("effective_start_date >= ? AND effective_start_date <= ?", start_date, end_date)
   }
-  scope :media_properties_by, ->(field, query) { 
-    joins(:media_properties).where("media_properties.\"#{field}\" = ?", query) 
+  scope :media_properties_by, ->(field, query) {
+    joins(:media_properties).where("media_properties.\"#{field}\" = ?", query)
   }
-  scope :by_campaign_manager, ->(query) { where('campaign_manager ILIKE ?', "%#{query}%") }
+  scope :by_campaign_manager, ->(query) { where("campaign_manager ILIKE ?", "%#{query}%") }
   # Retrieve records that have overlapping date ranges with the provided range
   scope :overlapping_date_range, lambda { |start_date, end_date|
     where(
-      '(effective_start_date, effective_end_date) OVERLAPS (?, ?)',
+      "(effective_start_date, effective_end_date) OVERLAPS (?, ?)",
       start_date, end_date
     )
   }
@@ -118,7 +118,7 @@ class OrderSheet < ApplicationRecord
   before_save :set_avod_budget
 
   def set_avod_budget
-    self.avod_budget = true if budget_type == 'avod'
+    self.avod_budget = true if budget_type == "avod"
   end
 
   # enum status: {
@@ -163,7 +163,7 @@ class OrderSheet < ApplicationRecord
   end
 
   def after_update_actions
-    if status == 'approved'
+    if status == "approved"
       notify_user_approved_os
     else
       notify_admin_updated
