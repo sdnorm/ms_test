@@ -195,48 +195,49 @@ class OrderSheet < ApplicationRecord
     OrderSheetChangedAdminMailer.notify(self).deliver_later
   end
 
-  def self.move_to_spaces
-    OrderSheet.find_each do |order_sheet|
-      order_sheet.attachments.each { |attachment| process_attachment(attachment) } if order_sheet.attachments.any?
+  class << self
+    def move_to_spaces
+      OrderSheet.find_each do |order_sheet|
+        order_sheet.attachments.each { |attachment| process_attachment(attachment) } if order_sheet.attachments.any?
+      end
     end
-  end
 
-  # private
+    # private
 
-  def process_attachment(attachment)
-    temp_download = download_attachment(attachment)
-    new_blob = create_blob_from_attachment(attachment, temp_download)
-    attach_new_blob(attachment, new_blob)
-  ensure
-    cleanup_temp_file(temp_download)
-  end
+    def process_attachment(attachment)
+      temp_download = download_attachment(attachment)
+      new_blob = create_blob_from_attachment(attachment, temp_download)
+      attach_new_blob(attachment, new_blob)
+    ensure
+      cleanup_temp_file(temp_download)
+    end
 
-  def download_attachment(attachment)
-    temp_download = Tempfile.new
-    temp_download.binmode
-    temp_download.write(attachment.download)
-    temp_download.rewind
-    temp_download
-  end
+    def download_attachment(attachment)
+      temp_download = Tempfile.new
+      temp_download.binmode
+      temp_download.write(attachment.download)
 
-  def create_blob_from_attachment(attachment, temp_download)
-    ActiveStorage::Blob.create_after_upload!(
-      io: temp_download,
-      filename: attachment.filename,
-      content_type: attachment.content_type,
-      metadata: nil, # Add any metadata if required
-      service_name: :digitalocean_spaces # Specify the DigitalOcean service name
-    )
-  end
+    end
 
-  def attach_new_blob(attachment, new_blob)
-    attachment.record.attachments.attach(new_blob)
-    # attachment.purge
-  end
+    def create_blob_from_attachment(attachment, temp_download)
+      ActiveStorage::Blob.create_after_upload!(
+        io: temp_download,
+        filename: attachment.filename,
+        content_type: attachment.content_type,
+        metadata: nil, # Add any metadata if required
+        service_name: :digitalocean_spaces # Specify the DigitalOcean service name
+      )
+    end
 
-  def cleanup_temp_file(temp_download)
-    temp_download&.close
-    temp_download&.unlink
+    def attach_new_blob(attachment, new_blob)
+      attachment.record.attachments.attach(new_blob)
+      # attachment.purge
+    end
+
+    def cleanup_temp_file(temp_download)
+      temp_download&.close
+      temp_download&.unlink
+    end
   end
 end
 
