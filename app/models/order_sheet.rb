@@ -201,7 +201,7 @@ class OrderSheet < ApplicationRecord
     end
   end
 
-  private
+  # private
 
   def process_attachment(attachment)
     temp_download = download_attachment(attachment)
