@@ -195,7 +195,7 @@ class OrderSheet < ApplicationRecord
     OrderSheetChangedAdminMailer.notify(self).deliver_later
   end
 
-  def move_to_spaces
+  def self.move_to_spaces
     OrderSheet.find_each do |order_sheet|
       order_sheet.attachments.each { |attachment| process_attachment(attachment) } if order_sheet.attachments.any?
     end
