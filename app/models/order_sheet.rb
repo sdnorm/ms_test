@@ -216,7 +216,6 @@ class OrderSheet < ApplicationRecord
       temp_download = Tempfile.new
       temp_download.binmode
       temp_download.write(attachment.download)
-
     end
 
     def create_blob_from_attachment(attachment, temp_download)
