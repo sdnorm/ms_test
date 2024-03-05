@@ -213,9 +213,14 @@ class OrderSheet < ApplicationRecord
     end
 
     def download_attachment(attachment)
-      temp_download = Tempfile.new
+      # temp_download = Tempfile.new
+      # temp_download.binmode
+      # temp_download.write(attachment.download)
+      temp_download = Tempfile.new(['attachment', '.tmp']) # Ensure it creates a Tempfile
       temp_download.binmode
       temp_download.write(attachment.download)
+      temp_download.rewind
+      temp_download
     end
 
     def create_blob_from_attachment(attachment, temp_download)
@@ -234,6 +239,7 @@ class OrderSheet < ApplicationRecord
     end
 
     def cleanup_temp_file(temp_download)
+      puts temp_download.inspect
       temp_download&.close
       temp_download&.unlink
     end
