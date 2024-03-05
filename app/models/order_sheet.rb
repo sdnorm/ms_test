@@ -224,9 +224,17 @@ class OrderSheet < ApplicationRecord
     end
 
     def create_blob_from_attachment(attachment, temp_download)
-      ActiveStorage::Blob.create_after_upload!(
+      # ActiveStorage::Blob.create_after_upload!(
+      #   io: temp_download,
+      #   filename: attachment.filename,
+      #   content_type: attachment.content_type,
+      #   metadata: nil, # Add any metadata if required
+      #   service_name: :digitalocean_spaces # Specify the DigitalOcean service name
+      # )
+      # Create a new blob and upload the file
+      ActiveStorage::Blob.create_and_upload!(
         io: temp_download,
-        filename: attachment.filename,
+        filename: attachment.filename.to_s,
         content_type: attachment.content_type,
         metadata: nil, # Add any metadata if required
         service_name: :digitalocean_spaces # Specify the DigitalOcean service name
