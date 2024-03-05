@@ -216,7 +216,7 @@ class OrderSheet < ApplicationRecord
       # temp_download = Tempfile.new
       # temp_download.binmode
       # temp_download.write(attachment.download)
-      temp_download = Tempfile.new(['attachment', '.tmp']) # Ensure it creates a Tempfile
+      temp_download = Tempfile.new(["attachment", ".tmp"]) # Ensure it creates a Tempfile
       temp_download.binmode
       temp_download.write(attachment.download)
       temp_download.rewind
