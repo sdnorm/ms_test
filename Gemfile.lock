@@ -175,7 +175,7 @@ GEM
     crack (0.4.5)
       rexml
     crass (1.0.6)
-    cssbundling-rails (1.3.3)
+    cssbundling-rails (1.4.0)
       railties (>= 6.0.0)
     date (3.3.4)
     debug (1.9.1)
@@ -525,7 +525,7 @@ DEPENDENCIES
   capybara (>= 3.26)
   combine_pdf
   country_select (~> 8.0)
-  cssbundling-rails (~> 1.3.3)
+  cssbundling-rails (~> 1.4.0)
   debug (~> 1.9)
   devise (~> 4.9.3)
   devise-i18n (~> 1.12)
