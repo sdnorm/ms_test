@@ -136,8 +136,19 @@ class OrderSheetsController < ApplicationController
 
   # PATCH/PUT /order_sheets/1 or /order_sheets/1.json
   def update
+    # if params[:order_sheet][:attachments]
+    #   params[:order_sheet][:attachments].each do |attachment|
+    #     @order_sheet.attachments.attach(attachment)
+    #   end
+    # end
+    @order_sheet = OrderSheet.find(params[:id])
+
+    # Only attach new files if they are present
+    if params[:order_sheet][:attachments]
+      @order_sheet.attachments.attach(params[:order_sheet][:attachments])
+    end
     respond_to do |format|
-      if @order_sheet.update(order_sheet_params)
+      if @order_sheet.update(order_sheet_params.except(:attachments))
         @order_sheet.after_update_actions
         format.html { redirect_to @order_sheet, notice: "Order sheet was successfully updated." }
         format.json { render :show, status: :ok, location: @order_sheet }
@@ -146,6 +157,14 @@ class OrderSheetsController < ApplicationController
         format.json { render json: @order_sheet.errors, status: :unprocessable_entity }
       end
     end
+  end
+
+  def delete_attachment
+    @order_sheet = OrderSheet.find(params[:order_sheet_id])
+    # Assuming attachments are stored using Active Storage
+    attachment = @order_sheet.attachments.find(params[:id])
+    attachment.purge
+    redirect_to edit_order_sheet_path(@order_sheet), notice: "Attachment was successfully deleted."
   end
 
   # DELETE /order_sheets/1 or /order_sheets/1.json

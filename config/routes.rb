@@ -149,10 +149,11 @@ Rails.application.routes.draw do
   authenticated :user do
     root to: "order_sheets#index", as: :user_root
     # Alternate route to use if logged in users should still see public root
-    # get "/dashboard", to: "dashboard#show", as: :user_root
+    # get '/dashboard', to: 'dashboard#show', as: :user_root
     resources :media_properties
     resources :channels
     resources :order_sheets do
+      post "delete_attachment/:id", to: "order_sheets#delete_attachment", as: :delete_attachment
       collection do
         post :selected_checkboxes
         post :generate_pdfs

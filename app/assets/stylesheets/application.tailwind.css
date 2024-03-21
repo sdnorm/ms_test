@@ -85,3 +85,7 @@ input:checked + .slider:before {
   background: linear-gradient(116deg, rgb(57, 87, 244) 22%, rgb(47, 135, 238) 90%);
   border-radius: 4px 4px 0px 0px;
 }
+
+.dz-default.dz-message {
+  display: none;
+}

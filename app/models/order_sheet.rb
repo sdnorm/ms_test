@@ -9,7 +9,7 @@
 #  avod_budget          :boolean          default(FALSE)
 #  base_budget          :boolean          default(FALSE)
 #  budget_amount        :decimal(, )
-#  budget_amount_type   :integer          default("net")
+#  budget_amount_type   :integer          default('net')
 #  budget_assignment    :bigint
 #  budget_type          :bigint
 #  campaign_manager     :string
@@ -25,7 +25,7 @@
 #  notes                :text
 #  progress             :string
 #  request_type         :string
-#  status               :integer          default("submitted")
+#  status               :integer          default('submitted')
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
 #  account_id           :bigint           not null
@@ -104,7 +104,7 @@ class OrderSheet < ApplicationRecord
     where("effective_start_date >= ? AND effective_start_date <= ?", start_date, end_date)
   }
   scope :media_properties_by, ->(field, query) {
-    joins(:media_properties).where("media_properties.\"#{field}\" = ?", query)
+    joins(:media_properties).where("media_properties.'#{field}' = ?", query)
   }
   scope :by_campaign_manager, ->(query) { where("campaign_manager ILIKE ?", "%#{query}%") }
   # Retrieve records that have overlapping date ranges with the provided range

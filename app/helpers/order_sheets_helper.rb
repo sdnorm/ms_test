@@ -1,20 +1,19 @@
+# frozen_string_literal: true
+
+# Provides helper methods for order sheet views
 module OrderSheetsHelper
   def status_helper(order_sheet_status)
-    lower_care_order_sheet_status = order_sheet_status.downcase
-    if lower_care_order_sheet_status == "approved"
-      "text-white bg-secondary-500"
-    elsif lower_care_order_sheet_status == "completed"
-      "text-white bg-tertiary-500"
-    elsif lower_care_order_sheet_status == "pending"
-      "text-white bg-orange-400"
-    elsif lower_care_order_sheet_status == "rejected"
-      "text-white bg-red-400"
-    else # submitted
-      "text-white bg-primary-500"
-    end
+    status_to_class = {
+      "approved" => "text-white bg-secondary-500",
+      "completed" => "text-white bg-tertiary-500",
+      "pending" => "text-white bg-orange-400",
+      "rejected" => "text-white bg-red-400",
+      "submitted" => "text-white bg-primary-500"
+    }
+    status_to_class[order_sheet_status.downcase] || "text-white bg-primary-500"
   end
 
-  def is_duplicate? params
+  def duplicate?(params)
     return true if params.present? && params != ""
 
     false
@@ -23,8 +22,26 @@ module OrderSheetsHelper
   def notes_indicator(order_sheet)
     return if order_sheet.notes.blank?
 
-    tag.span(title: "Contains notes", data: {controller: "tooltip", "tippy-content": "This sheet contains notes.", "tippy-delay": "0", "tippy-arrow": "true", "tippy-size": "regular", "tippy-animation": "fade"}) do
+    tag.span(notes_indicator_attributes) do
       fa_icon("sticky-note", weight: "fa-solid", class: "text-yellow-400")
     end
   end
+
+  private
+
+  # rubocop:disable Metrics/MethodLength
+  def notes_indicator_attributes
+    {
+      title: "Contains notes",
+      data: {
+        controller: "tooltip",
+        "tippy-content": "This sheet contains notes.",
+        "tippy-delay": "0",
+        "tippy-arrow": "true",
+        "tippy-size": "regular",
+        "tippy-animation": "fade"
+      }
+    }
+  end
+  # rubocop:enable Metrics/MethodLength
 end
