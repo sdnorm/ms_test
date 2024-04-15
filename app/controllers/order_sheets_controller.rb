@@ -250,9 +250,23 @@ class OrderSheetsController < ApplicationController
 
   def order_sheets_for_csv
     OrderSheet.where(id: session[:selected_ids]).order(id: :asc).map do |sheet|
-      [sheet.id, sheet.name, sheet.budget_amount, sheet.status, sheet.date_processed,
-        sheet.effective_start_date, sheet.effective_end_date, sheet.budget_type, sheet.media_type,
-        sheet.request_type, sheet.budget_assignment, sheet.order_sheet_media_properties.first&.media_property&.name, sheet.geo_target]
+      [
+        sheet.id, # Matches "Order Sheet #"
+        sheet.name, # Matches "Name"
+        sheet.budget_amount, # Matches "Budget"
+        sheet.status, # Matches "Status"
+        sheet.progress, # "Progress" is missing in the provided array
+        sheet.date_processed, # Matches "Date Processed"
+        sheet.effective_start_date, # Matches "Start Date"
+        sheet.effective_end_date, # Matches "End Date"
+        sheet.budget_type, # Matches "Budget Type"
+        sheet.general_budget_type, # Matches "General Budget Type", assuming it's the correct field for "Budget Type"
+        sheet.media_type, # Matches "Media Type"
+        sheet.request_type, # Matches "Request Type"
+        sheet.budget_assignment, # Matches "Budget Assignment"
+        sheet.order_sheet_media_properties.first&.media_property&.name, # Matches "Media Property"
+        sheet.geo_target # Matches "Geo Target"
+      ]
     end
   end
 
