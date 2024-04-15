@@ -26,7 +26,7 @@ gem "pundit", "~> 2.3"
 gem "receipts", "~> 2.3"
 gem "rotp", "~> 6.3"
 gem "rqrcode", "~> 2.1"
-gem "ruby-oembed", "~> 0.16.0", require: "oembed"
+gem "ruby-oembed", "~> 0.17.0", require: "oembed"
 gem "whenever", "~> 1.0", require: false
 
 # Jumpstart Pro manages a few gems for us, so install them from the generated Gemfile
