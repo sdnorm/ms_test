@@ -11,6 +11,7 @@
         <%= render_svg "icons/copy", styles: "icon-xs text-gray-600 inline-block", title: "Clone this order sheet" %>
       <% end %>
       <%= notes_indicator(order_sheet) %>
+      <%= attachments_indicator(order_sheet) %>
     </td>
 
     <td class="px-3 py-0 text-sm text-gray-500">
@@ -21,6 +22,9 @@
     </td>
     <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
       <span class="inline-flex rounded-full <%= status_helper(order_sheet.status) %> px-2 text-sm font-semibold leading-5"><%= order_sheet.status %></span>
+    </td>
+    <td class="whitespace-nowrap text-right px-3 text-sm text-gray-500">
+      <%= order_sheet.progress %>
     </td>
     <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
       <% unless order_sheet.date_processed == nil%>

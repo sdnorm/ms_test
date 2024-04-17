@@ -65,7 +65,6 @@ class OrderSheet < ApplicationRecord
     "General Budget Type",
     "Media Type",
     "Request Type",
-    "Budget Assignment",
     "Media Property",
     "Geo Target"
   ].freeze

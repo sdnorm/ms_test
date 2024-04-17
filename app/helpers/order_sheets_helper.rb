@@ -30,6 +30,30 @@ module OrderSheetsHelper
   private
 
   # rubocop:disable Metrics/MethodLength
+  def attachments_indicator(order_sheet)
+    return if order_sheet.attachments.blank?
+
+    tag.span(attachments_indicator_attributes) do
+      fa_icon("paperclip", weight: "fa-solid", class: "text-blue-400")
+    end
+  end
+
+  private
+
+  def attachments_indicator_attributes
+    {
+      title: "Contains attachments",
+      data: {
+        controller: "tooltip",
+        "tippy-content": "This sheet contains attachments.",
+        "tippy-delay": "0",
+        "tippy-arrow": "true",
+        "tippy-size": "regular",
+        "tippy-animation": "fade"
+      }
+    }
+  end
+
   def notes_indicator_attributes
     {
       title: "Contains notes",
