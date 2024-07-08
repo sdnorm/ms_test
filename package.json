@@ -23,7 +23,7 @@
     "flatpickr": "^4.6.10",
     "flowbite": "^2.3.0",
     "flowbite-datepicker": "^1.2.7",
-    "glob": "^10.4.1",
+    "glob": "^10.4.3",
     "js-cookie": "^3.0.5",
     "jstz": "^2.1.1",
     "local-time": "^3.0.2",
