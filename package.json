@@ -27,7 +27,7 @@
     "js-cookie": "^3.0.5",
     "jstz": "^2.1.1",
     "local-time": "^3.0.2",
-    "postcss": "^8.4.40",
+    "postcss": "^8.4.41",
     "postcss-import": "^16.1.0",
     "puppeteer": "^23.0.2",
     "stimulus-flatpickr": "^3.0.0-0",
