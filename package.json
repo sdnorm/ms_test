@@ -5,7 +5,7 @@
     "@gorails/ninja-keys": "^1.2.1",
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.5",
-    "@rails/actioncable": "^7.1.2",
+    "@rails/actioncable": "^7.2.0",
     "@rails/actiontext": "^7.1.2",
     "@rails/activestorage": "^7.1.3",
     "@rails/request.js": "^0.0.9",
