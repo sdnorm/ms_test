@@ -86,8 +86,8 @@ eval_gemfile "Gemfile.jumpstart"
 # We recommend using strong migrations when your app is in production
 # gem "strong_migrations", "~> 0.7.6"
 
-gem "grover"
-gem "combine_pdf"
+gem "grover", "~> 1.1.9"
+gem "combine_pdf", "~> 1.0"
 gem "paper_trail"
 
 gem "aws-sdk-s3", require: false
