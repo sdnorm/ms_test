@@ -39,6 +39,15 @@ GIT
       pdf-core (~> 0.10.0)
       ttfunk (~> 1.8)
 
+GIT
+  remote: https://github.com/sdnorm/grover.git
+  revision: 41c62ba9245679f7a64e622df0460c004a4eb1b6
+  branch: main
+  specs:
+    grover (1.1.9)
+      combine_pdf (~> 1.0)
+      nokogiri (~> 1.0)
+
 PATH
   remote: lib/jumpstart
   specs:
@@ -208,9 +217,6 @@ GEM
       rake
     globalid (1.2.1)
       activesupport (>= 6.1)
-    grover (1.1.9)
-      combine_pdf (~> 1.0)
-      nokogiri (~> 1.0)
     hashdiff (1.1.1)
     hashids (1.0.6)
     hashie (5.0.0)
@@ -544,7 +550,7 @@ DEPENDENCIES
   devise (~> 4.9.4)
   devise-i18n (~> 1.12)
   erb_lint
-  grover
+  grover!
   image_processing (~> 1.12)
   inline_svg (~> 1.6)
   invisible_captcha (~> 2.0)

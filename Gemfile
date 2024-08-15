@@ -86,7 +86,8 @@ eval_gemfile "Gemfile.jumpstart"
 # We recommend using strong migrations when your app is in production
 # gem "strong_migrations", "~> 0.7.6"
 
-gem "grover"
+# gem "grover"
+gem 'grover', github: 'sdnorm/grover', branch: 'main'
 gem "combine_pdf"
 
 gem "paper_trail"
