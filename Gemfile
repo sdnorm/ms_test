@@ -86,18 +86,9 @@ eval_gemfile "Gemfile.jumpstart"
 # We recommend using strong migrations when your app is in production
 # gem "strong_migrations", "~> 0.7.6"
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-gem "grover", "~> 1.1.9"
-gem "combine_pdf", "~> 1.0"
-=======
-gem 'grover', '~> 1.1.9'
-gem 'combine_pdf', '~> 1.0'
->>>>>>> d1502bdf (trying a new Grover set up and adding some logging on errors with PDF creation)
-=======
-gem "grover", "~> 1.1.9"
-gem "combine_pdf", "~> 1.0"
->>>>>>> ca110c8e (lint fix)
+gem "grover"
+gem "combine_pdf"
+
 gem "paper_trail"
 
 gem "aws-sdk-s3", require: false
