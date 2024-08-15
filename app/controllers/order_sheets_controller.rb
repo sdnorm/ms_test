@@ -65,30 +65,13 @@ class OrderSheetsController < ApplicationController
 
   def single_sheet_pdf
     pdf = CombinePDF.new
-    begin
-      html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-      Rails.logger.info "HTML rendered successfully for order sheet #{@order_sheet.id}"
-
-      grover_pdf = Grover.new(html, format: "A4")
-      Rails.logger.info "Grover instance created for order sheet #{@order_sheet.id}"
-
-      pdf_content = grover_pdf.to_pdf
-      Rails.logger.info "PDF generated successfully for order sheet #{@order_sheet.id}"
-
-      pdf << CombinePDF.parse(pdf_content)
-      Rails.logger.info "PDF added to CombinePDF for order sheet #{@order_sheet.id}"
-
-      respond_to do |format|
-        format.pdf do
-          send_data pdf.to_pdf,
-            type: "application/pdf",
-            disposition: "attachment"
-        end
+    html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
+    grover_pdf = Grover.new(html, format: "A4")
+    pdf << CombinePDF.parse(grover_pdf.to_pdf)
+    respond_to do |format|
+      format.pdf do
+        send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment"
       end
-    rescue => e
-      Rails.logger.error "PDF generation failed for order sheet #{@order_sheet.id}: #{e.message}"
-      Rails.logger.error e.backtrace.join("\n")
-      render plain: "PDF generation failed. Please try again later.", status: :internal_server_error
     end
   end
 
