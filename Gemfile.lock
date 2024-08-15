@@ -537,14 +537,14 @@ DEPENDENCIES
   aws-sdk-s3
   bootsnap (>= 1.4.2)
   capybara (>= 3.26)
-  combine_pdf
+  combine_pdf (~> 1.0)
   country_select (~> 9.0)
   cssbundling-rails (~> 1.4.0)
   debug (~> 1.9)
   devise (~> 4.9.4)
   devise-i18n (~> 1.12)
   erb_lint
-  grover
+  grover (~> 1.1.9)
   image_processing (~> 1.12)
   inline_svg (~> 1.6)
   invisible_captcha (~> 2.0)
