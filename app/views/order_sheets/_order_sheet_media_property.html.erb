@@ -1,10 +1,13 @@
-<% order_sheet_media_property_id = order_sheet_media_property.persisted? && order_sheet_media_property.order_sheet_id.present? ? order_sheet_media_property.id : Time.now.to_i %>
+<% order_sheet_media_property_id = order_sheet_media_property.persisted? ? order_sheet_media_property.id : Time.now.to_i %>
 
 <%= fields_for "order_sheet[order_sheet_media_properties_attributes][#{order_sheet_media_property_id}]", order_sheet_media_property do |ff| %>
   <fieldset class="mb-4 sm:col-span-3">
     <div class="mt-1">
-      <%= ff.select :media_property_id, options_from_collection_for_select(media_properties, :id, :name, "#{order_sheet_media_property.persisted? ? order_sheet_media_property.media_property.id : ""}"), {class: 'form-control block rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'} %>
-      <%= ff.hidden_field :id %>
+      <%= ff.select :media_property_id,
+                    options_from_collection_for_select(media_properties, :id, :name, order_sheet_media_property.media_property_id),
+                    { include_blank: "Select Media Property" },
+                    { class: 'form-control block rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm' } %>
+      <%= ff.hidden_field :id unless order_sheet_media_property.new_record? %>
     </div>
   </fieldset>
 <% end %>

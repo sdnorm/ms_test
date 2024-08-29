@@ -180,7 +180,14 @@
                   <label for="request-type" class="block text-sm font-medium text-gray-700">Request Type</label>
                 </dt>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <%= form.select(:request_type,options_for_select(OrderSheet.request_types.map {|key, value| [key.titleize, OrderSheet.request_types.key((value))]}.sort, order_sheet.request_type), class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                  <%= form.select(:request_type,
+                    options_for_select(
+                      OrderSheet.request_types.map { |key, value| [key.titleize, OrderSheet.request_types.key(value)] }.sort,
+                      order_sheet.request_type
+                    ),
+                    { include_blank: true },
+                    { class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" }
+                  ) %>
                 </dd>
               </div>
               <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">

@@ -78,26 +78,22 @@ class OrderSheetsController < ApplicationController
   # GET /order_sheets/new
   def new
     order_sheet = OrderSheet.find_by(id: params[:order_sheet])
-    @order_sheet ||= order_sheet.dup
-    @order_sheet ||= OrderSheet.new
+    @order_sheet = order_sheet.present? ? order_sheet.dup : OrderSheet.new
     @general_budget_selected = true
     @external_budget_selected = true
 
     if order_sheet.present?
-      # This returns a collection of duped order_sheet_media_properties but with
-      # id: nil and order_sheet_id: nil
-      @order_sheet.order_sheet_media_properties =
-        order_sheet.order_sheet_media_properties.each_with_object([]) do |osmp, arr|
-          # osmp = order_sheet_media_property
-          arr << osmp.dup
-        end.each { |os| os.order_sheet_id = nil }
+      # Clone associated order_sheet_media_properties
+      @order_sheet.order_sheet_media_properties = order_sheet.order_sheet_media_properties.map do |osmp|
+        new_osmp = osmp.dup
+        new_osmp.order_sheet = @order_sheet
+        new_osmp
+      end
+
+      flash.now[:alert] = "You are cloning #{order_sheet.name}."
     else
       @order_sheet.order_sheet_media_properties.build
     end
-
-    flash.now[:alert] = "You are cloning #{order_sheet.name}." if order_sheet.present?
-    # Uncomment to authorize with Pundit
-    # authorize @order_sheet
   end
 
   # GET /order_sheets/1/edit
