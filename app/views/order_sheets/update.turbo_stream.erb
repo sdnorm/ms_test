@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "order_sheets_table" do %>
+  <%= render partial: "index_table", locals: { order_sheets: OrderSheet.all } %>
+<% end %>
+
+<%= turbo_stream.append "flash_messages" do %>
+  <%= render partial: "shared/flash", locals: { type: "notice", message: "Order sheet was successfully updated." } %>
+<% end %>

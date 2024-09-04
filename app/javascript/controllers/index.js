@@ -9,12 +9,13 @@ controllers.forEach((controller) => {
   application.register(controller.name, controller.module.default)
 })
 
-import { Dropdown, Modal, Popover, Toggle, Slideover } from "tailwindcss-stimulus-components"
+import { Dropdown, Modal, Popover, Toggle, Slideover, Alert } from "tailwindcss-stimulus-components"
 application.register('dropdown', Dropdown)
-application.register('modal', Modal)
+// application.register('modal', Modal)
 application.register('popover', Popover)
 application.register('toggle', Toggle)
 application.register('slideover', Slideover)
+application.register('alert', Alert)
 
 import Flatpickr from 'stimulus-flatpickr'
 application.register('flatpickr', Flatpickr)

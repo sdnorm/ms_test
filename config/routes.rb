@@ -21,7 +21,11 @@ Rails.application.routes.draw do
         resource :impersonate, module: :user
       end
       resources :connected_accounts
-      resources :order_sheets
+      resources :order_sheets do 
+        member do
+          patch :update_status
+        end
+      end
       resources :media_properties
       resources :order_sheet_statuses
       resources :accounts
@@ -161,6 +165,9 @@ Rails.application.routes.draw do
         get "order_sheet_request_type_field"
         get "order_sheet_media_type_field"
         get "order_sheet_media_property_field"
+      end
+      member do
+        patch :update_status
       end
     end
     resources :categories

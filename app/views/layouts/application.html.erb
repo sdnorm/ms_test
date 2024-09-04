@@ -20,7 +20,7 @@
     <%= render "shared/payments_dependencies" %>
 
     <%# Replace this with your FontAwesome Pro Kit code %>
-    <script defer src="https://kit.fontawesome.com/0e5ab6a736.js" crossorigin="anonymous"></script>
+    
 
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
@@ -28,9 +28,10 @@
   </head>
 
   <body class="h-full font-sans antialiased font-normal leading-normal bg-gray-50">
+    <div id="flash_messages"></div>
+    <%= render 'shared/flash' %>
     <div class="main flex flex-col">
       <header>
-        <%= render partial: "shared/flash" %>
         <%= render partial: "shared/navbar" %>
       </header>
 

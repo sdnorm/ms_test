@@ -1,0 +1,12 @@
+<%= form_with(model: order_sheet, url: update_status_order_sheet_path(order_sheet), method: :patch, class: "w-full max-w-md") do |form| %>
+  <div class="flex gap-x-4 items-center">
+    <%= form.fields_for :order_sheet_statuses, OrderSheetStatus.new do |order_sheet_status| %>
+      <label for="name" class="sr-only">Status</label>
+      <%= order_sheet_status.select :name, 
+          options_for_select(OrderSheetStatus.names.map {|key, value| [key.titleize, key]}, order_sheet.status), 
+          {class: 'min-w-0 flex-auto rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6'} %>
+      <%= order_sheet_status.hidden_field :id %>
+    <% end %>
+    <button type="submit" class="flex-none btn btn-primary">Update Status</button>
+  </div>
+<% end %>

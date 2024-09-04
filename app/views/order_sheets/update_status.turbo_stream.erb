@@ -1,0 +1,5 @@
+<%= turbo_stream.replace "order_sheet_status_#{@order_sheet.id}", partial: "status_pill", locals: { order_sheet: @order_sheet } %>
+
+<%= turbo_stream.update "flash_messages" do %>
+  <%= render "shared/flash", flash: flash %>
+<% end %>

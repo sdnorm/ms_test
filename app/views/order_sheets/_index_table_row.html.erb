@@ -1,6 +1,6 @@
 <div id="<%= dom_id(order_sheet, :index_list_item) %>">
   <%= turbo_stream_from order_sheet %>
-  <tr>
+  <tr id="order_sheet_row_<%= order_sheet.id %>">
     <td class="whitespace-nowrap py-1 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-3">
       <input type="checkbox" data-controller="pdf" data-action="click->pdf#toggleCheckboxState" class="order_sheet_checkbox mr-2" value="<%= order_sheet.id %>" <%= Array.wrap(session[:selected_ids]).include?(order_sheet.id) ? "checked" : "" %> >
       <%= order_sheet.id %>
@@ -21,7 +21,27 @@
       <%= number_to_currency(order_sheet.budget_amount) %>
     </td>
     <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
-      <span class="inline-flex rounded-full <%= status_helper(order_sheet.status) %> px-2 text-sm font-semibold leading-5"><%= order_sheet.status %></span>
+      <div id="order_sheet_status_<%= order_sheet.id %>">
+        <div data-controller="modal">
+          <button data-action="click->modal#open" 
+                  class="inline-flex rounded-full <%= status_helper(order_sheet.status) %> px-2 text-sm font-semibold leading-5"
+                  data-controller="tooltip"
+                  data-tippy-content="Edit status"
+                  data-tippy-delay="0"
+                  data-tippy-arrow="true"
+                  data-tippy-size="regular"
+                  data-tippy-animation="fade">
+            <%= order_sheet.status %>
+          </button>
+          <dialog data-modal-target="dialog" class="p-8 rounded-lg backdrop:bg-black/80">
+            <h2 class="text-lg font-semibold mb-4">Update Status for Order Sheet #<%= order_sheet.id %></h2>
+            <% if current_account_user.admin? %>
+              <%= render "status_update_form", order_sheet: order_sheet %>
+            <% end %> 
+            <button autofocus data-action="click->modal#close" class="mt-4 px-2.5 py-1 bg-gray-200 text-gray-800 text-sm rounded">Close</button>
+          </dialog>
+        </div>
+      </div>
     </td>
     <td class="whitespace-nowrap text-right px-3 text-sm text-gray-500">
       <%= order_sheet.progress %>

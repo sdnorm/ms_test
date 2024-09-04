@@ -1,8 +1,10 @@
-<table class="border-collapse min-w-full divide-y divide-gray-300">
-  <%= render partial: "index_table_head", locals: { order_sheets: order_sheets } %>
-  <tbody class="divide-y divide-gray-200 bg-white">
-    <% order_sheets.each do |order_sheet| %>
-      <%= render partial: "index_table_row", locals: { order_sheet: order_sheet } %>
-    <% end %>
-  </tbody>
-</table>
+<%= turbo_frame_tag "order_sheets_table" do %>
+  <table class="border-collapse min-w-full divide-y divide-gray-300">
+    <%= render partial: "index_table_head", locals: { order_sheets: order_sheets } %>
+    <tbody class="divide-y divide-gray-200 bg-white">
+      <% order_sheets.each do |order_sheet| %>
+        <%= render partial: "index_table_row", locals: { order_sheet: order_sheet } %>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

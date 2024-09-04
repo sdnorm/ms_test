@@ -132,26 +132,15 @@ class OrderSheetsController < ApplicationController
 
   # PATCH/PUT /order_sheets/1 or /order_sheets/1.json
   def update
-    # if params[:order_sheet][:attachments]
-    #   params[:order_sheet][:attachments].each do |attachment|
-    #     @order_sheet.attachments.attach(attachment)
-    #   end
-    # end
     @order_sheet = OrderSheet.find(params[:id])
-
-    # Only attach new files if they are present
-    if params[:order_sheet][:attachments]
-      @order_sheet.attachments.attach(params[:order_sheet][:attachments])
-    end
-    respond_to do |format|
-      if @order_sheet.update(order_sheet_params.except(:attachments))
-        @order_sheet.after_update_actions
+    if @order_sheet.update(order_sheet_params)
+      respond_to do |format|
+        flash.now[:notice] = "Order sheet was successfully updated."
         format.html { redirect_to @order_sheet, notice: "Order sheet was successfully updated." }
-        format.json { render :show, status: :ok, location: @order_sheet }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @order_sheet.errors, status: :unprocessable_entity }
+        # format.turbo_stream
       end
+    else
+      render :edit
     end
   end
 
@@ -218,6 +207,18 @@ class OrderSheetsController < ApplicationController
     session[:selected_ids] = session[:selected_ids].flatten.uniq.map!(&:to_i)
 
     render json: {}, status: :ok
+  end
+
+  def update_status
+    @order_sheet = OrderSheet.find(params[:id])
+    if @order_sheet.update(order_sheet_params)
+      flash.now[:notice] = "Status updated successfully"
+    else
+      flash.now[:alert] = "Failed to update status"
+    end
+    respond_to do |format|
+      format.turbo_stream
+    end
   end
 
   private
@@ -323,5 +324,9 @@ class OrderSheetsController < ApplicationController
 
     # Uncomment to use Pundit permitted attributes
     # params.require(:order_sheet).permit(policy(@order_sheet).permitted_attributes)
+  end
+
+  def order_sheet_status_params
+    params.require(:order_sheet).permit(order_sheet_statuses_attributes: [:id, :name])
   end
 end
