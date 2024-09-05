@@ -6,6 +6,9 @@ module Sortable
   end
 
   def sort_column(klass, default: "created_at")
+    puts " "
+    puts "params[:sort]: #{params[:sort]}"
+    puts " "
     params[:sort].presence_in(klass.sortable_columns) || default
   end
 

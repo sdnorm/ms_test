@@ -92,7 +92,7 @@ class OrderSheet < ApplicationRecord
   # has_one_attached :attachment
   has_many_attached :attachments
 
-  has_many :order_sheet_media_properties, dependent: :destroy, inverse_of: :order_sheet
+  has_many :order_sheet_media_properties, dependent: :destroy # , inverse_of: :order_sheet
   has_many :media_properties, through: :order_sheet_media_properties
   has_many :order_sheet_statuses, dependent: :destroy, inverse_of: :order_sheet
 
@@ -125,6 +125,11 @@ class OrderSheet < ApplicationRecord
       start_date, end_date
     )
   }
+
+  def self.sorted_media_properties(name_order = 'ASC')
+    joins(:media_properties)
+      .order("media_properties.name #{name_order}")
+  end
 
   before_save :set_avod_budget
 
@@ -274,6 +279,10 @@ class OrderSheet < ApplicationRecord
 
   def set_general_budget_flag
     self.general_budget = true if budget_type == "general"
+  end
+
+  def self.sortable_columns
+    column_names + ['media_property']
   end
 end
 
