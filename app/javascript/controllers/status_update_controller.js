@@ -1,10 +1,19 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["form"]
+  static targets = ["select", "submitButton"]
 
-  update(event) {
-    event.preventDefault()
-    this.formTarget.requestSubmit()
+  connect() {
+    this.resetForm()
+  }
+
+  resetForm() {
+    this.initialValue = this.selectTarget.value
+    this.toggleSubmitButton()
+  }
+
+  toggleSubmitButton() {
+    const currentValue = this.selectTarget.value
+    this.submitButtonTarget.disabled = currentValue === this.initialValue
   }
 }

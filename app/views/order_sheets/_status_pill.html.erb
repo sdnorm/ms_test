@@ -1,6 +1,6 @@
 <div id="order_sheet_status_<%= order_sheet.id %>">
-  <div data-controller="modal">
-    <button data-action="click->modal#open" 
+  <div data-controller="modal status-update">
+    <button data-action="click->modal#open click->status-update#resetForm" 
             class="inline-flex rounded-full <%= status_helper(order_sheet.status) %> px-2 text-sm font-semibold leading-5"
             data-controller="tooltip"
             data-tippy-content="Edit status"
