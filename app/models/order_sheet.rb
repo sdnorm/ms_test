@@ -187,7 +187,7 @@ class OrderSheet < ApplicationRecord
   end
 
   def notify_user_approved_os
-    OrderSheetApprovedMailer.notify(self).deliver_later
+    # OrderSheetApprovedMailer.notify(self).deliver_later
   end
 
   def notify_user_created
@@ -195,7 +195,7 @@ class OrderSheet < ApplicationRecord
   end
 
   def notify_user_updated
-    OrderSheetChangedUserMailer.notify(self).deliver_later
+    # OrderSheetChangedUserMailer.notify(self).deliver_later
   end
 
   def notify_admin_created
@@ -203,7 +203,7 @@ class OrderSheet < ApplicationRecord
   end
 
   def notify_admin_updated
-    OrderSheetChangedAdminMailer.notify(self).deliver_later
+    # OrderSheetChangedAdminMailer.notify(self).deliver_later
   end
 
   class << self
