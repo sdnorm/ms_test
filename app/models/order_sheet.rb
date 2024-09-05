@@ -174,12 +174,12 @@ class OrderSheet < ApplicationRecord
   end
 
   def after_update_actions
-    if status == "approved"
-      notify_user_approved_os
-    else
-      notify_admin_updated
-      notify_user_updated
-    end
+    # if status == "approved"
+    #   notify_user_approved_os
+    # else
+    #   notify_admin_updated
+    #   notify_user_updated
+    # end
   end
 
   def create_order_sheet_status_record
