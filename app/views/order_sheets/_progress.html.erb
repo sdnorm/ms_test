@@ -15,7 +15,7 @@
       <% if current_account_user.admin? %>
         <%= render "progress_update_form", order_sheet: order_sheet %>
       <% end %> 
-      <button autofocus data-action="click->modal#close" class="mt-4 px-2.5 py-1 bg-gray-200 text-gray-800 text-sm rounded">Close</button>
+      <button autofocus data-action="click->modal#close_progress" class="mt-4 px-2.5 py-1 bg-gray-200 text-gray-800 text-sm rounded">Close</button>
     </dialog>
   </div>
 </div>
