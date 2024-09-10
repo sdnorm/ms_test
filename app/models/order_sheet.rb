@@ -81,7 +81,7 @@ class OrderSheet < ApplicationRecord
     "Matt/Kelly"
   ].freeze
 
-  PROGRESS = [
+  PROGRESS_OPTIONS = [
     "No Progress",
     "Budget/Pacing/Opty Done",
     "Platform Set/Running",
@@ -216,6 +216,10 @@ class OrderSheet < ApplicationRecord
       OrderSheet.find_each do |order_sheet|
         order_sheet.attachments.each { |attachment| process_attachment(attachment) } if order_sheet.attachments.any?
       end
+    end
+
+    def progress_options
+      PROGRESS_OPTIONS.map { |value| [value.titleize, value] }
     end
 
     # private

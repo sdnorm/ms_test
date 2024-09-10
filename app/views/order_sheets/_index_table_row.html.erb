@@ -44,7 +44,7 @@
       </div>
     </td>
     <td class="whitespace-nowrap text-right px-3 text-sm text-gray-500">
-      <%= order_sheet.progress %>
+      <%= render "progress", order_sheet: order_sheet %>
     </td>
     <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
       <% unless order_sheet.date_processed == nil%>

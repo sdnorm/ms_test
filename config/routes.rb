@@ -168,6 +168,7 @@ Rails.application.routes.draw do
       end
       member do
         patch :update_status
+        patch :update_progress
       end
     end
     resources :categories

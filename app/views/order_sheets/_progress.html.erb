@@ -1,0 +1,21 @@
+<div id="order_sheet_progress_<%= order_sheet.id %>">
+  <div data-controller="modal">
+    <button data-action="click->modal#open_progress" 
+        class=""
+        data-controller="tooltip"
+        data-tippy-content="Edit progress"
+        data-tippy-delay="0"
+        data-tippy-arrow="true"
+        data-tippy-size="regular"
+        data-tippy-animation="fade">
+      <%= order_sheet.progress.nil? ? "none" : order_sheet.progress %>
+    </button>
+    <dialog data-modal-target="progress" class="p-8 rounded-lg backdrop:bg-black/80">
+      <h2 class="text-lg font-semibold mb-4">Update Progress for Order Sheet #<%= order_sheet.id %></h2>
+      <% if current_account_user.admin? %>
+        <%= render "progress_update_form", order_sheet: order_sheet %>
+      <% end %> 
+      <button autofocus data-action="click->modal#close" class="mt-4 px-2.5 py-1 bg-gray-200 text-gray-800 text-sm rounded">Close</button>
+    </dialog>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<%= form_with(model: order_sheet, url: update_progress_order_sheet_path(order_sheet), method: :patch, class: "w-full max-w-md") do |form| %>
+  <div class="flex gap-x-4 items-center">
+      <label for="progress" class="sr-only">Progress</label>
+      <%= form.select :progress, 
+        options_for_select(OrderSheet.progress_options, order_sheet.progress), 
+        {class: 'min-w-0 flex-auto rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6'} %>
+    <button type="submit" class="flex-none btn btn-primary">Update Progress</button>
+  </div>
+<% end %>

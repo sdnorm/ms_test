@@ -6,9 +6,15 @@
         <label for="order_sheet_checkbox_master" class="text-sm font-medium text-gray-900 py-1 pl-4 pr-3 sm:pl-3">Select All</label>
       </div>
     </th>
-    <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :name, "Name", class: "text-gray-700 mr-1" %></th>
-    <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :budget_amount, "Budget", class: "text-gray-700 mr-1" %></th>
-    <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :status, "Status", class: "text-gray-700 mr-1" %></th>
+    <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
+      <%= sortable order_sheets, :name, "Name", class: "text-gray-700 mr-1", data: { controller: "sort-loading", action: "click->sort-loading#showLoading" } %>
+    </th>
+    <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
+      <%= sortable order_sheets, :budget_amount, "Budget", class: "text-gray-700 mr-1" %>
+    </th>
+    <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
+      <%= sortable order_sheets, :status, "Status", class: "text-gray-700 mr-1" %>
+    </th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :status, "Progress", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :date_processed, "Date processed", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :effective_start_date, "Start Date", class: "text-gray-700 mr-1" %></th>
@@ -27,3 +33,7 @@
     </th>
   </tr>
 </thead>
+
+<div id="sort-loading-indicator" class="hidden fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50">
+  <div class="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-blue-500"></div>
+</div

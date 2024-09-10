@@ -221,6 +221,18 @@ class OrderSheetsController < ApplicationController
     end
   end
 
+  def update_progress
+    @order_sheet = OrderSheet.find(params[:id])
+    if @order_sheet.update(order_sheet_params)
+      flash.now[:notice] = "Progress updated successfully"
+    else
+      flash.now[:alert] = "Failed to update progress"
+    end
+    respond_to do |format|
+      format.turbo_stream
+    end
+  end
+
   private
 
   def reset_session_variables
