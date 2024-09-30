@@ -1,6 +1,8 @@
 <%= content_for :title, "Order Sheets ##{@order_sheet.id}" %>
 <%= turbo_stream_from @order_sheet %>
 
+<div id="flash"></div>
+
 <div class="container px-4 mx-auto my-8">
   <div class="overflow-hidden bg-white shadow sm:rounded-lg">
     <div class="px-2 py-5 sm:px-6">

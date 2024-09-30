@@ -64,14 +64,52 @@ class OrderSheetsController < ApplicationController
   end
 
   def single_sheet_pdf
-    pdf = CombinePDF.new
-    html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-    grover_pdf = Grover.new(html, format: "A4")
-    pdf << CombinePDF.parse(grover_pdf.to_pdf)
-    respond_to do |format|
-      format.pdf do
-        send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment"
+    begin
+      id = params[:id]
+      Rails.logger.info "Received ID: #{id.inspect}"
+      
+      @order_sheet = OrderSheet.find(id)
+      Rails.logger.info "Found OrderSheet: #{@order_sheet.inspect}"
+      
+      pdf = CombinePDF.new
+      html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
+      Rails.logger.info "HTML rendered successfully"
+      Rails.logger.info "HTML content (first 500 chars): #{html[0..500]}"
+      
+      grover_options = { format: "A4", timeout: 120000 }
+      Rails.logger.info "Grover options: #{grover_options.inspect}"
+      
+      grover_pdf = nil
+      begin
+        grover_pdf = Grover.new(html, **grover_options)
+        Rails.logger.info "Grover instance created successfully"
+      rescue => e
+        Rails.logger.error "Error creating Grover instance: #{e.class} - #{e.message}"
+        Rails.logger.error e.backtrace.join("\n")
+        raise
       end
+      
+      pdf_content = grover_pdf.to_pdf
+      Rails.logger.info "PDF generated successfully"
+      
+      pdf << CombinePDF.parse(pdf_content)
+      
+      respond_to do |format|
+        format.pdf do
+          send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment", filename: "OrderSheet-#{@order_sheet.id}.pdf"
+        end
+      end
+    rescue ActiveRecord::RecordNotFound
+      Rails.logger.error "Order sheet not found for ID: #{id.inspect}"
+      render json: { error: 'Order sheet not found' }, status: :not_found
+    rescue ArgumentError => e
+      Rails.logger.error "ArgumentError in single_sheet_pdf: #{e.message}"
+      Rails.logger.error e.backtrace.join("\n")
+      render json: { error: 'An error occurred while initializing PDF generation' }, status: :internal_server_error
+    rescue StandardError => e
+      Rails.logger.error "Error in single_sheet_pdf: #{e.class} - #{e.message}"
+      Rails.logger.error e.backtrace.join("\n")
+      render json: { error: 'An error occurred while generating the PDF' }, status: :internal_server_error
     end
   end
 

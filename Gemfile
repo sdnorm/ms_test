@@ -87,7 +87,7 @@ eval_gemfile "Gemfile.jumpstart"
 # gem "strong_migrations", "~> 0.7.6"
 
 # gem "grover"
-gem 'grover', github: 'sdnorm/grover', branch: 'main'
+gem "grover" # , github: 'sdnorm/grover', branch: 'main'
 gem "combine_pdf"
 
 gem "paper_trail"
