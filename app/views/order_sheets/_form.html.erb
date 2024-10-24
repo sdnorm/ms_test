@@ -237,11 +237,23 @@
               <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5"></div>
               <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
                 <dt class="text-sm font-medium leading-6 text-gray-900">
+                  <label for="date-processed" class="block text-sm font-medium text-gray-700">Date Processed</label>
+                </dt>
+                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
+                  <% if order_sheet.new_record? %>
+                    <%= form.date_field :date_processed, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{Date.today}" %>
+                  <% else %>
+                    <%= form.date_field :date_processed, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                  <% end %>
+                </dd>
+              </div>
+              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
+                <dt class="text-sm font-medium leading-6 text-gray-900">
                   <label for="effective-start-date" class="block text-sm font-medium text-gray-700">Effective Start Date</label>
                 </dt>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
                   <% if order_sheet.new_record? %>
-                    <%= form.date_field :effective_start_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{(Date.today + 1.month).at_beginning_of_month}" %>
+                    <%= form.date_field :effective_start_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{Date.today.next_month.beginning_of_month}" %>
                   <% else %>
                     <%= form.date_field :effective_start_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
                   <% end %>
@@ -253,21 +265,9 @@
                 </dt>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
                   <% if order_sheet.new_record? %>
-                    <%= form.date_field :effective_end_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{(Date.today + 1.month).at_end_of_month}" %>
+                    <%= form.date_field :effective_end_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{Date.today.next_month.end_of_month}" %>
                   <% else %>
                     <%= form.date_field :effective_end_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
-                  <% end %>
-                </dd>
-              </div>
-              <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
-                <dt class="text-sm font-medium leading-6 text-gray-900">
-                  <label for="date-processed" class="block text-sm font-medium text-gray-700">Date Processed</label>
-                </dt>
-                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <% if order_sheet.new_record? %>
-                    <%= form.date_field :date_processed, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{Date.today}" %>
-                  <% else %>
-                    <%= form.date_field :date_processed, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
                   <% end %>
                 </dd>
               </div>
