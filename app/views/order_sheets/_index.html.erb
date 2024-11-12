@@ -40,9 +40,11 @@
             <%= f.text_field :start_date,
               data: {
                 action: "change->order-sheets#search",
-              }, placeholder: "Select date start", class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
+              }, 
+              placeholder: "Select date start", 
+              class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
               style: "border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem;",
-              value: session[:start_date] %>
+              value: session[:start_date].present? ? Time.zone.parse(session[:start_date]).strftime("%Y-%m-%d") : nil %>
           </div>
           <div>
             <span class="mx-2 text-gray-500">to</span>
@@ -54,9 +56,11 @@
             <%= f.text_field :end_date,
               data: {
                 action: "change->order-sheets#search",
-              }, placeholder: "Select date end", class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
+              }, 
+              placeholder: "Select date end", 
+              class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
               style: "border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem;",
-              value: session[:end_date] %>
+              value: session[:end_date].present? ? Time.zone.parse(session[:end_date]).strftime("%Y-%m-%d") : nil %>
           </div>
           <div class="relative ml-0 md:ml-3">
             <%= f.submit "Search", class: "btn btn-primary btn-outline" %>

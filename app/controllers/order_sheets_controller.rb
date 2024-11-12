@@ -13,6 +13,18 @@ class OrderSheetsController < ApplicationController
   def index
     reset_session_variables if params[:clear]
 
+    # Store dates in session
+    session[:start_date] = params[:start_date].presence || session[:start_date]
+    session[:end_date] = params[:end_date].presence || session[:end_date]
+    
+    if session[:start_date].present?
+      session[:start_date] = Time.zone.parse(session[:start_date]).beginning_of_day.strftime("%Y-%m-%d")
+    end
+    
+    if session[:end_date].present?
+      session[:end_date] = Time.zone.parse(session[:end_date]).end_of_day.strftime("%Y-%m-%d")
+    end
+
     @order_sheets = OrderSheet.all
     @order_sheets = order_sheets_service
     @type = session[:type]
