@@ -44,5 +44,10 @@ module JumpstartApp
     # config.active_storage.variant_processor = :mini_magick
 
     config.middleware.use Grover::Middleware unless Rails.env.development?
+
+    # Set default timezone for ActiveRecord to Pacific Time
+    config.active_record.default_timezone = :local
+    config.time_zone = "Central Time (US & Canada)"
+    # config.time_zone = "Pacific Time (US & Canada)"
   end
 end
