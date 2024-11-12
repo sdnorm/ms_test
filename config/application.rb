@@ -45,8 +45,7 @@ module JumpstartApp
 
     config.middleware.use Grover::Middleware unless Rails.env.development?
 
-    # Remove or comment out these lines to use Rails default UTC handling
     # config.active_record.default_timezone = :local
-    # config.time_zone = "Central Time (US & Canada)"
+    config.time_zone = "Central Time (US & Canada)"
   end
 end

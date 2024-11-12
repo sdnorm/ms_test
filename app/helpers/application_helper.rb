@@ -120,7 +120,8 @@ module ApplicationHelper
   end
 
   def mdy_date_format date
-    date.strftime("%m/%d/%y")
+    # make this convert the time to Central Time
+    date.in_time_zone("UTC").strftime("%m/%d/%y")
   end
 
   def to_hide_or_not_budget_type_dropdown(dropdown_for_budget, choosen_budget)

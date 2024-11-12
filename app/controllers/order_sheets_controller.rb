@@ -17,12 +17,12 @@ class OrderSheetsController < ApplicationController
     session[:start_date] = params[:start_date].presence || session[:start_date]
     session[:end_date] = params[:end_date].presence || session[:end_date]
     
-    if session[:start_date].present?
-      session[:start_date] = Time.zone.parse(session[:start_date]).beginning_of_day.strftime("%Y-%m-%d")
+    if params[:start_date].present?
+      session[:start_date] = Time.zone.parse(params[:start_date]).beginning_of_day.in_time_zone("Pacific Time (US & Canada)").iso8601
     end
     
-    if session[:end_date].present?
-      session[:end_date] = Time.zone.parse(session[:end_date]).end_of_day.strftime("%Y-%m-%d")
+    if params[:end_date].present?
+      session[:end_date] = Time.zone.parse(params[:end_date]).end_of_day.in_time_zone("Pacific Time (US & Canada)").iso8601
     end
 
     @order_sheets = OrderSheet.all
