@@ -31,36 +31,53 @@ module Searchable
     end
 
     def scope_by_date
-      return @scope unless session[:start_date].present? && session[:end_date].present?
-
-      start_date = Date.strptime(session[:start_date], "%m/%d/%Y")
-      end_date = Date.strptime(session[:end_date], "%m/%d/%Y")
-      return @scope if start_date > end_date
-
-      start_date_beginning_of_day = start_date.noon.in_time_zone(account_user.time_zone).beginning_of_day
-      end_date_end_of_day = end_date.noon.in_time_zone(account_user.time_zone).end_of_day
-
-      @scope.overlapping_date_range(start_date_beginning_of_day.utc, end_date_end_of_day.utc)
+      return @scope unless @session[:start_date].present? || @session[:end_date].present?
+      
+      begin
+        if @session[:start_date].present? && @session[:end_date].present?
+          start_date = Time.zone.strptime(@session[:start_date], "%m/%d/%Y").beginning_of_day
+          end_date = Time.zone.strptime(@session[:end_date], "%m/%d/%Y").end_of_day
+          
+          @scope.where(
+            "effective_start_date BETWEEN ? AND ? OR effective_end_date BETWEEN ? AND ? OR (effective_start_date <= ? AND effective_end_date >= ?)",
+            start_date, end_date,
+            start_date, end_date,
+            start_date, end_date
+          )
+        elsif @session[:start_date].present?
+          start_date = Time.zone.strptime(@session[:start_date], "%m/%d/%Y").beginning_of_day
+          @scope.where("effective_start_date >= ?", start_date)
+        elsif @session[:end_date].present?
+          end_date = Time.zone.strptime(@session[:end_date], "%m/%d/%Y").end_of_day
+          @scope.where("effective_end_date <= ?", end_date)
+        else
+          @scope
+        end
+      rescue ArgumentError => e
+        Rails.logger.error "Date parsing error in scope_by_date: #{e.message}"
+        Rails.logger.error "start_date: #{@session[:start_date]}, end_date: #{@session[:end_date]}"
+        @scope
+      end
     end
 
     def scope_by_type
-      # Make non-base the default scope
-      case session[:type]
-      when "base"
-        scope_by_current_account_user.base_budgets(true)
-      when "non_base"
-        avods = scope_by_current_account_user.avods
-        externals = scope_by_current_account_user.externals
-        both_avods_and_externals = avods + externals
-        scope_by_current_account_user.base_budgets(false).excluding(both_avods_and_externals)
-      when "avod"
-        scope_by_current_account_user.avods
-      when "external"
-        scope_by_current_account_user.externals
-      when "all"
-        scope_by_current_account_user
-      else
-        scope_by_current_account_user.base_budgets(false)
+      return @scope unless @session[:type].present?
+
+      begin
+        type = @session[:type]
+        case type
+        when "pending"
+          @scope.where(status: "pending")
+        when "approved"
+          @scope.where(status: "approved")
+        when "rejected"
+          @scope.where(status: "rejected")
+        else
+          @scope
+        end
+      rescue => e
+        Rails.logger.error "Error in scope_by_type: #{e.message}"
+        @scope
       end
     end
 
