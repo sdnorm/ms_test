@@ -61,24 +61,46 @@ module Searchable
     end
 
     def scope_by_type
-      return @scope unless @session[:type].present?
-
-      begin
-        type = @session[:type]
-        case type
-        when "pending"
-          @scope.where(status: "pending")
-        when "approved"
-          @scope.where(status: "approved")
-        when "rejected"
-          @scope.where(status: "rejected")
-        else
-          @scope
-        end
-      rescue => e
-        Rails.logger.error "Error in scope_by_type: #{e.message}"
-        @scope
+      # Make non-base the default scope
+      case session[:type]
+      when "base"
+        scope_by_current_account_user.base_budgets(true)
+      when "non_base"
+        avods = scope_by_current_account_user.avods
+        externals = scope_by_current_account_user.externals
+        both_avods_and_externals = avods + externals
+        scope_by_current_account_user.base_budgets(false).excluding(both_avods_and_externals)
+      when "avod"
+        scope_by_current_account_user.avods
+      when "external"
+        scope_by_current_account_user.externals
+      when "all"
+        scope_by_current_account_user
+      else
+        scope_by_current_account_user.base_budgets(false)
       end
+      # return @scope unless @session[:type].present?
+
+      # begin
+      #   type = @session[:type]
+      #   case type
+      #   when "non_base"
+      #     @scope.where.not(base_budget: true)
+      #   when "base"
+      #     @scope.where(base_budget: true)
+      #   when "avod"
+      #     @scope.where(budget_type: "avod")
+      #   when "external"
+      #     @scope.where(budget_type: "external")
+      #   when "all"
+      #     @scope
+      #   else
+      #     @scope
+      #   end
+      # rescue => e
+      #   Rails.logger.error "Error in scope_by_type: #{e.message}"
+      #   @scope
+      # end
     end
 
     def scope_by_media_property

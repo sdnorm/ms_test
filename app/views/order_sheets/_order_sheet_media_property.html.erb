@@ -4,9 +4,9 @@
   <fieldset class="mb-4 sm:col-span-3">
     <div class="mt-1">
       <%= ff.select :media_property_id,
-                    options_from_collection_for_select(media_properties, :id, :name, order_sheet_media_property.media_property_id),
-                    { include_blank: "Select Media Property" },
-                    { class: 'form-control block rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm' } %>
+        options_from_collection_for_select(MediaProperty.all.order(:name), :id, :name, order_sheet_media_property.media_property_id),
+        { include_blank: "Select Media Property" },
+        { class: 'form-control block rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm' } %>
       <%= ff.hidden_field :id unless order_sheet_media_property.new_record? %>
     </div>
   </fieldset>
