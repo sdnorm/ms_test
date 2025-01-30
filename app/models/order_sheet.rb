@@ -341,6 +341,18 @@ class OrderSheet < ApplicationRecord
     cloned.order_sheet_media_properties = order_sheet_media_properties.map(&:dup)
     cloned
   end
+
+  def dup_for_cloning
+    cloned = dup
+    cloned.name = "Copy of #{name}"
+    cloned.date_processed = Date.current
+    cloned.effective_start_date = Date.current.next_month.beginning_of_month
+    cloned.effective_end_date = Date.current.next_month.end_of_month
+    cloned.status = nil
+    cloned.progress = nil
+    cloned.order_sheet_media_properties = order_sheet_media_properties.map(&:dup)
+    cloned
+  end
 end
 
 # rubocop:enable Metrics/ClassLength
