@@ -1,7 +1,7 @@
 class OrderSheetsController < ApplicationController
   require "csv"
   before_action :set_session, only: :index
-  before_action :set_order_sheet, only: [:show, :edit, :update, :destroy, :single_sheet_pdf]
+  before_action :set_order_sheet, only: [:show, :edit, :update, :destroy, :single_sheet_pdf, :show_pdf]
   before_action :set_media_properties, only: [:new, :create, :edit, :order_sheet_media_property_field]
   before_action :set_paper_trail_whodunnit
 
@@ -11,47 +11,50 @@ class OrderSheetsController < ApplicationController
 
   # GET /order_sheets
   def index
+    Rails.logger.info "Entering index method"
     reset_session_variables if params[:clear]
 
-    # Store dates in session
+    flash.now[:alert] = params[:alert] if params[:alert].present?
+
     session[:start_date] = params[:start_date].presence || session[:start_date]
     session[:end_date] = params[:end_date].presence || session[:end_date]
-    
-    # if params[:start_date].present?
-    #   session[:start_date] = Time.zone.parse(params[:start_date]).beginning_of_day.in_time_zone("Pacific Time (US & Canada)").iso8601
-    # end
-    
-    # if params[:end_date].present?
-    #   session[:end_date] = Time.zone.parse(params[:end_date]).end_of_day.in_time_zone("Pacific Time (US & Canada)").iso8601
-    # end
-
-    @order_sheets = OrderSheet.all
-    @order_sheets = order_sheets_service
+    session[:type] = params[:type].presence || session[:type] || "non_base"
     @type = session[:type]
-    @media_property = session[:media_property]
-    @campaign_manager = session[:campaign_manager]
 
+    @order_sheets = order_sheets_service
     @order_sheet_total_budget = @order_sheets.sum(:budget_amount)
     @pagy, @order_sheets = pagy(@order_sheets)
 
     respond_to do |format|
       format.html
+      format.csv do
+        if session[:selected_ids].blank?
+          redirect_to order_sheets_path, alert: "Please select at least one order sheet to generate a CSV."
+          return
+        end
+        csv_data = CSV.generate(headers: true) do |csv|
+          csv << csv_headers
+          order_sheets_for_csv.each do |row|
+            csv << row
+          end
+        end
+        send_data csv_data, filename: "order_sheets-#{date_time}.csv"
+      end
       format.pdf do
+        Rails.logger.info "Starting PDF generation for index"
         authorize OrderSheet, :generate_pdf?
 
-        html = render_to_string(template: "order_sheets/index", layout: "layouts/pdf", formats: [:html], locals: {order_sheets: @order_sheets})
-        # pdf = Grover.new(html, format: "A4")
-        pdf = Grover.new(html, format: "A4", margin: {top: "0px", bottom: "0px", left: "0px", right: "0px"})
-        send_data pdf.to_pdf, filename: format("OrderSheets-%s.pdf", date_time), type: "application/pdf", disposition: "attachment"
-      end
-      format.csv do
-        # Set up headers and data
-        headers = csv_headers
-        data = order_sheets_for_csv
-        csv_data = CsvGenerator.new(headers, data).generate
+        if session[:selected_ids].blank?
+          redirect_to order_sheets_path, alert: "Please select at least one order sheet to generate a PDF."
+          return
+        end
 
-        # Send CSV as a downloadable file
-        render csv: csv_data, :filename => "OrderSheets-#{date_time}.csv", layout: false
+        pdf = generate_index_pdf(@order_sheets)
+        send_data pdf, filename: "OrderSheets-#{date_time}.pdf", type: "application/pdf", disposition: "inline"
+      rescue => e
+        Rails.logger.error "Error generating index PDF: #{e.class} - #{e.message}"
+        Rails.logger.error e.backtrace.join("\n")
+        redirect_to order_sheets_path, alert: "There was an error generating the PDF. Please try again."
       end
     end
   end
@@ -62,67 +65,58 @@ class OrderSheetsController < ApplicationController
       format.html
       format.pdf do
         authorize OrderSheet, :generate_pdf?
-
-        html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-        pdf = Grover.new(html, format: "A4")
-
-        send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment"
-
-        # html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-        # pdf = Grover.new(html, format: "A4", margin: {top: "0px", bottom: "0px", left: "0px", right: "0px"})
-        # send_data pdf.to_pdf, filename: format("OrderSheet-%s-%s.pdf", @order_sheet.name, date_time), type: "application/pdf", disposition: "attachment"
+        pdf = @order_sheet.generate_pdf(current_user)
+        send_data pdf, filename: "order_sheet_#{@order_sheet.id}.pdf", type: "application/pdf", disposition: "inline"
       end
     end
   end
 
   def single_sheet_pdf
+    id = params[:id]
+    Rails.logger.info "Received ID: #{id.inspect}"
+
+    @order_sheet = OrderSheet.find(id)
+    Rails.logger.info "Found OrderSheet: #{@order_sheet.inspect}"
+
+    pdf = CombinePDF.new
+    html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
+    Rails.logger.info "HTML rendered successfully"
+    Rails.logger.info "HTML content (first 500 chars): #{html[0..500]}"
+
+    grover_options = {format: "A4", timeout: 120000}
+    Rails.logger.info "Grover options: #{grover_options.inspect}"
+
+    grover_pdf = nil
     begin
-      id = params[:id]
-      Rails.logger.info "Received ID: #{id.inspect}"
-      
-      @order_sheet = OrderSheet.find(id)
-      Rails.logger.info "Found OrderSheet: #{@order_sheet.inspect}"
-      
-      pdf = CombinePDF.new
-      html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-      Rails.logger.info "HTML rendered successfully"
-      Rails.logger.info "HTML content (first 500 chars): #{html[0..500]}"
-      
-      grover_options = { format: "A4", timeout: 120000 }
-      Rails.logger.info "Grover options: #{grover_options.inspect}"
-      
-      grover_pdf = nil
-      begin
-        grover_pdf = Grover.new(html, **grover_options)
-        Rails.logger.info "Grover instance created successfully"
-      rescue => e
-        Rails.logger.error "Error creating Grover instance: #{e.class} - #{e.message}"
-        Rails.logger.error e.backtrace.join("\n")
-        raise
-      end
-      
-      pdf_content = grover_pdf.to_pdf
-      Rails.logger.info "PDF generated successfully"
-      
-      pdf << CombinePDF.parse(pdf_content)
-      
-      respond_to do |format|
-        format.pdf do
-          send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment", filename: "OrderSheet-#{@order_sheet.id}.pdf"
-        end
-      end
-    rescue ActiveRecord::RecordNotFound
-      Rails.logger.error "Order sheet not found for ID: #{id.inspect}"
-      render json: { error: 'Order sheet not found' }, status: :not_found
-    rescue ArgumentError => e
-      Rails.logger.error "ArgumentError in single_sheet_pdf: #{e.message}"
+      grover_pdf = Grover.new(html, **grover_options)
+      Rails.logger.info "Grover instance created successfully"
+    rescue => e
+      Rails.logger.error "Error creating Grover instance: #{e.class} - #{e.message}"
       Rails.logger.error e.backtrace.join("\n")
-      render json: { error: 'An error occurred while initializing PDF generation' }, status: :internal_server_error
-    rescue StandardError => e
-      Rails.logger.error "Error in single_sheet_pdf: #{e.class} - #{e.message}"
-      Rails.logger.error e.backtrace.join("\n")
-      render json: { error: 'An error occurred while generating the PDF' }, status: :internal_server_error
+      raise
     end
+
+    pdf_content = grover_pdf.to_pdf
+    Rails.logger.info "PDF generated successfully"
+
+    pdf << CombinePDF.parse(pdf_content)
+
+    respond_to do |format|
+      format.pdf do
+        send_data pdf.to_pdf, type: "application/pdf", disposition: "inline", filename: "OrderSheet-#{@order_sheet.id}.pdf"
+      end
+    end
+  rescue ActiveRecord::RecordNotFound
+    Rails.logger.error "Order sheet not found for ID: #{id.inspect}"
+    render json: {error: "Order sheet not found"}, status: :not_found
+  rescue ArgumentError => e
+    Rails.logger.error "ArgumentError in single_sheet_pdf: #{e.message}"
+    Rails.logger.error e.backtrace.join("\n")
+    render json: {error: "An error occurred while initializing PDF generation"}, status: :internal_server_error
+  rescue => e
+    Rails.logger.error "Error in single_sheet_pdf: #{e.class} - #{e.message}"
+    Rails.logger.error e.backtrace.join("\n")
+    render json: {error: "An error occurred while generating the PDF"}, status: :internal_server_error
   end
 
   # GET /order_sheets/new
@@ -223,23 +217,41 @@ class OrderSheetsController < ApplicationController
   end
 
   def generate_pdfs
+    request.format = :pdf
     authorize OrderSheet, :generate_pdf?
 
-    order_sheets = OrderSheet.where(id: session[:selected_ids])
+    Rails.logger.info "Requested formats: #{request.formats}"
 
-    pdf = CombinePDF.new
+    if session[:selected_ids].blank?
+      redirect_to order_sheets_path, alert: "Please select at least one order sheet to generate bulk PDFs."
+      return
+    end
+
+    order_sheets = OrderSheet.where(id: session[:selected_ids])
+    combined_pdf = CombinePDF.new
+
     order_sheets.each do |order_sheet|
-      @order_sheet = order_sheet
-      html = render_to_string(template: "order_sheets/show", layout: "layouts/pdf", formats: [:html], locals: {order_sheet: @order_sheet})
-      grover_pdf = Grover.new(html, format: "A4")
-      pdf << CombinePDF.parse(grover_pdf.to_pdf)
+      pdf_content = order_sheet.generate_pdf(current_user)
+
+      order_sheet.attachments.map do |a|
+        a.blob&.filename.to_s.encode("Windows-1252", invalid: :replace, undef: :replace, replace: "")
+      end
+
+      combined_pdf << CombinePDF.parse(pdf_content)
     end
 
     respond_to do |format|
       format.pdf do
-        send_data pdf.to_pdf, type: "application/pdf", disposition: "attachment"
+        send_data combined_pdf.to_pdf,
+          filename: "bulk_order_sheets.pdf",
+          type: "application/pdf",
+          disposition: "inline"
       end
     end
+  rescue => e
+    Rails.logger.error "Error in generate_pdfs: #{e.class} - #{e.message}"
+    Rails.logger.error e.backtrace.join("\n")
+    redirect_to order_sheets_path, alert: "There was an error generating the PDFs. Please try again."
   end
 
   # This persists all of the un/selected checkboxes by saving it in session
@@ -283,6 +295,46 @@ class OrderSheetsController < ApplicationController
     end
   end
 
+  def show_pdf
+    authorize OrderSheet, :generate_pdf?
+    pdf = @order_sheet.generate_pdf(current_user)
+    send_data pdf, filename: "order_sheet_#{@order_sheet.id}.pdf", type: "application/pdf", disposition: "inline"
+  rescue => e
+    Rails.logger.error "Error generating PDF: #{e.class} - #{e.message}"
+    Rails.logger.error e.backtrace.join("\n")
+    redirect_to order_sheet_path(@order_sheet), alert: "There was an error generating the PDF. Please try again."
+  end
+
+  def dashboard_pdf
+    Rails.logger.info "Starting dashboard PDF generation"
+    authorize OrderSheet, :generate_pdf?
+
+    if session[:selected_ids].blank?
+      redirect_to order_sheets_path, alert: "Please select at least one order sheet to generate a PDF."
+      return
+    end
+
+    # Get the same data as index
+    @order_sheets = order_sheets_service
+    @order_sheet_total_budget = @order_sheets.sum(:budget_amount)
+
+    pdf = generate_index_pdf(@order_sheets)
+    send_data pdf,
+      filename: "OrderSheets-Dashboard-#{date_time}.pdf",
+      type: "application/pdf",
+      disposition: "inline"
+  rescue => e
+    Rails.logger.error "Error generating dashboard PDF: #{e.class} - #{e.message}"
+    Rails.logger.error e.backtrace.join("\n")
+    redirect_to order_sheets_path, alert: "There was an error generating the PDF. Please try again."
+  end
+
+  def check_selected
+    # Make sure we're checking for actual selected IDs, not just the presence of the session key
+    has_selected = session[:selected_ids].present? && session[:selected_ids].any?
+    render json: {has_selected: has_selected}, status: :ok
+  end
+
   private
 
   def reset_session_variables
@@ -300,7 +352,7 @@ class OrderSheetsController < ApplicationController
   end
 
   def session_variables
-    %i[type start_date end_date media_property campaign_manager selected_ids]
+    %i[type start_date end_date media_property campaign_manager geo_target selected_ids]
   end
 
   def csv_headers
@@ -310,21 +362,17 @@ class OrderSheetsController < ApplicationController
   def order_sheets_for_csv
     OrderSheet.where(id: session[:selected_ids]).order(id: :asc).map do |sheet|
       [
-        sheet.id, # Matches "Order Sheet #"
-        sheet.name, # Matches "Name"
-        sheet.budget_amount, # Matches "Budget"
-        sheet.status, # Matches "Status"
-        sheet.progress, # "Progress" is missing in the provided array
-        sheet.date_processed, # Matches "Date Processed"
-        sheet.effective_start_date, # Matches "Start Date"
-        sheet.effective_end_date, # Matches "End Date"
-        sheet.budget_type, # Matches "Budget Type"
-        sheet.general_budget_type, # Matches "General Budget Type", assuming it's the correct field for "Budget Type"
-        sheet.media_type, # Matches "Media Type"
-        sheet.request_type, # Matches "Request Type"
-        sheet.budget_assignment, # Matches "Budget Assignment"
-        sheet.order_sheet_media_properties.first&.media_property&.name, # Matches "Media Property"
-        sheet.geo_target # Matches "Geo Target"
+        sheet.id,
+        sheet.name,
+        sheet.budget_amount,
+        sheet.progress,
+        sheet.date_processed&.strftime("%-m/%-d/%y"),
+        sheet.effective_start_date&.strftime("%-m/%-d/%y"),
+        sheet.effective_end_date&.strftime("%-m/%-d/%y"),
+        sheet.campaign_manager,
+        sheet.geo_target,
+        (sheet.budget_type == "general") ? sheet.general_budget_type : sheet.budget_type&.titleize,
+        sheet.order_sheet_media_properties.first&.media_property&.name
       ]
     end
   end
@@ -390,5 +438,92 @@ class OrderSheetsController < ApplicationController
 
   def order_sheet_status_params
     params.require(:order_sheet).permit(order_sheet_statuses_attributes: [:id, :name])
+  end
+
+  def generate_index_pdf(order_sheets)
+    Rails.logger.info "Starting PDF generation for index"
+    pdf = Prawn::Document.new(page_size: "A4", page_layout: :landscape, margin: 20)
+    pdf.font "Helvetica"
+    pdf.font_size 7
+
+    # Title and total budget
+    pdf.text "Order Sheets Report", size: 14, style: :bold
+    pdf.text "Total Budget: #{ActiveSupport::NumberHelper.number_to_currency(@order_sheet_total_budget)}", size: 10
+    pdf.move_down 10
+
+    # Filter information
+    if session[:start_date].present? || session[:end_date].present? || session[:media_property].present? || session[:campaign_manager].present? || session[:geo_target].present?
+      filters = []
+      filters << "Date Range: #{session[:start_date]} - #{session[:end_date]}" if session[:start_date].present? || session[:end_date].present?
+      filters << "Media Property: #{session[:media_property]}" if session[:media_property].present?
+      filters << "Campaign Manager: #{session[:campaign_manager]}" if session[:campaign_manager].present?
+      filters << "Geo Target: #{session[:geo_target]}" if session[:geo_target].present?
+      pdf.text "Filters: #{filters.join(" | ")}", size: 8
+      pdf.move_down 10
+    end
+
+    # Table headers
+    headers = [
+      "Sheet #",
+      "Name",
+      "Budget",
+      "Progress",
+      "Processed",
+      "Start",
+      "End",
+      "Campaign Manager",
+      "Geo Target",
+      "Budget Type",
+      "Media Property"
+    ]
+
+    # Table data
+    data = [headers]
+    order_sheets.each do |sheet|
+      data << [
+        sheet.id,
+        sheet.name,
+        ActiveSupport::NumberHelper.number_to_currency(sheet.budget_amount),
+        sheet.progress,
+        sheet.date_processed&.strftime("%-m/%-d/%y"),
+        sheet.effective_start_date&.strftime("%-m/%-d/%y"),
+        sheet.effective_end_date&.strftime("%-m/%-d/%y"),
+        sheet.campaign_manager,
+        sheet.geo_target,
+        (sheet.budget_type == "general") ? sheet.general_budget_type : sheet.budget_type&.titleize,
+        sheet.order_sheet_media_properties.first&.media_property&.name
+      ]
+    end
+
+    # Calculate available width (A4 landscape width - margins) # 842 - (2 * 20)
+
+    # Create table with adjusted column widths for landscape
+    pdf.table(data, header: true, cell_style: {size: 7, padding: [2, 2]}) do |t|
+      t.row(0).font_style = :bold
+      t.row(0).background_color = "DDDDDD"
+      t.cells.borders = [:bottom, :top]
+      t.cells.border_width = 0.5
+      t.cells.border_color = "AAAAAA"
+
+      # Adjust column widths to fit within available space
+      t.column(0).width = 40   # Sheet #
+      t.column(1).width = 100  # Name
+      t.column(2).width = 60   # Budget
+      t.column(3).width = 80   # Progress
+      t.column(4).width = 60   # Processed
+      t.column(5).width = 60   # Start
+      t.column(6).width = 60   # End
+      t.column(7).width = 100  # Campaign Manager
+      t.column(8).width = 80   # Geo Target
+      t.column(9).width = 80   # Budget Type
+      t.column(10).width = 80  # Media Property
+    end
+
+    Rails.logger.info "PDF generation completed successfully"
+    pdf.render
+  rescue => e
+    Rails.logger.error "Error in generate_index_pdf: #{e.class} - #{e.message}"
+    Rails.logger.error e.backtrace.join("\n")
+    raise "PDF generation failed: #{e.message}"
   end
 end

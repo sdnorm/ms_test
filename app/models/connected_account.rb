@@ -21,7 +21,7 @@
 #
 
 class ConnectedAccount < ApplicationRecord
-  serialize :auth, JSON
+  # serialize :auth, JSON
 
   encrypts :access_token
   encrypts :access_token_secret
@@ -75,13 +75,13 @@ class ConnectedAccount < ApplicationRecord
 
   private
 
-  def current_token
-    OAuth2::AccessToken.new(
-      strategy.client,
-      access_token,
-      refresh_token: refresh_token
-    )
-  end
+  # def current_token
+  #   OAuth2::AccessToken.new(
+  #     strategy.client,
+  #     access_token,
+  #     refresh_token: refresh_token
+  #   )
+  # end
 
   def strategy
     # First check the Jumpstart providers for credentials
@@ -92,8 +92,8 @@ class ConnectedAccount < ApplicationRecord
 
     OmniAuth::Strategies.const_get(OmniAuth::Utils.camelize(provider).to_s).new(
       nil,
-      provider_config[:public_key], # client id
-      provider_config[:private_key] # client secret
+      provider_config[:client_id],    # Changed from :public_key
+      provider_config[:client_secret] # Changed from :private_key
     )
   end
 end

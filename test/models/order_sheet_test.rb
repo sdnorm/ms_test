@@ -41,6 +41,36 @@
 require "test_helper"
 
 class OrderSheetTest < ActiveSupport::TestCase
+  # test "should duplicate order sheet for cloning" do
+  #   original = create(:order_sheet,
+  #     name: "Original",
+  #     budget_type: "external",
+  #     external_budget_type: "Auto Show",
+  #     status: "approved",
+  #     progress: "in_progress")
+
+  #   cloned = original.dup_for_cloning
+
+  #   assert cloned.new_record?
+  #   assert_equal "Copy of Original", cloned.name
+  #   assert_equal original.budget_type, cloned.budget_type
+  #   assert_equal original.external_budget_type, cloned.external_budget_type
+  #   assert_nil cloned.status
+  #   assert_nil cloned.progress
+  # end
+
+  # test "should reset dates when cloning" do
+  #   original = create(:order_sheet,
+  #     effective_start_date: Date.new(2023, 1, 15),
+  #     effective_end_date: Date.new(2023, 1, 31))
+
+  #   Timecop.freeze(Date.new(2023, 2, 1)) do
+  #     cloned = original.dup_for_cloning
+  #     assert_equal Date.new(2023, 3, 1), cloned.effective_start_date
+  #     assert_equal Date.new(2023, 3, 31), cloned.effective_end_date
+  #   end
+  # end
+
   # test "the truth" do
   #   assert true
   # end

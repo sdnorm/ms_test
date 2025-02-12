@@ -7,9 +7,9 @@ class ApplicationRecord < ActiveRecord::Base
   # Orders results by column and direction
   def self.sort_by_params(column, direction)
     sortable_column = column.presence_in(sortable_columns) || "created_at"
-    
+
     if self == OrderSheet && sortable_column == "media_property"
-      self.sorted_media_properties(direction)
+      sorted_media_properties(direction)
     else
       order(sortable_column => direction)
     end

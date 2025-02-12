@@ -6,9 +6,10 @@ module Searchable
       @scope = scope_by_type
       @scope = scope_by_media_property
       @scope = scope_by_campaign_manager
+      @scope = scope_by_geo_target
       @scope = scope_by_date
       if params[:sort] == "" || params[:sort].nil?
-        sorting_by = "date_processed"
+        sorting_by = "id"
         sort_direction = :desc
       else
         sort_direction = params[:direction]
@@ -32,12 +33,12 @@ module Searchable
 
     def scope_by_date
       return @scope unless @session[:start_date].present? || @session[:end_date].present?
-      
+
       begin
         if @session[:start_date].present? && @session[:end_date].present?
           start_date = Time.zone.strptime(@session[:start_date], "%m/%d/%Y").beginning_of_day
           end_date = Time.zone.strptime(@session[:end_date], "%m/%d/%Y").end_of_day
-          
+
           @scope.where(
             "effective_start_date BETWEEN ? AND ? OR effective_end_date BETWEEN ? AND ? OR (effective_start_date <= ? AND effective_end_date >= ?)",
             start_date, end_date,
@@ -113,6 +114,12 @@ module Searchable
       return @scope if session[:campaign_manager].blank?
 
       @scope.by_campaign_manager(session[:campaign_manager])
+    end
+
+    def scope_by_geo_target
+      return @scope if session[:geo_target].blank?
+
+      @scope.where(geo_target: session[:geo_target])
     end
   end
 end

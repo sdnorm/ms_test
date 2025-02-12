@@ -26,7 +26,7 @@
                 </dd>
               </div>
               <div class="px-4 sm:col-span-1 sm:px-0 pr-0 md:pr-3 pb-5">
-                <dt class="text-sm font-medium leading-6 text-gray-900">®†
+                <dt class="text-sm font-medium leading-6 text-gray-900">
                   <label for="budget-amount" class="block text-sm font-medium text-gray-700">Budget Amount</label>
                 </dt>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
@@ -90,55 +90,77 @@
                 <dt class="text-sm font-medium leading-6 text-gray-900">
                   <label for="budget-type" class="block text-sm font-medium text-gray-700">Budget Type</label>
                 </dt>
-                <div class="space-y-6 bg-white" data-controller='radio-button'>
+                <div class="space-y-6 bg-white" data-controller="radio-button">
                   <div>
                     <div class="mx-auto text-sm font-medium text-gray-70">
                       <div>
-                        <%= radio_button("order_sheet", "budget_type", "general", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "general_budget_types"}) %> General
-                        <%= field_set_tag nil, id: 'general_budget_types', class: "mb-3 #{to_hide_or_not_budget_type_dropdown('general', order_sheet.budget_type)}", disabled: @general_budget_selected, data: {radio_button_target: "fieldset"} do %>
+                        <%= radio_button("order_sheet", "budget_type", "general", 
+                            checked: order_sheet.budget_type == "general",
+                            data: {
+                              action: "click->radio-button#selectFieldset"
+                            }) %> General
+                        
+                        <%= field_set_tag nil, 
+                            id: 'general_budget_types', 
+                            class: "mb-3 #{order_sheet.budget_type == 'general' ? '' : 'hidden'}", 
+                            disabled: order_sheet.budget_type != 'general',
+                            data: { radio_button_target: "fieldset" } do %>
                           <div class="input-group input-group-static mb-2 mt-1">
                             <dt class="text-sm font-medium leading-6 text-gray-900">
                               <%= form.label :general_budget_type, class: "block text-sm font-medium text-gray-700" %>
                             </dt>
                             <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                              <%= form.select(:general_budget_type,options_for_select(
-                                [
-                                  "TDA Sales",
-                                  "Conquest",
-                                  "Net New Media",
-                                  "Parts & Service",
-                                  "TCUV",
-                                  "Hyperlocal"
-                                ],
-                                order_sheet.general_budget_type),
-                                include_blank: true,
-                                class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                              <%= form.select :general_budget_type,
+                                  options_for_select([
+                                    "TDA Sales",
+                                    "Conquest",
+                                    "Net New Media",
+                                    "Parts & Service",
+                                    "TCUV",
+                                    "Hyperlocal"
+                                  ], order_sheet.general_budget_type),
+                                  { include_blank: true },
+                                  { class: "block w-full rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" } %>
                             </dd>
                           </div>
                         <% end %>
                       </div>
+
                       <div class="mt-5">
-                        <%= radio_button("order_sheet", "budget_type", "external", data: {action: "click->radio-button#selectFieldset", radio_button_fieldset_param: "external_budget_types"}) %> External
-                        <%= field_set_tag nil, id: 'external_budget_types', class: "mb-3 #{to_hide_or_not_budget_type_dropdown('external', order_sheet.budget_type)}", disabled: @external_budget_selected, data: {radio_button_target: "fieldset"} do %>
+                        <%= radio_button("order_sheet", "budget_type", "external", 
+                            checked: order_sheet.budget_type == "external",
+                            data: {
+                              action: "click->radio-button#selectFieldset"
+                            }) %> External
+                        
+                        <%= field_set_tag nil, 
+                            id: 'external_budget_types', 
+                            class: "mb-3 #{order_sheet.budget_type == 'external' ? '' : 'hidden'}", 
+                            disabled: order_sheet.budget_type != 'external',
+                            data: { radio_button_target: "fieldset" } do %>
                           <div class="input-group input-group-static mb-2 mt-1">
                             <%= form.label :external_budget_type %>
-                            <%= form.select(:external_budget_type,options_for_select(
-                              [
-                                "MD State Fair",
-                                "Auto Show",
-                                "Dallas Credit Union",
-                                "MASN"
-                              ],
-                              order_sheet.external_budget_type),
-                              include_blank: true,
-                              class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm") %>
+                            <%= form.select :external_budget_type,
+                                options_for_select([
+                                  "MD State Fair",
+                                  "Auto Show",
+                                  "Dallas Credit Union",
+                                  "MASN"
+                                ], order_sheet.external_budget_type),
+                                { include_blank: true },
+                                { class: "block w-full rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" } %>
                           </div>
                         <% end %>
                       </div>
                     </div>
                   </div>
+
                   <div class="mx-auto text-sm font-medium text-gray-70">
-                    <%= radio_button("order_sheet", "budget_type", "avod", data: {action: "click->radio-button#deselectFieldset", radio_button_fieldset_param: "avod_budget_types"})  %> AVOD
+                    <%= radio_button("order_sheet", "budget_type", "avod", 
+                        checked: order_sheet.budget_type == "avod",
+                        data: {
+                          action: "click->radio-button#deselectFieldset"
+                        }) %> AVOD
                   </div>
                   <hr>
                 </div>
@@ -284,36 +306,57 @@
                   <label class="block text-sm font-medium text-gray-700">Attachment</label>
                 </dt>
 
-                <% if order_sheet.attachments.present? %>
-                  <% order_sheet.attachments.each do |attachment| %>
-                    <div class="my-3 pb-3 border-b border-gray-100 grid grid-cols-1 md:grid-cols-3 items-center">
-                      <div>
-                        <svg class="h-5 w-5 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M15.621 4.379a3 3 0 00-4.242 0l-7 7a3 3 0 004.241 4.243h.001l.497-.5a.75.75 0 011.064 1.057l-.498.501-.002.002a4.5 4.5 0 01-6.364-6.364l7-7a4.5 4.5 0 016.368 6.36l-3.455 3.553A2.625 2.625 0 119.52 9.52l3.45-3.451a.75.75 0 111.061 1.06l-3.45 3.451a1.125 1.125 0 001.587 1.595l3.454-3.553a3 3 0 000-4.242z" clip-rule="evenodd" />
+                <%# Show existing attachments preview %>
+                <div class="mb-4">
+                  <% if order_sheet.attachments.present? %>
+                    <% order_sheet.attachments.each do |attachment| %>
+                      <div class="mt-4 flex items-center justify-between text-sm border-b border-gray-100 pb-3">
+                        <div class="flex items-center gap-2">
+                          <svg class="h-5 w-5 flex-shrink-0 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M15.621 4.379a3 3 0 00-4.242 0l-7 7a3 3 0 004.241 4.243h.001l.497-.5a.75.75 0 011.064 1.057l-.498.501-.002.002a4.5 4.5 0 01-6.364-6.364l7-7a4.5 4.5 0 016.368 6.36l-3.455 3.553A2.625 2.625 0 119.52 9.52l3.45-3.451a.75.75 0 111.061 1.06l-3.45 3.451a1.125 1.125 0 001.587 1.595l3.454-3.553a3 3 0 000-4.242z" clip-rule="evenodd" />
+                          </svg>
+                          <span class="text-sm text-gray-700"><%= attachment.blob&.filename.to_s %></span>
+                        </div>
+                        <div>
+                          <%= link_to 'Remove', 
+                              order_sheet_delete_attachment_path(order_sheet_id: order_sheet.id, id: attachment.id), 
+                              method: :post, 
+                              data: { 
+                                turbo_method: :post,
+                                turbo_confirm: 'Are you sure you want to delete this attachment?' 
+                              }, 
+                              class: "text-red-600 hover:text-red-900" %>
+                        </div>
                       </div>
-                      <div class="flex items-center">
-                        <span class="text-xs"><%= attachment.blob&.filename.to_s %></span>
-                      </div>
-                      <div class="flex justify-end">
-                        <%= link_to 'Delete', order_sheet_delete_attachment_path(order_sheet_id: order_sheet.id, id: attachment.id), method: :post, data: { confirm: 'Are you sure you want to delete this attachment?' }, class: "text-red-600 hover:text-red-900" %>
-                      </div>
-                    </div>
+                    <% end %>
                   <% end %>
-                <% end %>
+                </div>
 
+                <%# Dropzone area %>
                 <div class="col-span-full">
-                  <div class="dropzone dropzone-default dz-clickable" data-controller="dropzone" data-dropzone-max-file-size="2" data-dropzone-max-files="5">
+                  <div class="dropzone dropzone-default dz-clickable" data-controller="dropzone">
                     <div class="mt-2 flex justify-center rounded-lg border border-dashed border-gray-900/25 px-6 py-10">
                       <div class="text-center">
                         <svg class="mx-auto h-12 w-12 text-gray-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                           <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0021 18v-1.94l-2.69-2.689a1.5 1.5 0 00-2.12 0l-.88.879.97.97a.75.75 0 11-1.06 1.06l-5.16-5.159a1.5 1.5 0 00-2.12 0L3 16.061zm10.125-7.81a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0z" clip-rule="evenodd" />
                         </svg>
-                        <div class="mt-4 flex text-sm leading-6 text-gray-600">
-                          <label for="file-upload" class="relative cursor-pointer rounded-md bg-white font-semibold text-indigo-600 focus-within:outline-none focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 hover:text-indigo-500">
-                            <span class="dropzone-msg-desc mb-3">Drop & Drag files (or click here) to upload an attachment</span>
-                            <%= form.file_field :attachments, direct_upload: true, multiple: true, data: { target: 'dropzone.input' } %>
-                          </label>
+                        <%= form.file_field :attachments,
+                              direct_upload: true,
+                              multiple: true,
+                              id: "file-upload",
+                              class: "hidden",
+                              data: { 
+                                dropzone_target: "input",
+                                action: "change->dropzone#handleFiles",
+                                direct_upload_url: rails_direct_uploads_path
+                              } %>
+                        <div data-action="click->dropzone#open" class="cursor-pointer">
+                          <span class="relative font-semibold text-indigo-600 hover:text-indigo-500">Upload a file</span>
+                          <span class="text-gray-600"> or drag and drop</span>
                         </div>
+                        
+                        <%# Container for new file previews %>
+                        <div class="dropzone-previews mt-4"></div>
                       </div>
                     </div>
                   </div>

@@ -17,10 +17,12 @@
     <td class="px-3 py-0 text-sm text-gray-500">
       <%= order_sheet.name.to_s.truncate(55) %>
     </td>
-    <td class="whitespace-nowrap text-right px-3 text-sm text-gray-500">
+    <td class="whitespace-nowrap px-3 text-sm text-gray-500">
       <%= number_to_currency(order_sheet.budget_amount) %>
     </td>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
+    <%
+=begin%>
+ <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
       <div id="order_sheet_status_<%= order_sheet.id %>">
         <div data-controller="modal">
           <button data-action="click->modal#open" 
@@ -42,8 +44,10 @@
           </dialog>
         </div>
       </div>
-    </td>
-    <td class="whitespace-nowrap text-right px-3 text-sm text-gray-500">
+    </td> 
+<%
+=end%>
+    <td class="whitespace-nowrap px-3 text-sm text-gray-500">
       <%= render "progress", order_sheet: order_sheet %>
     </td>
     <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">

@@ -45,10 +45,7 @@
           </div>
           <div>
             <% pdfs_data = { controller: "pdf", action: "click->pdf#singlePdf", pdf_target: "btn", pdf_sheet_value: "#{@order_sheet.id}" } %>
-            <%= link_to "", class: "btn btn-small btn-primary btn-outline hide_on_pdf", data: pdfs_data do %>
-              Generate PDF
-              <%= render_svg("icons/spinner", id: "pdf-spinner", styles: "animate-spin h-4 w-4 ml-2 hidden") %>
-            <% end %>
+            <%= link_to "Generate PDF", show_pdf_order_sheet_path(@order_sheet), class: "btn btn-small btn-primary btn-outline hide_on_pdf", target: "_blank" %>
           </div>
         </div>
       </div>

@@ -47,13 +47,13 @@ module Admin
       @order_sheet = OrderSheet.find(params[:id])
       if @order_sheet.update(order_sheet_status_params)
         respond_to do |format|
-          format.html { redirect_to admin_order_sheet_path(@order_sheet), notice: 'Order sheet status was successfully updated.' }
+          format.html { redirect_to admin_order_sheet_path(@order_sheet), notice: "Order sheet status was successfully updated." }
           format.turbo_stream
         end
       else
         respond_to do |format|
           format.html { render :edit }
-          format.turbo_stream { render turbo_stream: turbo_stream.replace(@order_sheet, partial: "admin/order_sheets/status_update_form", locals: { order_sheet: @order_sheet }) }
+          format.turbo_stream { render turbo_stream: turbo_stream.replace(@order_sheet, partial: "admin/order_sheets/status_update_form", locals: {order_sheet: @order_sheet}) }
         end
       end
     end

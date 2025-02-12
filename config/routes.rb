@@ -21,7 +21,7 @@ Rails.application.routes.draw do
         resource :impersonate, module: :user
       end
       resources :connected_accounts
-      resources :order_sheets do 
+      resources :order_sheets do
         member do
           patch :update_status
         end
@@ -160,7 +160,9 @@ Rails.application.routes.draw do
       post "delete_attachment/:id", to: "order_sheets#delete_attachment", as: :delete_attachment
       collection do
         post :selected_checkboxes
-        post :generate_pdfs
+        get :generate_pdfs
+        get :dashboard_pdf
+        get :check_selected
         post :single_sheet_pdf
         get "order_sheet_request_type_field"
         get "order_sheet_media_type_field"
@@ -169,6 +171,7 @@ Rails.application.routes.draw do
       member do
         patch :update_status
         patch :update_progress
+        get :show_pdf
       end
     end
     resources :categories

@@ -5,42 +5,31 @@ export default class extends Controller {
   // static values = { message: String};
   static targets = ["fieldset"]
 
+  connect() {
+    // Enable the fieldset that matches the currently selected radio button
+    const selectedRadio = document.querySelector('input[name="order_sheet[budget_type]"]:checked')
+    if (selectedRadio) {
+      this.enableMatchingFieldset(selectedRadio.value)
+    }
+  }
+
   selectFieldset(event) {
-    // disable all fieldsets, only enable the current one
-    // add to selector classes for 'input like' divs that you want to disable.
-    const selectedFieldset = event.params.fieldset
-    console.log(selectedFieldset)
-    this.fieldsetTargets.forEach( fs => {
-      if (fs.id == selectedFieldset) {
-        fs.disabled = false
-        fs.classList.toggle('hidden')
-        fs.querySelector('option:not(:empty)').selected = true
-        fs.querySelectorAll('input').forEach(so => {so.disabled = false })
-        fs.querySelectorAll('.selected-option', 'div.input-group').forEach(so => {so.classList.remove('disabled') })
-      } else {
-        fs.disabled = true
-        if (!fs.classList.contains('hidden')) { fs.classList.toggle('hidden') }
-        fs.querySelector('option:empty').selected = true
-        fs.querySelectorAll('input').forEach(so => {so.disabled = true })
-        fs.querySelectorAll('input').forEach(so => {so.value = "" })
-        fs.querySelectorAll('.selected-option').forEach(so => {so.classList.add('disabled')})
-      }
+    this.enableMatchingFieldset(event.target.value)
+  }
+
+  deselectFieldset() {
+    // Disable all fieldsets when AVOD is selected
+    this.fieldsetTargets.forEach(fieldset => {
+      fieldset.disabled = true
+      fieldset.classList.add("hidden")
     })
   }
 
-  deselectFieldset(event) {
-    // disable all fieldsets, only enable the current one
-    // add to selector classes for 'input like' divs that you want to disable.
-    const selectedFieldset = event.params.fieldset
-    this.fieldsetTargets.forEach( fs => {
-      if (fs.id != selectedFieldset) {
-        fs.disabled = true
-        if (!fs.classList.contains('hidden')) { fs.classList.toggle('hidden') }
-        fs.querySelectorAll('input').forEach(so => {so.disabled = true })
-        fs.querySelectorAll('input').forEach(so => {so.value = "" })
-        fs.querySelectorAll('.selected-option').forEach(so => {so.classList.add('disabled')})
-        fs.querySelector('#order_sheet_general_budget_type').value = ""
-      }
+  enableMatchingFieldset(value) {
+    this.fieldsetTargets.forEach(fieldset => {
+      const shouldEnable = fieldset.id === `${value}_budget_types`
+      fieldset.disabled = !shouldEnable
+      fieldset.classList.toggle("hidden", !shouldEnable)
     })
   }
 }

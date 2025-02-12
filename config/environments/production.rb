@@ -122,4 +122,15 @@ Rails.application.configure do
   # in a proc. See guides for an example.
   # config.active_record.shard_selector = { lock: true }
   # config.active_record.shard_resolver = ->(request) { Tenant.find_by!(host: request.host).shard }
+
+  # Set default value for perform_deliveries
+  config.action_mailer.perform_deliveries = true
+
+  puts "SKIP_EMAILS value: #{ENV["SKIP_EMAILS"].inspect}"  # Debug line
+
+  # Then override if SKIP_EMAILS is true
+  if ENV["SKIP_EMAILS"].to_s == "true"
+    puts "Disabling email deliveries"  # Debug line
+    config.action_mailer.perform_deliveries = false
+  end
 end

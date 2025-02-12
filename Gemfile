@@ -1,10 +1,10 @@
 source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby "~> 3.2"
+ruby "~> 3.3.7"
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem "rails", "~> 7.0.8"
+gem "rails", "~> 7.2.2.1"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails", ">= 3.4.1"
@@ -48,7 +48,7 @@ group :development, :test do
   # gem "pry-rails"
   gem "debug", "~> 1.9"
 
-  gem "annotate", github: "excid3/annotate_models", branch: "rails7"
+  # gem "annotate", github: "excid3/annotate_models", branch: "rails7"
   gem "letter_opener_web", "~> 3.0"
   gem "standard", require: false
   gem "erb_lint", require: false

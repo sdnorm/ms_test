@@ -12,9 +12,13 @@
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
       <%= sortable order_sheets, :budget_amount, "Budget", class: "text-gray-700 mr-1" %>
     </th>
-    <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
+    <%
+=begin%>
+ <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
       <%= sortable order_sheets, :status, "Status", class: "text-gray-700 mr-1" %>
-    </th>
+    </th> 
+<%
+=end%>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :status, "Progress", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :date_processed, "Date processed", class: "text-gray-700 mr-1" %></th>
     <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900"><%= sortable order_sheets, :effective_start_date, "Start Date", class: "text-gray-700 mr-1" %></th>

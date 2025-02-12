@@ -8,17 +8,12 @@
         <%  pdf_params = { format: :pdf, type: session[:type], start_date: session[:start_date], end_date: session[:end_date] } %>
         <%  csv_params = { format: :csv, type: session[:type], start_date: session[:start_date], end_date: session[:end_date] } %>
 
-
-        <%= link_to "Generate PDF", order_sheets_path(pdf_params), method: :get, class: "btn btn-small btn-primary btn-outline" if policy(:order_sheet).generate_pdf? %>
+        <%= link_to "Generate Dashboard PDF", dashboard_pdf_order_sheets_path(pdf_params), class: "btn btn-small btn-primary btn-outline", data: { action: "click->order-sheets#downloadPdf" } %>
         <% if policy(:order_sheet).generate_pdf? %>
-          <% pdfs_data = { controller: "pdf", action: "click->pdf#bulkGenerate", pdf_target: "btn" } %>
-          <%= link_to "", class: "btn btn-small btn-primary btn-outline", data: pdfs_data do %>
-            Generate Bulk PDFs
-            <%= render_svg("icons/spinner", id: "pdf-spinner", styles: "animate-spin h-4 w-4 ml-2 hidden") %>
-          <% end %>
+          <%= link_to "Generate Bulk PDFs", generate_pdfs_order_sheets_path(format: :pdf), class: "btn btn-small btn-primary btn-outline", data: { action: "click->order-sheets#downloadPdf" } %>
         <% end %>
 
-        <%= link_to "Generate CSV", order_sheets_path(csv_params), class: "btn btn-small btn-primary btn-outline", method: :get %>
+        <%= link_to "Generate CSV", order_sheets_path(csv_params), class: "btn btn-small btn-primary btn-outline", data: { action: "click->order-sheets#downloadCsv" } %>
       </div>
       <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
         <%= link_to t("shared.scaffold.new.title", model: "Order Sheet"), new_order_sheet_path, class: "btn btn-primary", target: "_top" %>
@@ -27,10 +22,13 @@
     <%= form_with url: order_sheets_path, class: 'form', method: :get, data: { turbo_frame: "order_sheets", turbo_action: "advance", target: "order-sheets.form", order_sheets_target: "form" } do |f| %>
       <div class="flex flex-wrap items-center mt-3 justify-start">
         <div class="mb-1 mr-3">
-          <%= f.select :media_property, MediaProperty.all.map{ |mp| [mp.name, mp.id]}, include_blank: "Select a Media Property", selected: @media_property %>
+          <%= f.select :media_property, MediaProperty.all.map{ |mp| [mp.name, mp.id]}, include_blank: "Select a Media Property", selected: session[:media_property] %>
         </div>
         <div class="mb-1 mr-3">
-          <%= f.select :campaign_manager, OrderSheet::CAMPAIGN_MANAGERS, include_blank: "Select a Campaign Manager", selected: @campaign_manager %>
+          <%= f.select :campaign_manager, OrderSheet::CAMPAIGN_MANAGERS, include_blank: "Select a Campaign Manager", selected: session[:campaign_manager] %>
+        </div>
+        <div class="mb-1 mr-3">
+          <%= f.select :geo_target, OrderSheet.distinct.pluck(:geo_target).compact.sort, include_blank: "Select a Geo Target", selected: session[:geo_target] %>
         </div>
         <div date-rangepicker class="flex flex-wrap items-center">
           <div class="relative">
@@ -88,7 +86,7 @@
                   <li class="mr-1 <%= 'tab-active' if @type == 'external' %>" data-tabs-target="tab" data-action="">
                     <%= link_to "External Budget", root_path(type: :external), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                   </li>
-                  <% if current_user.admin? || current_user.email == "aherndon@pivnet.net" || current_user.email == "jpivec@pivnet.net" %>
+                  <% if current_user.admin? || current_user.email == "aherndon@pivnet.net" || current_user.email == "jpivec@pivnet.net" || current_user.email == "super@admin.com" %>
                     <li class="mr-1 <%= 'tab-active' if @type == 'all' %>" data-tabs-target="tab" data-action="">
                       <%= link_to "All", root_path(type: :all), data: { turbo_frame: 'order-sheets', turbo_action: 'advance' }, class: "inline-block py-2 px-4 text-primary hover:text-blue-800 font-semibold no-underline" %>
                     </li>

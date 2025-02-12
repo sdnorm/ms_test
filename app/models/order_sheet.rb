@@ -126,7 +126,7 @@ class OrderSheet < ApplicationRecord
     )
   }
 
-  def self.sorted_media_properties(name_order = 'ASC')
+  def self.sorted_media_properties(name_order = "ASC")
     joins(:media_properties)
       .order("media_properties.name #{name_order}")
   end
@@ -273,6 +273,51 @@ class OrderSheet < ApplicationRecord
     end
   end
 
+  def generate_pdf(user)
+    Prawn::Document.new do |pdf|
+      pdf.font "Helvetica"
+
+      pdf.text "Order Sheet ##{id}", size: 20, style: :bold
+      pdf.move_down 10
+      pdf.text "<b>Name:</b> #{name}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Media Type:</b> #{media_type&.titleize}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Request Type:</b> #{request_type&.titleize}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Budget Amount:</b> #{ActiveSupport::NumberHelper.number_to_currency(budget_amount)}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Effective Start Date:</b> #{effective_start_date.strftime("%m/%d/%Y")}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Effective End Date:</b> #{effective_end_date.strftime("%m/%d/%Y")}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Date Processed:</b> #{date_processed.strftime("%m/%d/%Y")}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Notes:</b> #{notes}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Campaign Manager:</b> #{campaign_manager}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Base Budget:</b> #{base_budget}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Budget Type:</b> #{budget_type&.titleize}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Geo Target:</b> #{geo_target}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Submitted By:</b> #{order_sheet_statuses.where(name: "submitted").last&.submittor&.name}", inline_format: true
+      pdf.move_down 5
+      pdf.text "<b>Progress:</b> #{progress}", inline_format: true if user.admin?
+      pdf.move_down 5
+      sanitized_attachments = attachments.map do |a|
+        a.blob&.filename.to_s.encode("Windows-1252", invalid: :replace, undef: :replace, replace: "")
+      end
+      pdf.text "<b>Attachments:</b> #{sanitized_attachments.join(", ")}", inline_format: true
+    end.render
+  end
+
+  def self.sortable_columns
+    column_names + ["media_property"]
+  end
+
   private
 
   def general_budget_type_presence
@@ -285,8 +330,16 @@ class OrderSheet < ApplicationRecord
     self.general_budget = true if budget_type == "general"
   end
 
-  def self.sortable_columns
-    column_names + ['media_property']
+  def dup_for_cloning
+    cloned = dup
+    cloned.name = "Copy of #{name}"
+    cloned.date_processed = Date.current
+    cloned.effective_start_date = Date.current.next_month.beginning_of_month
+    cloned.effective_end_date = Date.current.next_month.end_of_month
+    cloned.status = nil
+    cloned.progress = nil
+    cloned.order_sheet_media_properties = order_sheet_media_properties.map(&:dup)
+    cloned
   end
 end
 

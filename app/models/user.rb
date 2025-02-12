@@ -50,7 +50,7 @@
 class User < ApplicationRecord
   include ActionText::Attachable
   include PgSearch::Model
-  include TwoFactorAuthentication
+  # include TwoFactorAuthentication
   include UserAccounts
   include UserAgreements
 
