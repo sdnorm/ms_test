@@ -16,43 +16,117 @@ as well as a link to its edit page.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Show
 %>
 
+<%# User Show Page %>
+
 <% content_for(:title) { t("administrate.actions.show_resource", name: page.page_title) } %>
 
-<header class="main-content__header" role="banner">
-  <h1 class="main-content__page-title">
-    <%= content_for(:title) %>
-  </h1>
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+  <%# Header %>
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-2xl font-bold text-gray-900">
+      <%= page.resource.email %>
+    </h1>
 
-  <div>
-    <%= button_to "Login As", admin_user_impersonate_path(page.resource), method: :post, form_class: "inline-block", class: "button" %>
+    <div class="flex gap-3">
+      <%= button_to "Login As", 
+          admin_user_impersonate_path(page.resource), 
+          method: :post, 
+          class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
 
-    <%= link_to(
-      t("administrate.actions.edit_resource", name: page.page_title),
-      [:edit, namespace, page.resource],
-      class: "button",
-    ) if accessible_action?(page.resource, :edit) %>
+      <%= link_to t("administrate.actions.edit_resource", name: page.page_title),
+          [:edit, namespace, page.resource],
+          class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" if accessible_action?(page.resource, :edit) %>
 
-    <%= link_to(
-      t("administrate.actions.destroy"),
-      [namespace, page.resource],
-      class: "button button--danger",
-      data: { turbo_method: :delete, turbo_confirm: t("administrate.actions.confirm") }
-    ) if accessible_action?(page.resource, :destroy) %>
+      <%= link_to t("administrate.actions.destroy"),
+          [namespace, page.resource],
+          class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500",
+          data: { turbo_method: :delete, turbo_confirm: t("administrate.actions.confirm") } if accessible_action?(page.resource, :destroy) %>
+    </div>
   </div>
-</header>
 
-<section class="main-content__body">
-  <dl>
-    <% page.attributes.each do |attribute| %>
-      <dt class="attribute-label" id="<%= attribute.name %>">
-      <%= t(
-        "helpers.label.#{resource_name}.#{attribute.name}",
-        default: page.resource.class.human_attribute_name(attribute.name),
-      ) %>
-      </dt>
+  <%# Main Content %>
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-lg leading-6 font-medium text-gray-900">User Information</h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500">Personal details and account information.</p>
+    </div>
 
-      <dd class="attribute-data attribute-data--<%= attribute.html_class %>"
-          ><%= render_field attribute, page: page %></dd>
-    <% end %>
-  </dl>
-</section>
+    <div class="border-t border-gray-200">
+      <dl>
+        <% user = page.resource %>
+        
+        <%# Basic Information %>
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Email</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= user.email %></dd>
+        </div>
+
+        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Name</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= user.name %></dd>
+        </div>
+
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Admin Status</dt>
+          <dd class="mt-1 text-sm sm:mt-0 sm:col-span-2">
+            <span class="<%= user.admin? ? 'text-green-600' : 'text-red-600' %>">
+              <%= user.admin? ? 'Yes' : 'No' %>
+            </span>
+          </dd>
+        </div>
+
+        <%# Account Information %>
+        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Time Zone</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= user.time_zone || 'Not set' %></dd>
+        </div>
+
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Accounts</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+            <div class="space-y-1">
+              <% user.accounts.each do |account| %>
+                <%= link_to account.name, [:admin, account], class: "text-indigo-600 hover:text-indigo-900" %>
+              <% end %>
+            </div>
+          </dd>
+        </div>
+
+        <%# Timestamps %>
+        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Created At</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+            <%= user.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+          </dd>
+        </div>
+
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Last Updated</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+            <%= user.updated_at.strftime("%B %d, %Y at %I:%M %p") %>
+          </dd>
+        </div>
+
+        <%# Terms Acceptance %>
+        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Terms Accepted</dt>
+          <dd class="mt-1 text-sm sm:mt-0 sm:col-span-2">
+            <span class="<%= user.accepted_terms_at.present? ? 'text-green-600' : 'text-red-600' %>">
+              <%= user.accepted_terms_at.present? ? user.accepted_terms_at.strftime("%B %d, %Y") : 'Not accepted' %>
+            </span>
+          </dd>
+        </div>
+
+        <%# Avatar %>
+        <% if user.respond_to?(:avatar) && user.avatar.attached? %>
+          <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-500">Avatar</dt>
+            <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+              <%= image_tag user.avatar, class: "h-12 w-12 rounded-full" if user.avatar.image? %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+</div>
