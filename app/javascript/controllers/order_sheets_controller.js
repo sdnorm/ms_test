@@ -3,7 +3,9 @@ import { Controller } from '@hotwired/stimulus'
 export default class extends Controller {
   static targets = ["form"]
 
-  connect() {}
+  connect() {
+    // No need for special dropdown handling
+  }
 
   search() {
     Rails.fire(this.formTarget, "submit")

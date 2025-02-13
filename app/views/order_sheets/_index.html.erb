@@ -22,13 +22,13 @@
     <%= form_with url: order_sheets_path, class: 'form', method: :get, data: { turbo_frame: "order_sheets", turbo_action: "advance", target: "order-sheets.form", order_sheets_target: "form" } do |f| %>
       <div class="flex flex-wrap items-center mt-3 justify-start">
         <div class="mb-1 mr-3">
-          <%= f.select :media_property, MediaProperty.all.map{ |mp| [mp.name, mp.id]}, include_blank: "Select a Media Property", selected: session[:media_property] %>
+          <%= f.select :media_property, MediaProperty.all.map{ |mp| [mp.name, mp.id]}, { include_blank: "Media Property", selected: session[:media_property] }, { class: "select-input" } %>
         </div>
         <div class="mb-1 mr-3">
-          <%= f.select :campaign_manager, OrderSheet::CAMPAIGN_MANAGERS, include_blank: "Select a Campaign Manager", selected: session[:campaign_manager] %>
+          <%= f.select :campaign_manager, OrderSheet::CAMPAIGN_MANAGERS, { include_blank: "Campaign Manager", selected: session[:campaign_manager] }, { class: "select-input" } %>
         </div>
         <div class="mb-1 mr-3">
-          <%= f.select :geo_target, OrderSheet.distinct.pluck(:geo_target).compact.sort, include_blank: "Select a Geo Target", selected: session[:geo_target] %>
+          <%= f.select :geo_target, OrderSheet.distinct.pluck(:geo_target).compact.sort, { include_blank: "Geo Target", selected: session[:geo_target] }, { class: "select-input" } %>
         </div>
         <div date-rangepicker class="flex flex-wrap items-center">
           <div class="relative">
@@ -39,7 +39,7 @@
               data: {
                 action: "change->order-sheets#search"
               }, 
-              placeholder: "Select date start", 
+              placeholder: "Start Date", 
               class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
               style: "border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem;",
               value: session[:start_date] %>
@@ -55,7 +55,7 @@
               data: {
                 action: "change->order-sheets#search"
               }, 
-              placeholder: "Select date end", 
+              placeholder: "End Date", 
               class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500",
               style: "border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem;",
               value: session[:end_date] %>

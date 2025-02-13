@@ -89,3 +89,14 @@ input:checked + .slider:before {
 .dz-default.dz-message {
   display: none;
 }
+
+.select-input {
+  @apply bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5;
+  width: 12rem;
+}
+
+/* Style for the select options */
+select.select-input option {
+  width: auto;
+  max-width: none;
+}
