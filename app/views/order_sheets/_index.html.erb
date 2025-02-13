@@ -22,13 +22,13 @@
     <%= form_with url: order_sheets_path, class: 'form', method: :get, data: { turbo_frame: "order_sheets", turbo_action: "advance", target: "order-sheets.form", order_sheets_target: "form" } do |f| %>
       <div class="flex flex-wrap items-center mt-3 justify-start">
         <div class="mb-1 mr-3">
-          <%= f.select :media_property, MediaProperty.all.map{ |mp| [mp.name, mp.id]}, { include_blank: "Media Property", selected: session[:media_property] }, { class: "select-input" } %>
+          <%= f.select :media_property, MediaProperty.all.map{ |mp| [mp.name, mp.id]}, { include_blank: "Media Property", selected: session[:media_property] }, { class: "select-input bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5" } %>
         </div>
         <div class="mb-1 mr-3">
-          <%= f.select :campaign_manager, OrderSheet::CAMPAIGN_MANAGERS, { include_blank: "Campaign Manager", selected: session[:campaign_manager] }, { class: "select-input" } %>
+          <%= f.select :campaign_manager, OrderSheet::CAMPAIGN_MANAGERS, { include_blank: "Campaign Manager", selected: session[:campaign_manager] }, { class: "select-input bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5" } %>
         </div>
         <div class="mb-1 mr-3">
-          <%= f.select :geo_target, OrderSheet.distinct.pluck(:geo_target).compact.sort, { include_blank: "Geo Target", selected: session[:geo_target] }, { class: "select-input" } %>
+          <%= f.select :geo_target, OrderSheet.distinct.pluck(:geo_target).compact.sort, { include_blank: "Geo Target", selected: session[:geo_target] }, { class: "select-input bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5" } %>
         </div>
         <div date-rangepicker class="flex flex-wrap items-center">
           <div class="relative">
