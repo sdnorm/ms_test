@@ -48,6 +48,12 @@ export default class extends Controller {
     event.preventDefault();
     const url = event.currentTarget.href;
     
+    // If it's a dashboard PDF, open it directly without checking for selected sheets
+    if (url.includes('dashboard_pdf')) {
+      window.open(url, '_blank');
+      return;
+    }
+    
     try {
       const response = await fetch('/order_sheets/check_selected', {
         method: 'GET',

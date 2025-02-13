@@ -309,11 +309,6 @@ class OrderSheetsController < ApplicationController
     Rails.logger.info "Starting dashboard PDF generation"
     authorize OrderSheet, :generate_pdf?
 
-    if session[:selected_ids].blank?
-      redirect_to order_sheets_path, alert: "Please select at least one order sheet to generate a PDF."
-      return
-    end
-
     # Get the same data as index
     @order_sheets = order_sheets_service
     @order_sheet_total_budget = @order_sheets.sum(:budget_amount)
