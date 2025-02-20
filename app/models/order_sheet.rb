@@ -241,17 +241,12 @@ class OrderSheet < ApplicationRecord
       pdf.text "<b>Budget Amount:</b> #{ActiveSupport::NumberHelper.number_to_currency(budget_amount)}", inline_format: true
       pdf.move_down 5
 
-      # Store dates in Eastern Time, preserving the original date regardless of the time component
-      eastern_time = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
-      start_date = effective_start_date.in_time_zone(eastern_time).beginning_of_day
-      end_date = effective_end_date.in_time_zone(eastern_time).end_of_day
-      processed_date = date_processed.in_time_zone(eastern_time).beginning_of_day
-
-      pdf.text "<b>Effective Start Date:</b> #{start_date.strftime("%-m/%-d/%y")}", inline_format: true
+      # Format dates consistently using the same approach as mdy_date_format helper
+      pdf.text "<b>Effective Start Date:</b> #{effective_start_date.in_time_zone("UTC").strftime("%-m/%-d/%y")}", inline_format: true
       pdf.move_down 5
-      pdf.text "<b>Effective End Date:</b> #{end_date.strftime("%-m/%-d/%y")}", inline_format: true
+      pdf.text "<b>Effective End Date:</b> #{effective_end_date.in_time_zone("UTC").strftime("%-m/%-d/%y")}", inline_format: true
       pdf.move_down 5
-      pdf.text "<b>Date Processed:</b> #{processed_date.strftime("%-m/%-d/%y")}", inline_format: true
+      pdf.text "<b>Date Processed:</b> #{date_processed.in_time_zone("UTC").strftime("%-m/%-d/%y")}", inline_format: true
       pdf.move_down 5
       pdf.text "<b>Notes:</b> #{notes}", inline_format: true
       pdf.move_down 5
@@ -282,20 +277,20 @@ class OrderSheet < ApplicationRecord
     cloned = dup
     cloned.name = "Copy of #{name}"
 
-    # Use Eastern Time consistently
-    eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
-    today = Time.current.in_time_zone(eastern_tz).beginning_of_day
+    # Set dates using UTC for consistency with mdy_date_format helper
+    today = Time.current.in_time_zone("UTC").beginning_of_day
+    next_month = today.next_month
 
-    # Set processed date in Eastern Time
+    # Set processed date
     cloned.date_processed = today
 
-    # Calculate next month dates ensuring timezone consistency
-    next_month = today.next_month
-    cloned.effective_start_date = next_month.beginning_of_month.in_time_zone(eastern_tz)
-    cloned.effective_end_date = next_month.end_of_month.in_time_zone(eastern_tz).end_of_day
+    # Set effective dates to next month
+    cloned.effective_start_date = next_month.beginning_of_month
+    cloned.effective_end_date = next_month.end_of_month
 
     cloned.status = nil
     cloned.progress = nil
+    
     # Copy over budget-related attributes
     cloned.budget_type = budget_type
     cloned.general_budget_type = general_budget_type if budget_type == "general"
@@ -305,7 +300,19 @@ class OrderSheet < ApplicationRecord
   end
 
   # Add callbacks to ensure dates are always stored consistently
-  before_save :normalize_dates
+  before_validation :normalize_dates
+  validate :validate_date_times
+
+  # Class method to fix existing records
+  def self.fix_all_dates!
+    OrderSheet.find_each do |sheet|
+      # Convert all dates to UTC midnight for consistency with mdy_date_format helper
+      sheet.effective_start_date = sheet.effective_start_date.in_time_zone("UTC").beginning_of_day
+      sheet.effective_end_date = sheet.effective_end_date.in_time_zone("UTC").end_of_day
+      sheet.date_processed = sheet.date_processed.in_time_zone("UTC").beginning_of_day
+      sheet.save(validate: false)
+    end
+  end
 
   private
 
@@ -320,12 +327,28 @@ class OrderSheet < ApplicationRecord
   end
 
   def normalize_dates
+    return unless effective_start_date && effective_end_date && date_processed
+
+    # Convert all dates to UTC for consistency with mdy_date_format helper
+    self.effective_start_date = effective_start_date.in_time_zone("UTC").beginning_of_day
+    self.effective_end_date = effective_end_date.in_time_zone("UTC").end_of_day
+    self.date_processed = date_processed.in_time_zone("UTC").beginning_of_day
+  end
+
+  def validate_date_times
     eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
     
-    # Ensure dates are stored at consistent times in Eastern Time
-    self.effective_start_date = effective_start_date.in_time_zone(eastern_tz).beginning_of_day if effective_start_date
-    self.effective_end_date = effective_end_date.in_time_zone(eastern_tz).end_of_day if effective_end_date
-    self.date_processed = date_processed.in_time_zone(eastern_tz).beginning_of_day if date_processed
+    if effective_start_date && effective_start_date.in_time_zone(eastern_tz).hour != 0
+      errors.add(:effective_start_date, "must be set to midnight Eastern Time")
+    end
+
+    if effective_end_date && effective_end_date.in_time_zone(eastern_tz).hour != 23
+      errors.add(:effective_end_date, "must be set to 11:59 PM Eastern Time")
+    end
+
+    if date_processed && date_processed.in_time_zone(eastern_tz).hour != 0
+      errors.add(:date_processed, "must be set to midnight Eastern Time")
+    end
   end
 end
 
