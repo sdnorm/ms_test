@@ -9,7 +9,7 @@ Bundler.require(*Rails.groups)
 require "jumpstart"
 require "grover"
 
-module JumpstartApp
+module MediaSheets
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.0
@@ -46,6 +46,6 @@ module JumpstartApp
     config.middleware.use Grover::Middleware unless Rails.env.development?
 
     # config.active_record.default_timezone = :local
-    config.time_zone = "Central Time (US & Canada)"
+    config.time_zone = "Eastern Time (US & Canada)"
   end
 end
