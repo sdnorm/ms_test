@@ -240,13 +240,13 @@ class OrderSheet < ApplicationRecord
       pdf.move_down 5
       pdf.text "<b>Budget Amount:</b> #{ActiveSupport::NumberHelper.number_to_currency(budget_amount)}", inline_format: true
       pdf.move_down 5
-      
+
       # Format dates consistently in Eastern Time
-      eastern_time = ActiveSupport::TimeZone['Eastern Time (US & Canada)']
+      eastern_time = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
       start_date = effective_start_date.in_time_zone(eastern_time)
       end_date = effective_end_date.in_time_zone(eastern_time)
       processed_date = date_processed.in_time_zone(eastern_time)
-      
+
       pdf.text "<b>Effective Start Date:</b> #{start_date.strftime("%-m/%-d/%y")}", inline_format: true
       pdf.move_down 5
       pdf.text "<b>Effective End Date:</b> #{end_date.strftime("%-m/%-d/%y")}", inline_format: true
@@ -281,19 +281,19 @@ class OrderSheet < ApplicationRecord
   def dup_for_cloning
     cloned = dup
     cloned.name = "Copy of #{name}"
-    
+
     # Use Eastern Time consistently
-    eastern_tz = ActiveSupport::TimeZone['Eastern Time (US & Canada)']
+    eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
     today = Time.current.in_time_zone(eastern_tz)
-    
+
     # Set processed date in Eastern Time
     cloned.date_processed = today.beginning_of_day
-    
+
     # Calculate next month dates ensuring timezone consistency
     next_month = today.next_month
     cloned.effective_start_date = next_month.beginning_of_month.beginning_of_day
     cloned.effective_end_date = next_month.end_of_month.end_of_day.change(hour: 23, min: 59, sec: 59)
-    
+
     cloned.status = nil
     cloned.progress = nil
     # Copy over budget-related attributes
