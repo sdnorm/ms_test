@@ -137,54 +137,18 @@ class OrderSheet < ApplicationRecord
     self.avod_budget = true if budget_type == "avod"
   end
 
-  # enum status: {
-  #   submitted: 0,
-  #   approved: 1,
-  #   completed: 2,
-  #   pending: 3,
-  #   rejected: 4
-  # }
+  enum :status, [:submitted, :approved, :expired, :archived, :active]
 
-  enum status: {
-    submitted: 0,
-    approved: 1,
-    expired: 2, # out of date
-    archived: 3, # rejected
-    active: 4
-  }
+  enum :request_type, [:additional_media, :net_new_media]
 
-  enum request_type: {
-    additional_media: 0,
-    net_new_media: 1
-  }
+  enum :budget_type, [:general, :avod, :external]
 
-  enum budget_type: {
-    general: 0,
-    avod: 1,
-    external: 3
-  }
-
-  enum budget_amount_type: {
-    net: 0,
-    gross: 1
-  }, _suffix: :budget_amount
-
-  # after_create :after_create_actions
-  # after_update :after_update_actions
+  enum :budget_amount_type, [:net, :gross], suffix: true
 
   def after_create_actions
     create_order_sheet_status_record
     notify_admin_created
     notify_user_created
-  end
-
-  def after_update_actions
-    # if status == "approved"
-    #   notify_user_approved_os
-    # else
-    #   notify_admin_updated
-    #   notify_user_updated
-    # end
   end
 
   def create_order_sheet_status_record
@@ -233,9 +197,6 @@ class OrderSheet < ApplicationRecord
     end
 
     def download_attachment(attachment)
-      # temp_download = Tempfile.new
-      # temp_download.binmode
-      # temp_download.write(attachment.download)
       temp_download = Tempfile.new(["attachment", ".tmp"]) # Ensure it creates a Tempfile
       temp_download.binmode
       temp_download.write(attachment.download)
@@ -244,14 +205,6 @@ class OrderSheet < ApplicationRecord
     end
 
     def create_blob_from_attachment(attachment, temp_download)
-      # ActiveStorage::Blob.create_after_upload!(
-      #   io: temp_download,
-      #   filename: attachment.filename,
-      #   content_type: attachment.content_type,
-      #   metadata: nil, # Add any metadata if required
-      #   service_name: :digitalocean_spaces # Specify the DigitalOcean service name
-      # )
-      # Create a new blob and upload the file
       ActiveStorage::Blob.create_and_upload!(
         io: temp_download,
         filename: attachment.filename.to_s,
@@ -287,11 +240,18 @@ class OrderSheet < ApplicationRecord
       pdf.move_down 5
       pdf.text "<b>Budget Amount:</b> #{ActiveSupport::NumberHelper.number_to_currency(budget_amount)}", inline_format: true
       pdf.move_down 5
-      pdf.text "<b>Effective Start Date:</b> #{effective_start_date.strftime("%m/%d/%Y")}", inline_format: true
+
+      # Format dates consistently in Eastern Time
+      eastern_time = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
+      start_date = effective_start_date.in_time_zone(eastern_time)
+      end_date = effective_end_date.in_time_zone(eastern_time)
+      processed_date = date_processed.in_time_zone(eastern_time)
+
+      pdf.text "<b>Effective Start Date:</b> #{start_date.strftime("%-m/%-d/%y")}", inline_format: true
       pdf.move_down 5
-      pdf.text "<b>Effective End Date:</b> #{effective_end_date.strftime("%m/%d/%Y")}", inline_format: true
+      pdf.text "<b>Effective End Date:</b> #{end_date.strftime("%-m/%-d/%y")}", inline_format: true
       pdf.move_down 5
-      pdf.text "<b>Date Processed:</b> #{date_processed.strftime("%m/%d/%Y")}", inline_format: true
+      pdf.text "<b>Date Processed:</b> #{processed_date.strftime("%-m/%-d/%y")}", inline_format: true
       pdf.move_down 5
       pdf.text "<b>Notes:</b> #{notes}", inline_format: true
       pdf.move_down 5
@@ -318,6 +278,32 @@ class OrderSheet < ApplicationRecord
     column_names + ["media_property"]
   end
 
+  def dup_for_cloning
+    cloned = dup
+    cloned.name = "Copy of #{name}"
+
+    # Use Eastern Time consistently
+    eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
+    today = Time.current.in_time_zone(eastern_tz)
+
+    # Set processed date in Eastern Time
+    cloned.date_processed = today.beginning_of_day
+
+    # Calculate next month dates ensuring timezone consistency
+    next_month = today.next_month
+    cloned.effective_start_date = next_month.beginning_of_month.beginning_of_day
+    cloned.effective_end_date = next_month.end_of_month.end_of_day.change(hour: 23, min: 59, sec: 59)
+
+    cloned.status = nil
+    cloned.progress = nil
+    # Copy over budget-related attributes
+    cloned.budget_type = budget_type
+    cloned.general_budget_type = general_budget_type if budget_type == "general"
+    cloned.external_budget_type = external_budget_type if budget_type == "external"
+    cloned.order_sheet_media_properties = order_sheet_media_properties.map(&:dup)
+    cloned
+  end
+
   private
 
   def general_budget_type_presence
@@ -328,18 +314,6 @@ class OrderSheet < ApplicationRecord
 
   def set_general_budget_flag
     self.general_budget = true if budget_type == "general"
-  end
-
-  def dup_for_cloning
-    cloned = dup
-    cloned.name = "Copy of #{name}"
-    cloned.date_processed = Date.current
-    cloned.effective_start_date = Date.current.next_month.beginning_of_month
-    cloned.effective_end_date = Date.current.next_month.end_of_month
-    cloned.status = nil
-    cloned.progress = nil
-    cloned.order_sheet_media_properties = order_sheet_media_properties.map(&:dup)
-    cloned
   end
 end
 

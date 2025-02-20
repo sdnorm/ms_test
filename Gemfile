@@ -93,3 +93,6 @@ gem "combine_pdf"
 gem "paper_trail"
 
 gem "aws-sdk-s3", require: false
+
+# Background job processing
+gem "sidekiq"
