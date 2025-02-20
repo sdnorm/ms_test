@@ -241,11 +241,11 @@ class OrderSheet < ApplicationRecord
       pdf.text "<b>Budget Amount:</b> #{ActiveSupport::NumberHelper.number_to_currency(budget_amount)}", inline_format: true
       pdf.move_down 5
 
-      # Format dates consistently in Eastern Time
+      # Store dates in Eastern Time, preserving the original date regardless of the time component
       eastern_time = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
-      start_date = effective_start_date.in_time_zone(eastern_time)
-      end_date = effective_end_date.in_time_zone(eastern_time)
-      processed_date = date_processed.in_time_zone(eastern_time)
+      start_date = effective_start_date.in_time_zone(eastern_time).beginning_of_day
+      end_date = effective_end_date.in_time_zone(eastern_time).end_of_day
+      processed_date = date_processed.in_time_zone(eastern_time).beginning_of_day
 
       pdf.text "<b>Effective Start Date:</b> #{start_date.strftime("%-m/%-d/%y")}", inline_format: true
       pdf.move_down 5
@@ -284,15 +284,15 @@ class OrderSheet < ApplicationRecord
 
     # Use Eastern Time consistently
     eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
-    today = Time.current.in_time_zone(eastern_tz)
+    today = Time.current.in_time_zone(eastern_tz).beginning_of_day
 
     # Set processed date in Eastern Time
-    cloned.date_processed = today.beginning_of_day
+    cloned.date_processed = today
 
     # Calculate next month dates ensuring timezone consistency
     next_month = today.next_month
-    cloned.effective_start_date = next_month.beginning_of_month.beginning_of_day
-    cloned.effective_end_date = next_month.end_of_month.end_of_day.change(hour: 23, min: 59, sec: 59)
+    cloned.effective_start_date = next_month.beginning_of_month.in_time_zone(eastern_tz)
+    cloned.effective_end_date = next_month.end_of_month.in_time_zone(eastern_tz).end_of_day
 
     cloned.status = nil
     cloned.progress = nil
@@ -304,6 +304,9 @@ class OrderSheet < ApplicationRecord
     cloned
   end
 
+  # Add callbacks to ensure dates are always stored consistently
+  before_save :normalize_dates
+
   private
 
   def general_budget_type_presence
@@ -314,6 +317,15 @@ class OrderSheet < ApplicationRecord
 
   def set_general_budget_flag
     self.general_budget = true if budget_type == "general"
+  end
+
+  def normalize_dates
+    eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
+    
+    # Ensure dates are stored at consistent times in Eastern Time
+    self.effective_start_date = effective_start_date.in_time_zone(eastern_tz).beginning_of_day if effective_start_date
+    self.effective_end_date = effective_end_date.in_time_zone(eastern_tz).end_of_day if effective_end_date
+    self.date_processed = date_processed.in_time_zone(eastern_tz).beginning_of_day if date_processed
   end
 end
 
