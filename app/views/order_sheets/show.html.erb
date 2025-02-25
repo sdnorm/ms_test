@@ -86,7 +86,7 @@
               <dt class="text-sm font-medium leading-6 text-gray-900">Effective start date</dt>
               <% unless @order_sheet.effective_start_date.blank? %>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <%= mdy_date_format @order_sheet.effective_start_date %>
+                  <%= format_date @order_sheet.effective_start_date %>
                 </dd>
               <% end %>
             </div>
@@ -94,7 +94,7 @@
               <dt class="text-sm font-medium leading-6 text-gray-900">Effective end date</dt>
               <% unless @order_sheet.effective_start_date.blank? %>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <%= mdy_date_format @order_sheet.effective_end_date %>
+                  <%= format_date @order_sheet.effective_end_date %>
                 </dd>
               <% end %>
             </div>
@@ -102,7 +102,7 @@
               <dt class="text-sm font-medium leading-6 text-gray-900">Date Processed</dt>
               <% unless @order_sheet.date_processed.blank? %>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
-                  <%= mdy_date_format @order_sheet.date_processed %>
+                  <%= format_date @order_sheet.date_processed %>
                 </dd>
               <% end %>
             </div>

@@ -18,7 +18,7 @@
             <p>
               Process Date:
 							<% unless order_sheet.date_processed == nil%>
-                <time datetime="2020-01-07"><%= mdy_date_format order_sheet.date_processed %></time>
+                <time datetime="2020-01-07"><%= format_date order_sheet.date_processed %></time>
 							<% end %>
 						</p>
           </div>
@@ -29,14 +29,14 @@
             <p>
               Start Date:
 							<% unless order_sheet.effective_start_date == nil%>
-                <time datetime="2020-01-07"><%= mdy_date_format order_sheet.effective_start_date %></time>
+                <time datetime="2020-01-07"><%= format_date order_sheet.effective_start_date %></time>
 							<% end %>
             </p>
             <p>&nbsp-&nbsp</p>
             <p>
               End Date:
 							<% unless order_sheet.effective_end_date == nil%>
-                <time datetime="2020-01-07"><%= mdy_date_format order_sheet.effective_end_date %></time>
+                <time datetime="2020-01-07"><%= format_date order_sheet.effective_end_date %></time>
 							<% end %>
 						</p>
           </div>

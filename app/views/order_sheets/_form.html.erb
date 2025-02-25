@@ -263,9 +263,13 @@
                 </dt>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
                   <% if order_sheet.new_record? %>
-                    <%= form.date_field :date_processed, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{Date.today}" %>
+                    <%= form.date_field :date_processed, 
+                        class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+                        value: format_date(beginning_of_day_eastern, :form) %>
                   <% else %>
-                    <%= form.date_field :date_processed, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                    <%= form.date_field :date_processed, 
+                        class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+                        value: format_date(order_sheet.date_processed, :form) %>
                   <% end %>
                 </dd>
               </div>
@@ -275,9 +279,13 @@
                 </dt>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
                   <% if order_sheet.new_record? %>
-                    <%= form.date_field :effective_start_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{Date.today.next_month.beginning_of_month}" %>
+                    <%= form.date_field :effective_start_date, 
+                        class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+                        value: format_date(next_month_beginning_eastern, :form) %>
                   <% else %>
-                    <%= form.date_field :effective_start_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                    <%= form.date_field :effective_start_date, 
+                        class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+                        value: format_date(order_sheet.effective_start_date, :form) %>
                   <% end %>
                 </dd>
               </div>
@@ -287,9 +295,13 @@
                 </dt>
                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-2">
                   <% if order_sheet.new_record? %>
-                    <%= form.date_field :effective_end_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", value: "#{Date.today.next_month.end_of_month}" %>
+                    <%= form.date_field :effective_end_date, 
+                        class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+                        value: format_date(next_month_end_eastern, :form) %>
                   <% else %>
-                    <%= form.date_field :effective_end_date, class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+                    <%= form.date_field :effective_end_date, 
+                        class: "block w-full flex-1 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",
+                        value: format_date(order_sheet.effective_end_date, :form) %>
                   <% end %>
                 </dd>
               </div>

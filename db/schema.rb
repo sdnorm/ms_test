@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_11_12_191327) do
+ActiveRecord::Schema[7.2].define(version: 2025_02_25_170557) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -249,6 +249,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_12_191327) do
     t.datetime "updated_at", null: false
     t.decimal "budget"
     t.index ["media_property_id"], name: "index_order_sheet_media_properties_on_media_property_id"
+    t.index ["order_sheet_id", "media_property_id"], name: "index_osmp_on_order_sheet_id_and_media_property_id"
     t.index ["order_sheet_id"], name: "index_order_sheet_media_properties_on_order_sheet_id"
   end
 
@@ -306,6 +307,20 @@ ActiveRecord::Schema[7.0].define(version: 2024_11_12_191327) do
     t.integer "budget_amount_type", default: 0
     t.string "progress"
     t.index ["account_id"], name: "index_order_sheets_on_account_id"
+    t.index ["avod_budget"], name: "index_order_sheets_on_avod_budget"
+    t.index ["base_budget", "status"], name: "index_order_sheets_on_base_budget_and_status"
+    t.index ["base_budget"], name: "index_order_sheets_on_base_budget"
+    t.index ["budget_type", "status"], name: "index_order_sheets_on_budget_type_and_status"
+    t.index ["budget_type"], name: "index_order_sheets_on_budget_type"
+    t.index ["campaign_manager"], name: "index_order_sheets_on_campaign_manager"
+    t.index ["date_processed"], name: "index_order_sheets_on_date_processed"
+    t.index ["effective_end_date"], name: "index_order_sheets_on_effective_end_date"
+    t.index ["effective_start_date", "effective_end_date"], name: "idx_on_effective_start_date_effective_end_date_938340a0ce"
+    t.index ["effective_start_date"], name: "index_order_sheets_on_effective_start_date"
+    t.index ["general_budget"], name: "index_order_sheets_on_general_budget"
+    t.index ["geo_target"], name: "index_order_sheets_on_geo_target"
+    t.index ["progress"], name: "index_order_sheets_on_progress"
+    t.index ["status"], name: "index_order_sheets_on_status"
     t.index ["user_id"], name: "index_order_sheets_on_user_id"
   end
 

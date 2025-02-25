@@ -1,4 +1,5 @@
 class OrderSheetsController < ApplicationController
+  include DateFormattable
   require "csv"
   before_action :set_session, only: :index
   before_action :set_order_sheet, only: [:show, :edit, :update, :destroy, :single_sheet_pdf, :show_pdf]
@@ -177,7 +178,7 @@ class OrderSheetsController < ApplicationController
   # PATCH/PUT /order_sheets/1 or /order_sheets/1.json
   def update
     @order_sheet = OrderSheet.find(params[:id])
-    if @order_sheet.update(order_sheet_params)
+    if @order_sheet.update!(order_sheet_params)
       respond_to do |format|
         flash.now[:notice] = "Order sheet was successfully updated."
         format.html { redirect_to @order_sheet, notice: "Order sheet was successfully updated." }
@@ -361,9 +362,9 @@ class OrderSheetsController < ApplicationController
         sheet.name,
         sheet.budget_amount,
         sheet.progress,
-        sheet.date_processed&.in_time_zone("UTC")&.strftime("%-m/%-d/%y"),
-        sheet.effective_start_date&.in_time_zone("UTC")&.strftime("%-m/%-d/%y"),
-        sheet.effective_end_date&.in_time_zone("UTC")&.strftime("%-m/%-d/%y"),
+        format_date(sheet.date_processed),
+        format_date(sheet.effective_start_date),
+        format_date(sheet.effective_end_date),
         sheet.campaign_manager,
         sheet.geo_target,
         (sheet.budget_type == "general") ? sheet.general_budget_type : sheet.budget_type&.titleize,
@@ -480,9 +481,9 @@ class OrderSheetsController < ApplicationController
         sheet.name,
         ActiveSupport::NumberHelper.number_to_currency(sheet.budget_amount),
         sheet.progress,
-        sheet.date_processed&.in_time_zone("UTC")&.strftime("%-m/%-d/%y"),
-        sheet.effective_start_date&.in_time_zone("UTC")&.strftime("%-m/%-d/%y"),
-        sheet.effective_end_date&.in_time_zone("UTC")&.strftime("%-m/%-d/%y"),
+        format_date(sheet.date_processed),
+        format_date(sheet.effective_start_date),
+        format_date(sheet.effective_end_date),
         sheet.campaign_manager,
         sheet.geo_target,
         (sheet.budget_type == "general") ? sheet.general_budget_type : sheet.budget_type&.titleize,

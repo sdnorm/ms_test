@@ -34,9 +34,9 @@
         <td class="px-2 py-2 text-sm"><%= number_to_currency(sheet.budget_amount) %></td>
         <td class="px-2 py-2 text-sm"><%= sheet.status&.titleize %></td>
         <td class="px-2 py-2 text-sm"><%= sheet.progress %></td>
-        <td class="px-2 py-2 text-sm"><%= sheet.date_processed&.strftime('%-m/%-d/%y') %></td>
-        <td class="px-2 py-2 text-sm"><%= sheet.effective_start_date&.strftime('%-m/%-d/%y') %></td>
-        <td class="px-2 py-2 text-sm"><%= sheet.effective_end_date&.strftime('%-m/%-d/%y') %></td>
+        <td class="px-2 py-2 text-sm"><%= format_date(sheet.date_processed) %></td>
+        <td class="px-2 py-2 text-sm"><%= format_date(sheet.effective_start_date) %></td>
+        <td class="px-2 py-2 text-sm"><%= format_date(sheet.effective_end_date) %></td>
       </tr>
     <% end %>
   </tbody>

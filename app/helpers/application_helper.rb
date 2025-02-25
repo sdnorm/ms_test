@@ -1,5 +1,6 @@
 module ApplicationHelper
   include Pagy::Frontend
+  include DateHelper
 
   # Generates button tags for Turbo disable with
   # Preserve opacity-25 opacity-75 during purge
@@ -117,11 +118,6 @@ module ApplicationHelper
 
   def friendly_bool bool
     bool ? "Yes" : "No"
-  end
-
-  def mdy_date_format date
-    # make this convert the time to Central Time
-    date.in_time_zone("UTC").strftime("%m/%d/%y")
   end
 
   def to_hide_or_not_budget_type_dropdown(dropdown_for_budget, choosen_budget)

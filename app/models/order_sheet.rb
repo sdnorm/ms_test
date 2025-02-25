@@ -42,6 +42,11 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class OrderSheet < ApplicationRecord
+  include DateNormalizable
+  include DateFormattable
+
+  normalizes_dates :effective_start_date, :effective_end_date, :date_processed
+
   # Broadcast changes in realtime with Hotwire
   # after_create_commit -> { broadcast_prepend_later_to :order_sheets, partial: "order_sheets/index_table_row", locals: {order_sheet: self} }
   # after_update_commit -> { broadcast_replace_later_to self }
@@ -99,7 +104,7 @@ class OrderSheet < ApplicationRecord
   belongs_to :user, optional: true
   belongs_to :account
 
-  validates_presence_of :name, :budget_type, :budget_amount, :order_sheet_media_properties,
+  validates_presence_of :name, :budget_amount, :order_sheet_media_properties,
     :effective_start_date, :effective_end_date, :date_processed
 
   accepts_nested_attributes_for :order_sheet_media_properties
@@ -241,12 +246,12 @@ class OrderSheet < ApplicationRecord
       pdf.text "<b>Budget Amount:</b> #{ActiveSupport::NumberHelper.number_to_currency(budget_amount)}", inline_format: true
       pdf.move_down 5
 
-      # Format dates consistently using the same approach as mdy_date_format helper
-      pdf.text "<b>Effective Start Date:</b> #{effective_start_date.in_time_zone("UTC").strftime("%-m/%-d/%y")}", inline_format: true
+      # Use the DateFormattable concern's format_date method
+      pdf.text "<b>Effective Start Date:</b> #{format_date(effective_start_date)}", inline_format: true
       pdf.move_down 5
-      pdf.text "<b>Effective End Date:</b> #{effective_end_date.in_time_zone("UTC").strftime("%-m/%-d/%y")}", inline_format: true
+      pdf.text "<b>Effective End Date:</b> #{format_date(effective_end_date)}", inline_format: true
       pdf.move_down 5
-      pdf.text "<b>Date Processed:</b> #{date_processed.in_time_zone("UTC").strftime("%-m/%-d/%y")}", inline_format: true
+      pdf.text "<b>Date Processed:</b> #{format_date(date_processed)}", inline_format: true
       pdf.move_down 5
       pdf.text "<b>Notes:</b> #{notes}", inline_format: true
       pdf.move_down 5
@@ -290,7 +295,7 @@ class OrderSheet < ApplicationRecord
 
     cloned.status = nil
     cloned.progress = nil
-    
+
     # Copy over budget-related attributes
     cloned.budget_type = budget_type
     cloned.general_budget_type = general_budget_type if budget_type == "general"
@@ -299,19 +304,78 @@ class OrderSheet < ApplicationRecord
     cloned
   end
 
-  # Add callbacks to ensure dates are always stored consistently
-  before_validation :normalize_dates
-  validate :validate_date_times
-
   # Class method to fix existing records
   def self.fix_all_dates!
+    Rails.logger.info "Starting to fix dates for all OrderSheets"
+    fixed_count = 0
+
     OrderSheet.find_each do |sheet|
-      # Convert all dates to UTC midnight for consistency with mdy_date_format helper
-      sheet.effective_start_date = sheet.effective_start_date.in_time_zone("UTC").beginning_of_day
-      sheet.effective_end_date = sheet.effective_end_date.in_time_zone("UTC").end_of_day
-      sheet.date_processed = sheet.date_processed.in_time_zone("UTC").beginning_of_day
-      sheet.save(validate: false)
+      Rails.logger.info "Processing OrderSheet ##{sheet.id}"
+      changes_made = false
+
+      # Fix effective_start_date
+      if sheet.effective_start_date.present?
+        # Convert to date in Eastern Time
+        eastern_date = sheet.effective_start_date.in_time_zone("Eastern Time (US & Canada)").to_date
+        # Create a proper midnight time in Eastern Time
+        proper_time = Time.use_zone("Eastern Time (US & Canada)") do
+          Time.zone.local(eastern_date.year, eastern_date.month, eastern_date.day, 0, 0, 0)
+        end
+        # Convert to UTC for storage
+        new_start_date = proper_time.utc
+
+        if sheet.effective_start_date != new_start_date
+          Rails.logger.info "Fixing effective_start_date for OrderSheet ##{sheet.id}: #{sheet.effective_start_date} -> #{new_start_date}"
+          sheet.effective_start_date = new_start_date
+          changes_made = true
+        end
+      end
+
+      # Fix effective_end_date
+      if sheet.effective_end_date.present?
+        # Convert to date in Eastern Time
+        eastern_date = sheet.effective_end_date.in_time_zone("Eastern Time (US & Canada)").to_date
+        # Create a proper end of day time in Eastern Time
+        proper_time = Time.use_zone("Eastern Time (US & Canada)") do
+          Time.zone.local(eastern_date.year, eastern_date.month, eastern_date.day, 23, 59, 59)
+        end
+        # Convert to UTC for storage
+        new_end_date = proper_time.utc
+
+        if sheet.effective_end_date != new_end_date
+          Rails.logger.info "Fixing effective_end_date for OrderSheet ##{sheet.id}: #{sheet.effective_end_date} -> #{new_end_date}"
+          sheet.effective_end_date = new_end_date
+          changes_made = true
+        end
+      end
+
+      # Fix date_processed
+      if sheet.date_processed.present?
+        # Convert to date in Eastern Time
+        eastern_date = sheet.date_processed.in_time_zone("Eastern Time (US & Canada)").to_date
+        # Create a proper midnight time in Eastern Time
+        proper_time = Time.use_zone("Eastern Time (US & Canada)") do
+          Time.zone.local(eastern_date.year, eastern_date.month, eastern_date.day, 0, 0, 0)
+        end
+        # Convert to UTC for storage
+        new_processed_date = proper_time.utc
+
+        if sheet.date_processed != new_processed_date
+          Rails.logger.info "Fixing date_processed for OrderSheet ##{sheet.id}: #{sheet.date_processed} -> #{new_processed_date}"
+          sheet.date_processed = new_processed_date
+          changes_made = true
+        end
+      end
+
+      # Save if changes were made
+      if changes_made
+        sheet.save(validate: false)
+        fixed_count += 1
+      end
     end
+
+    Rails.logger.info "Fixed dates for #{fixed_count} OrderSheets"
+    fixed_count
   end
 
   private
@@ -324,31 +388,6 @@ class OrderSheet < ApplicationRecord
 
   def set_general_budget_flag
     self.general_budget = true if budget_type == "general"
-  end
-
-  def normalize_dates
-    return unless effective_start_date && effective_end_date && date_processed
-
-    # Convert all dates to UTC for consistency with mdy_date_format helper
-    self.effective_start_date = effective_start_date.in_time_zone("UTC").beginning_of_day
-    self.effective_end_date = effective_end_date.in_time_zone("UTC").end_of_day
-    self.date_processed = date_processed.in_time_zone("UTC").beginning_of_day
-  end
-
-  def validate_date_times
-    eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
-    
-    if effective_start_date && effective_start_date.in_time_zone(eastern_tz).hour != 0
-      errors.add(:effective_start_date, "must be set to midnight Eastern Time")
-    end
-
-    if effective_end_date && effective_end_date.in_time_zone(eastern_tz).hour != 23
-      errors.add(:effective_end_date, "must be set to 11:59 PM Eastern Time")
-    end
-
-    if date_processed && date_processed.in_time_zone(eastern_tz).hour != 0
-      errors.add(:date_processed, "must be set to midnight Eastern Time")
-    end
   end
 end
 

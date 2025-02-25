@@ -48,7 +48,7 @@ group :development, :test do
   # gem "pry-rails"
   gem "debug", "~> 1.9"
 
-  # gem "annotate", github: "excid3/annotate_models", branch: "rails7"
+  gem "annotate" # , github: "excid3/annotate_models", branch: "rails7"
   gem "letter_opener_web", "~> 3.0"
   gem "standard", require: false
   gem "erb_lint", require: false
@@ -95,4 +95,4 @@ gem "paper_trail"
 gem "aws-sdk-s3", require: false
 
 # Background job processing
-gem "sidekiq"
+# gem "sidekiq"

@@ -1,7 +1,6 @@
-<div id="<%= dom_id(order_sheet, :index_list_item) %>">
-  <%= turbo_stream_from order_sheet %>
-  <tr id="order_sheet_row_<%= order_sheet.id %>">
-    <td class="whitespace-nowrap py-1 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-3">
+<% cache [order_sheet, 'table_row', order_sheet.updated_at.to_i] do %>
+  <tr id="order_sheet_row_<%= order_sheet.id %>" class="hover:bg-gray-50">
+    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
       <input type="checkbox" data-controller="pdf" data-action="click->pdf#toggleCheckboxState" class="order_sheet_checkbox mr-2" value="<%= order_sheet.id %>" <%= Array.wrap(session[:selected_ids]).include?(order_sheet.id) ? "checked" : "" %> >
       <%= order_sheet.id %>
       <%= link_to order_sheet_path(order_sheet), class: "text-black mx-2", title: "View this order sheet", data: { controller: "tooltip", "tippy-content": "View this order sheet.", "tippy-delay": "0", "tippy-arrow": "true", "tippy-size": "regular", "tippy-animation": "fade" }, target: "_top" do %>
@@ -14,84 +13,58 @@
       <%= attachments_indicator(order_sheet) %>
     </td>
 
-    <td class="px-3 py-0 text-sm text-gray-500 min-w-[300px] w-[300px]">
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <%= order_sheet.name.to_s.truncate(55) %>
     </td>
-    <td class="whitespace-nowrap px-3 text-sm text-gray-500">
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <%= number_to_currency(order_sheet.budget_amount) %>
     </td>
-    <%
-=begin%>
- <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
-      <div id="order_sheet_status_<%= order_sheet.id %>">
-        <div data-controller="modal">
-          <button data-action="click->modal#open" 
-                  class="inline-flex rounded-full <%= status_helper(order_sheet.status) %> px-2 text-sm font-semibold leading-5"
-                  data-controller="tooltip"
-                  data-tippy-content="Edit status"
-                  data-tippy-delay="0"
-                  data-tippy-arrow="true"
-                  data-tippy-size="regular"
-                  data-tippy-animation="fade">
-            <%= order_sheet.status %>
-          </button>
-          <dialog data-modal-target="dialog" class="p-8 rounded-lg backdrop:bg-black/80">
-            <h2 class="text-lg font-semibold mb-4">Update Status for Order Sheet #<%= order_sheet.id %></h2>
-            <% if current_account_user.admin? %>
-              <%= render "status_update_form", order_sheet: order_sheet %>
-            <% end %> 
-            <button autofocus data-action="click->modal#close" class="mt-4 px-2.5 py-1 bg-gray-200 text-gray-800 text-sm rounded">Close</button>
-          </dialog>
-        </div>
-      </div>
-    </td> 
-<%
-=end%>
-    <td class="whitespace-nowrap px-3 text-sm text-gray-500">
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <%= render "progress", order_sheet: order_sheet %>
     </td>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
-      <% unless order_sheet.date_processed == nil%>
-        <time datetime="2020-01-07"><%= mdy_date_format order_sheet.date_processed %></time>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <% unless order_sheet.date_processed.nil? %>
+        <time datetime="<%= order_sheet.date_processed.to_s %>"><%= format_date order_sheet.date_processed %></time>
       <% end %>
     </td>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
-      <% unless order_sheet.effective_start_date == nil%>
-        <time datetime="2020-01-07"><%= mdy_date_format order_sheet.effective_start_date %></time>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <% unless order_sheet.effective_start_date.nil? %>
+        <time datetime="<%= order_sheet.effective_start_date.to_s %>"><%= format_date order_sheet.effective_start_date %></time>
       <% end %>
     </td>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
-      <% unless order_sheet.effective_end_date == nil%>
-        <time datetime="2020-01-07"><%= mdy_date_format order_sheet.effective_end_date %></time>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <% unless order_sheet.effective_end_date.nil? %>
+        <time datetime="<%= order_sheet.effective_end_date.to_s %>"><%= format_date order_sheet.effective_end_date %></time>
       <% end %>
     </td>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <%= order_sheet.campaign_manager %>
     </td>
-    <%
-=begin%>
- <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
-      <%= order_sheet.media_type %>
-    </td>
-<%
-=end%>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <%= order_sheet.geo_target %>
     </td>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <% if order_sheet.budget_type == "general" %>
         <%= order_sheet.general_budget_type %>
       <% elsif order_sheet.budget_type == "external" %>
         <%= order_sheet.external_budget_type %>
       <% else %>
-        <%= order_sheet.budget_type %>
+        <%= order_sheet.budget_type&.titleize %>
       <% end %>
     </td>
-    <td class="whitespace-nowrap px-3 py-0 text-sm text-gray-500">
-      <%= order_sheet.order_sheet_media_properties.first.media_property.name %>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <%= order_sheet.media_type&.titleize %>
     </td>
-    <td class="relative whitespace-nowrap py-0 pl-3 pr-4 text-right text-sm font-medium sm:pr-3">
-      <%= link_to "Edit", edit_order_sheet_path(order_sheet), class: "text-indigo-600 hover:text-indigo-900", target: "_top" %>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <%= order_sheet.request_type&.titleize %>
+    </td>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <% order_sheet.order_sheet_media_properties.first(3).each do |osmp| %>
+        <div class="mb-1"><%= osmp.media_property&.name %></div>
+      <% end %>
+      <% if order_sheet.order_sheet_media_properties.count > 3 %>
+        <div class="text-xs text-gray-500">+<%= order_sheet.order_sheet_media_properties.count - 3 %> more</div>
+      <% end %>
     </td>
   </tr>
-</div>
+<% end %>
