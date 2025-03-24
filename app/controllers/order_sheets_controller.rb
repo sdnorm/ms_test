@@ -159,6 +159,8 @@ class OrderSheetsController < ApplicationController
     # @order_sheet.effective_start_date = Date.strptime(params[:order_sheet][:effective_start_date].to_s, "%m/%d/%Y")
     # @order_sheet.effective_end_date = Date.strptime(params[:order_sheet][:effective_end_date].to_s, "%m/%d/%Y")
 
+    normalize_date_params
+
     @order_sheet.status = 0
     @order_sheet.user = current_user
     @order_sheet.account = current_account
@@ -169,6 +171,8 @@ class OrderSheetsController < ApplicationController
         format.html { redirect_to @order_sheet, notice: "Order sheet was successfully created." }
         format.json { render :show, status: :created, location: @order_sheet }
       else
+        Rails.logger.error "Create failed: #{@order_sheet.errors.full_messages.join(', ')}"
+        flash.now[:alert] = @order_sheet.errors.full_messages.join(', ')
         format.html { render :new, status: :unprocessable_entity, media_properties: @media_properties }
         format.json { render json: @order_sheet.errors, status: :unprocessable_entity, media_properties: @media_properties }
       end
@@ -185,7 +189,9 @@ class OrderSheetsController < ApplicationController
         # format.turbo_stream
       end
     else
-      render :edit
+      Rails.logger.error "Update failed: #{@order_sheet.errors.full_messages.join(', ')}"
+      flash.now[:alert] = @order_sheet.errors.full_messages.join(', ')
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -361,6 +367,7 @@ class OrderSheetsController < ApplicationController
         sheet.id,
         sheet.name,
         sheet.budget_amount,
+        sheet.status_name,
         sheet.progress,
         format_date(sheet.date_processed),
         format_date(sheet.effective_start_date),
@@ -463,14 +470,17 @@ class OrderSheetsController < ApplicationController
       "Sheet #",
       "Name",
       "Budget",
+      "Status",
       "Progress",
       "Processed",
       "Start",
       "End",
-      "Campaign Manager",
-      "Geo Target",
       "Budget Type",
-      "Media Property"
+      "General Budget Type",
+      "Media Type",
+      "Request Type",
+      "Media Property",
+      "Geo Target"
     ]
 
     # Table data
@@ -480,6 +490,7 @@ class OrderSheetsController < ApplicationController
         sheet.id,
         sheet.name,
         ActiveSupport::NumberHelper.number_to_currency(sheet.budget_amount),
+        sheet.status_name,
         sheet.progress,
         format_date(sheet.date_processed),
         format_date(sheet.effective_start_date),
@@ -505,14 +516,17 @@ class OrderSheetsController < ApplicationController
       t.column(0).width = 40   # Sheet #
       t.column(1).width = 100  # Name
       t.column(2).width = 60   # Budget
-      t.column(3).width = 80   # Progress
-      t.column(4).width = 60   # Processed
-      t.column(5).width = 60   # Start
-      t.column(6).width = 60   # End
-      t.column(7).width = 100  # Campaign Manager
-      t.column(8).width = 80   # Geo Target
-      t.column(9).width = 80   # Budget Type
-      t.column(10).width = 80  # Media Property
+      t.column(3).width = 50   # Status
+      t.column(4).width = 50   # Progress
+      t.column(5).width = 50   # Processed
+      t.column(6).width = 50   # Start
+      t.column(7).width = 50   # End
+      t.column(8).width = 60   # Budget Type
+      t.column(9).width = 60   # General Budget Type
+      t.column(10).width = 60  # Media Type
+      t.column(11).width = 60  # Request Type
+      t.column(12).width = 80  # Media Property
+      t.column(13).width = 60  # Geo Target
     end
 
     Rails.logger.info "PDF generation completed successfully"
@@ -521,5 +535,39 @@ class OrderSheetsController < ApplicationController
     Rails.logger.error "Error in generate_index_pdf: #{e.class} - #{e.message}"
     Rails.logger.error e.backtrace.join("\n")
     raise "PDF generation failed: #{e.message}"
+  end
+
+  def normalize_date_params
+    return unless params[:order_sheet].present?
+    
+    eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
+    
+    # Format the dates in params if they exist
+    if params[:order_sheet][:effective_start_date].present?
+      date = params[:order_sheet][:effective_start_date]
+      # Parse the date and set the time to midnight Eastern
+      date_obj = eastern_tz.parse(date.to_s)
+      if date_obj
+        params[:order_sheet][:effective_start_date] = date_obj.beginning_of_day
+      end
+    end
+    
+    if params[:order_sheet][:effective_end_date].present?
+      date = params[:order_sheet][:effective_end_date]
+      # Parse the date and set the time to 11:59 PM Eastern
+      date_obj = eastern_tz.parse(date.to_s)
+      if date_obj
+        params[:order_sheet][:effective_end_date] = date_obj.end_of_day
+      end
+    end
+    
+    if params[:order_sheet][:date_processed].present?
+      date = params[:order_sheet][:date_processed]
+      # Parse the date and set the time to midnight Eastern
+      date_obj = eastern_tz.parse(date.to_s)
+      if date_obj
+        params[:order_sheet][:date_processed] = date_obj.beginning_of_day
+      end
+    end
   end
 end

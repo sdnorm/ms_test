@@ -55,7 +55,9 @@ class OrderSheet < ApplicationRecord
   has_paper_trail
 
   validate :general_budget_type_presence
+  validate :validate_date_times
   before_validation :set_general_budget_flag
+  before_validation :normalize_date_times
 
   CSV_HEADERS = [
     "Order Sheet #",
@@ -282,8 +284,8 @@ class OrderSheet < ApplicationRecord
     cloned = dup
     cloned.name = "Copy of #{name}"
 
-    # Set dates using UTC for consistency with mdy_date_format helper
-    today = Time.current.in_time_zone("UTC").beginning_of_day
+    # Set dates using Eastern Time for consistent display
+    today = Time.current.in_time_zone("Eastern Time (US & Canada)").beginning_of_day
     next_month = today.next_month
 
     # Set processed date
@@ -376,6 +378,10 @@ class OrderSheet < ApplicationRecord
 
     Rails.logger.info "Fixed dates for #{fixed_count} OrderSheets"
     fixed_count
+  end
+
+  def status_name
+    status&.titleize
   end
 
   private
