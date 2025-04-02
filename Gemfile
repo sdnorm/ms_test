@@ -96,3 +96,5 @@ gem "aws-sdk-s3", require: false
 
 # Background job processing
 # gem "sidekiq"
+
+gem "honeybadger", "~> 5.27"

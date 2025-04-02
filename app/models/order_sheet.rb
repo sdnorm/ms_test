@@ -57,7 +57,7 @@ class OrderSheet < ApplicationRecord
   validate :general_budget_type_presence
   validate :validate_date_times
   before_validation :set_general_budget_flag
-  before_validation :normalize_date_times
+  before_validation :normalize_dates
 
   CSV_HEADERS = [
     "Order Sheet #",
@@ -394,6 +394,11 @@ class OrderSheet < ApplicationRecord
 
   def set_general_budget_flag
     self.general_budget = true if budget_type == "general"
+  end
+
+  # Alias method for normalize_dates (included from DateNormalizable)
+  def normalize_date_times
+    normalize_dates
   end
 end
 

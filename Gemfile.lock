@@ -216,6 +216,9 @@ GEM
     hashdiff (1.1.2)
     hashids (1.0.6)
     hashie (5.0.0)
+    honeybadger (5.27.1)
+      logger
+      ostruct
     http (5.2.0)
       addressable (~> 2.8)
       base64 (~> 0.1)
@@ -561,6 +564,7 @@ DEPENDENCIES
   devise-i18n (~> 1.12)
   erb_lint
   grover
+  honeybadger (~> 5.27)
   image_processing (~> 1.12)
   inline_svg (~> 1.6)
   invisible_captcha (~> 2.0)
