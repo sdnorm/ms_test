@@ -171,8 +171,8 @@ class OrderSheetsController < ApplicationController
         format.html { redirect_to @order_sheet, notice: "Order sheet was successfully created." }
         format.json { render :show, status: :created, location: @order_sheet }
       else
-        Rails.logger.error "Create failed: #{@order_sheet.errors.full_messages.join(', ')}"
-        flash.now[:alert] = @order_sheet.errors.full_messages.join(', ')
+        Rails.logger.error "Create failed: #{@order_sheet.errors.full_messages.join(", ")}"
+        flash.now[:alert] = @order_sheet.errors.full_messages.join(", ")
         format.html { render :new, status: :unprocessable_entity, media_properties: @media_properties }
         format.json { render json: @order_sheet.errors, status: :unprocessable_entity, media_properties: @media_properties }
       end
@@ -189,8 +189,8 @@ class OrderSheetsController < ApplicationController
         # format.turbo_stream
       end
     else
-      Rails.logger.error "Update failed: #{@order_sheet.errors.full_messages.join(', ')}"
-      flash.now[:alert] = @order_sheet.errors.full_messages.join(', ')
+      Rails.logger.error "Update failed: #{@order_sheet.errors.full_messages.join(", ")}"
+      flash.now[:alert] = @order_sheet.errors.full_messages.join(", ")
       render :edit, status: :unprocessable_entity
     end
   end
@@ -539,9 +539,9 @@ class OrderSheetsController < ApplicationController
 
   def normalize_date_params
     return unless params[:order_sheet].present?
-    
+
     eastern_tz = ActiveSupport::TimeZone["Eastern Time (US & Canada)"]
-    
+
     # Format the dates in params if they exist
     if params[:order_sheet][:effective_start_date].present?
       date = params[:order_sheet][:effective_start_date]
@@ -551,7 +551,7 @@ class OrderSheetsController < ApplicationController
         params[:order_sheet][:effective_start_date] = date_obj.beginning_of_day
       end
     end
-    
+
     if params[:order_sheet][:effective_end_date].present?
       date = params[:order_sheet][:effective_end_date]
       # Parse the date and set the time to 11:59 PM Eastern
@@ -560,7 +560,7 @@ class OrderSheetsController < ApplicationController
         params[:order_sheet][:effective_end_date] = date_obj.end_of_day
       end
     end
-    
+
     if params[:order_sheet][:date_processed].present?
       date = params[:order_sheet][:date_processed]
       # Parse the date and set the time to midnight Eastern
