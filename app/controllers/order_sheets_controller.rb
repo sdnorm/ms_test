@@ -364,34 +364,26 @@ class OrderSheetsController < ApplicationController
   def order_sheets_for_csv
     OrderSheet.where(id: session[:selected_ids]).order(id: :asc).map do |sheet|
       [
-        sheet.id,                                                  # Order Sheet #
-        sheet.name,                                                # Name
-        sheet.budget_amount,                                       # Budget
-        sheet.status_name,                                         # Status
-        sheet.progress,                                            # Progress
-        format_date(sheet.date_processed),                         # Date Processed
-        format_date(sheet.effective_start_date),                   # Start Date
-        format_date(sheet.effective_end_date),                     # End Date
-        sheet.campaign_manager,                      # Campaign Manager
-        sheet.budget_type, # Budget Type
-        sheet.general_budget_type,                                 # General Budget Type
-        sheet.media_type&.titleize || "TDA Sales",                 # Media Type
-        request_type_formatted(sheet),                             # Request Type
-        sheet.order_sheet_media_properties.first&.media_property&.name, # Media Property
-        sheet.geo_target                                           # Geo Target
+        sheet.id,                                                   # Sheet #
+        sheet.name,                                                 # Name
+        ActiveSupport::NumberHelper.number_to_currency(sheet.budget_amount), # Budget Amount
+        sheet.progress,                                             # Progress
+        format_date(sheet.date_processed),                          # Date Processed
+        format_date(sheet.effective_start_date),                    # Start Date
+        format_date(sheet.effective_end_date),                      # End Date
+        sheet.campaign_manager,                                     # Campaign Manager
+        sheet.geo_target,                                           # Geo Target
+        if sheet.budget_type == "general"
+          "General - #{sheet.general_budget_type}"
+        elsif sheet.budget_type == "external"
+          "External - #{sheet.external_budget_type}"
+        else
+          sheet.budget_type&.titleize
+        end,                                                        # General/External Budget Type
+        sheet.request_type&.titleize,                               # Request Type
+        sheet.media_type&.titleize,                                 # Media Type
+        sheet.order_sheet_media_properties.map(&:media_property).compact.map(&:name).join(", ") # Media Property
       ]
-    end
-  end
-
-  # Helper method to format the request type according to the image
-  def request_type_formatted(sheet)
-    case sheet.request_type&.to_s
-    when "additional_media"
-      "TDA Sales"
-    when "net_new_media" 
-      "Conquest"
-    else
-      sheet.request_type&.titleize || "TDA Sales"
     end
   end
 
@@ -484,18 +476,17 @@ class OrderSheetsController < ApplicationController
     headers = [
       "Sheet #",
       "Name",
-      "Budget",
-      "Status",
+      "Budget Amount",
       "Progress",
-      "Processed",
-      "Start",
-      "End",
+      "Date Processed",
+      "Start Date",
+      "End Date",
+      "Campaign Manager",
+      "Geo Target",
       "Budget Type",
-      "General Budget Type",
-      "Media Type",
       "Request Type",
-      "Media Property",
-      "Geo Target"
+      "Media Type",
+      "Media Property"
     ]
 
     # Table data
@@ -505,19 +496,24 @@ class OrderSheetsController < ApplicationController
         sheet.id,
         sheet.name,
         ActiveSupport::NumberHelper.number_to_currency(sheet.budget_amount),
-        sheet.status_name,
         sheet.progress,
         format_date(sheet.date_processed),
         format_date(sheet.effective_start_date),
         format_date(sheet.effective_end_date),
         sheet.campaign_manager,
         sheet.geo_target,
-        (sheet.budget_type == "general") ? sheet.general_budget_type : sheet.budget_type&.titleize,
-        sheet.order_sheet_media_properties.first&.media_property&.name
+        if sheet.budget_type == "general"
+          "General - #{sheet.general_budget_type}"
+        elsif sheet.budget_type == "external"
+          "External - #{sheet.external_budget_type}"
+        else
+          sheet.budget_type&.titleize
+        end,
+        sheet.request_type&.titleize,
+        sheet.media_type&.titleize,
+        sheet.order_sheet_media_properties.map(&:media_property).compact.map(&:name).join(", ")
       ]
     end
-
-    # Calculate available width (A4 landscape width - margins) # 842 - (2 * 20)
 
     # Create table with adjusted column widths for landscape
     pdf.table(data, header: true, cell_style: {size: 7, padding: [2, 2]}) do |t|
@@ -530,18 +526,17 @@ class OrderSheetsController < ApplicationController
       # Adjust column widths to fit within available space
       t.column(0).width = 40   # Sheet #
       t.column(1).width = 100  # Name
-      t.column(2).width = 60   # Budget
-      t.column(3).width = 50   # Status
-      t.column(4).width = 50   # Progress
-      t.column(5).width = 50   # Processed
-      t.column(6).width = 50   # Start
-      t.column(7).width = 50   # End
-      t.column(8).width = 60   # Budget Type
-      t.column(9).width = 60   # General Budget Type
-      t.column(10).width = 60  # Media Type
-      t.column(11).width = 60  # Request Type
-      t.column(12).width = 80  # Media Property
-      t.column(13).width = 60  # Geo Target
+      t.column(2).width = 60   # Budget Amount
+      t.column(3).width = 55   # Progress
+      t.column(4).width = 55   # Date Processed
+      t.column(5).width = 50   # Start Date
+      t.column(6).width = 50   # End Date
+      t.column(7).width = 65   # Campaign Manager
+      t.column(8).width = 60   # Geo Target
+      t.column(9).width = 60   # Budget Type
+      t.column(12).width = 60  # Request Type
+      t.column(13).width = 60  # Media Type
+      t.column(14).width = 80  # Media Property
     end
 
     Rails.logger.info "PDF generation completed successfully"

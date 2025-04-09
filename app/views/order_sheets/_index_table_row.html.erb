@@ -53,10 +53,10 @@
       <% end %>
     </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-      <%= order_sheet.media_type&.titleize %>
+      <%= order_sheet.request_type&.titleize %>
     </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-      <%= order_sheet.request_type&.titleize %>
+      <%= order_sheet.media_type&.titleize %>
     </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <% order_sheet.order_sheet_media_properties.first(3).each do |osmp| %>

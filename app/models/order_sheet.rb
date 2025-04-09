@@ -60,21 +60,19 @@ class OrderSheet < ApplicationRecord
   before_validation :normalize_dates
 
   CSV_HEADERS = [
-    "Order Sheet #",
+    "Sheet #",
     "Name",
-    "Budget",
-    "Status",
+    "Budget Amount",
     "Progress",
     "Date Processed",
     "Start Date",
     "End Date",
     "Campaign Manager",
-    "Budget Type", 
-    "General Budget Type",
-    "Media Type",
+    "Geo Target",
+    "Budget Type",
     "Request Type",
-    "Media Property",
-    "Geo Target"
+    "Media Type",
+    "Media Property"
   ].freeze
 
   # [
@@ -262,7 +260,7 @@ class OrderSheet < ApplicationRecord
       pdf.move_down 5
       pdf.text "<b>Base Budget:</b> #{base_budget}", inline_format: true
       pdf.move_down 5
-      pdf.text "<b>Budget Type:</b> #{budget_type&.titleize}", inline_format: true
+      pdf.text "<b>Budget Type:</b> #{budget_type_formatted}", inline_format: true
       pdf.move_down 5
       pdf.text "<b>Geo Target:</b> #{geo_target}", inline_format: true
       pdf.move_down 5
@@ -275,6 +273,16 @@ class OrderSheet < ApplicationRecord
       end
       pdf.text "<b>Attachments:</b> #{sanitized_attachments.join(", ")}", inline_format: true
     end.render
+  end
+
+  def budget_type_formatted
+    if budget_type == "general"
+      "General - #{general_budget_type}"
+    elsif budget_type == "external"
+      "External - #{external_budget_type}"
+    else
+      budget_type&.titleize
+    end
   end
 
   def self.sortable_columns
