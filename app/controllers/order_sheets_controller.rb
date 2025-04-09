@@ -364,19 +364,34 @@ class OrderSheetsController < ApplicationController
   def order_sheets_for_csv
     OrderSheet.where(id: session[:selected_ids]).order(id: :asc).map do |sheet|
       [
-        sheet.id,
-        sheet.name,
-        sheet.budget_amount,
-        sheet.status_name,
-        sheet.progress,
-        format_date(sheet.date_processed),
-        format_date(sheet.effective_start_date),
-        format_date(sheet.effective_end_date),
-        sheet.campaign_manager,
-        sheet.geo_target,
-        (sheet.budget_type == "general") ? sheet.general_budget_type : sheet.budget_type&.titleize,
-        sheet.order_sheet_media_properties.first&.media_property&.name
+        sheet.id,                                                  # Order Sheet #
+        sheet.name,                                                # Name
+        sheet.budget_amount,                                       # Budget
+        sheet.status_name,                                         # Status
+        sheet.progress,                                            # Progress
+        format_date(sheet.date_processed),                         # Date Processed
+        format_date(sheet.effective_start_date),                   # Start Date
+        format_date(sheet.effective_end_date),                     # End Date
+        sheet.campaign_manager,                      # Campaign Manager
+        sheet.budget_type, # Budget Type
+        sheet.general_budget_type,                                 # General Budget Type
+        sheet.media_type&.titleize || "TDA Sales",                 # Media Type
+        request_type_formatted(sheet),                             # Request Type
+        sheet.order_sheet_media_properties.first&.media_property&.name, # Media Property
+        sheet.geo_target                                           # Geo Target
       ]
+    end
+  end
+
+  # Helper method to format the request type according to the image
+  def request_type_formatted(sheet)
+    case sheet.request_type&.to_s
+    when "additional_media"
+      "TDA Sales"
+    when "net_new_media" 
+      "Conquest"
+    else
+      sheet.request_type&.titleize || "TDA Sales"
     end
   end
 
