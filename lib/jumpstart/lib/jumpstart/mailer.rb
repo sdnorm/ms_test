@@ -36,7 +36,9 @@ module Jumpstart
         port: 587,
         authentication: :plain,
         enable_starttls_auto: true,
-        domain: Jumpstart.config.domain
+        domain: Jumpstart.config.domain,
+        open_timeout: 30,
+        read_timeout: 30
       }
     end
 

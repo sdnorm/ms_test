@@ -1,1 +1,2 @@
 gem "sidekiq"
+gem "mailjet", "~> 1.7"
